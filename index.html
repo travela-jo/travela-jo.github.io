@@ -274,6 +274,21 @@ form.sheet-body{overflow-y:auto;padding:4px 16px 14px;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .field .help{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+/* 장소 검색 → 위도·경도 자동 입력 */
+.geo-row{display:flex;gap:8px;align-items:stretch}
+.geo-row .geo-q{flex:1;min-width:0;-webkit-appearance:none;appearance:none}
+.geo-go{flex:none;border:1px solid #bfeee7;background:var(--mint-soft);color:#0a8d7c;border-radius:11px;padding:0 15px;font-size:13.5px;font-weight:800}
+.geo-go:active{transform:translateY(1px)}
+.geo-go[disabled]{opacity:.6}
+.geo-status{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5;word-break:keep-all}
+.geo-status.err{color:var(--danger)}
+.geo-list{margin-top:7px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-y:auto;max-height:44vh;box-shadow:var(--shadow)}
+.geo-list[hidden]{display:none}
+.geo-item{display:block;width:100%;text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
+.geo-item:first-child{border-top:0}
+.geo-item:active{background:var(--mint-soft)}
+.geo-item b{display:block;font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geo-item span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-foot{display:flex;gap:9px;padding:10px 16px calc(12px + var(--safe-b));border-top:1px solid var(--line);flex:none;background:#fff}
 .btn{flex:1;border-radius:13px;padding:13px;font-size:14.5px;font-weight:800;text-align:center}
 .btn.primary{background:linear-gradient(135deg,var(--mint),#2cc0db);color:#fff;box-shadow:0 6px 16px rgba(15,191,166,.26)}
@@ -1353,6 +1368,188 @@ function openTripForm(trip){
   });
 }
 
+/* ---------------- 장소 검색 → 위도·경도 자동 입력 ---------------- */
+var GEO_NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+var GEO_PHOTON    = 'https://photon.komoot.io/api/';
+
+function geoFetchJSON(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var done = false;
+    var timer = setTimeout(function(){
+      if(done) return;
+      done = true;
+      if(ctl){ try{ ctl.abort(); }catch(e){} }
+      reject(new Error('timeout'));
+    }, ms || 9000);
+    fetch(url, {
+      method: 'GET', mode: 'cors', cache: 'no-store',
+      signal: ctl ? ctl.signal : undefined,
+      headers: {'Accept': 'application/json'}
+    }).then(function(res){
+      if(!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function(data){
+      if(done) return;
+      done = true; clearTimeout(timer); resolve(data);
+    }).catch(function(err){
+      if(done) return;
+      done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
+
+function geoAddr(parts, name){
+  var out = [];
+  parts.forEach(function(p){
+    if(!p) return;
+    var v = String(p).trim();
+    if(!v || v === name) return;
+    if(out.indexOf(v) >= 0) return;
+    out.push(v);
+  });
+  return out.slice(0, 4).join(', ');
+}
+
+function geoNormNominatim(data){
+  if(!Array.isArray(data)) return [];
+  return data.map(function(x){
+    var dn = String(x.display_name || '');
+    var rest = dn ? dn.split(', ') : [];
+    var name = String(x.name || '').trim() || rest[0] || '이름 없는 장소';
+    if(rest[0] === name) rest = rest.slice(1);
+    return {name: name, addr: geoAddr(rest, name), lat: Number(x.lat), lng: Number(x.lon)};
+  });
+}
+
+function geoNormPhoton(data){
+  var feats = (data && data.features) || [];
+  return feats.map(function(f){
+    var p = f.properties || {};
+    var c = (f.geometry && f.geometry.coordinates) || [];
+    var name = p.name || p.street || p.city || p.district || p.locality || '이름 없는 장소';
+    var addr = geoAddr([p.street, p.district, p.locality, p.city, p.state, p.country], name);
+    return {name: name, addr: addr, lat: Number(c[1]), lng: Number(c[0])};
+  });
+}
+
+function geoClean(list){
+  var seen = {};
+  return list.filter(function(r){
+    if(!r || !isFinite(r.lat) || !isFinite(r.lng)) return false;
+    if(Math.abs(r.lat) > 90 || Math.abs(r.lng) > 180) return false;
+    var key = r.lat.toFixed(4) + ',' + r.lng.toFixed(4);
+    if(seen[key]) return false;
+    seen[key] = 1;
+    return true;
+  }).slice(0, 5);
+}
+
+/* Nominatim(한국·베트남 지명에 강함) 먼저, 결과가 없으면 Photon(한국 도로명·상호에 강함)으로 폴백.
+   키 없는 무료 API라 브라우저에서 바로 호출한다(서비스 워커는 이 두 호스트를 캐시하지 않고 네트워크로 보낸다). */
+function geoSearch(text){
+  var nUrl = GEO_NOMINATIM + '?format=jsonv2&limit=5&addressdetails=1&accept-language=ko,en&q=' + encodeURIComponent(text);
+  var pUrl = GEO_PHOTON + '?limit=5&q=' + encodeURIComponent(text);
+  function photon(){
+    return geoFetchJSON(pUrl, 9000).then(function(d){ return geoClean(geoNormPhoton(d)); });
+  }
+  return geoFetchJSON(nUrl, 9000).then(function(d){
+    var r = geoClean(geoNormNominatim(d));
+    if(r.length) return r;
+    return photon().catch(function(){ return []; });
+  }).catch(function(){
+    return photon().catch(function(){ throw new Error('geo network'); });
+  });
+}
+
+function placeSearchField(hint){
+  return '<div class="field geo" data-geo>' +
+    '<label>장소 검색</label>' +
+    '<div class="geo-row">' +
+      '<input type="search" class="geo-q" placeholder="장소 검색 (예: 나트랑 빈펄, 성수동 카페)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+      '<button type="button" class="geo-go">검색</button>' +
+    '</div>' +
+    '<div class="geo-status">' + esc(hint || '장소 이름을 검색해 고르면 위도·경도가 자동으로 채워져요.') + '</div>' +
+    '<div class="geo-list" hidden></div>' +
+  '</div>';
+}
+
+function wirePlaceSearch(form, opts){
+  if(!form || !opts) return;
+  var box = form.querySelector('[data-geo]');
+  if(!box) return;
+  var qEl = box.querySelector('.geo-q');
+  var goEl = box.querySelector('.geo-go');
+  var stEl = box.querySelector('.geo-status');
+  var lsEl = box.querySelector('.geo-list');
+  var seq = 0, busy = false;
+
+  function say(text, isErr){
+    stEl.hidden = !text;
+    stEl.textContent = text || '';
+    stEl.className = 'geo-status' + (isErr ? ' err' : '');
+  }
+  function setBusy(on){
+    busy = on;
+    goEl.disabled = on;
+    goEl.textContent = on ? '검색 중' : '검색';
+  }
+  function closeList(){ lsEl.hidden = true; lsEl.innerHTML = ''; }
+
+  function picked(r){
+    if(!r) return;
+    var lat = Number(r.lat), lng = Number(r.lng);
+    if(!isFinite(lat) || !isFinite(lng)){ say('좌표를 읽지 못했어요. 다른 결과를 골라 주세요.', true); return; }
+    var latS = lat.toFixed(5), lngS = lng.toFixed(5);
+    if(opts.latInput) opts.latInput.value = latS;
+    if(opts.lngInput) opts.lngInput.value = lngS;
+    if(opts.titleInput && !String(opts.titleInput.value || '').trim()) opts.titleInput.value = r.name;
+    if(opts.addrInput && !String(opts.addrInput.value || '').trim() && r.addr) opts.addrInput.value = r.addr;
+    closeList();
+    say('📍 ' + r.name + ' · 위도 ' + latS + ' / 경도 ' + lngS);
+  }
+
+  function render(list){
+    lsEl.innerHTML = list.map(function(r, i){
+      return '<button type="button" class="geo-item" data-geo-i="' + i + '">' +
+        '<b>' + esc(r.name) + '</b>' + (r.addr ? '<span>' + esc(r.addr) + '</span>' : '') +
+      '</button>';
+    }).join('');
+    lsEl.hidden = false;
+    Array.prototype.forEach.call(lsEl.querySelectorAll('[data-geo-i]'), function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        picked(list[Number(btn.getAttribute('data-geo-i'))]);
+      }, false);
+    });
+  }
+
+  function run(){
+    if(busy) return;
+    var text = String(qEl.value || '').trim();
+    if(text.length < 2){ say('장소 이름을 두 글자 이상 입력해 주세요.', true); try{ qEl.focus(); }catch(e){} return; }
+    var my = ++seq;
+    setBusy(true); closeList();
+    say('검색 중...');
+    geoSearch(text).then(function(list){
+      if(my !== seq) return;
+      setBusy(false);
+      if(!list || !list.length){ say('검색 결과가 없어요. 영어나 도로명으로도 검색해 보세요.', true); return; }
+      say('결과 ' + list.length + '곳 · 원하는 곳을 누르면 좌표가 채워져요.');
+      render(list);
+    }, function(){
+      if(my !== seq) return;
+      setBusy(false);
+      say('검색에 실패했어요. 네트워크를 확인하고 다시 시도해 주세요.', true);
+    });
+  }
+
+  goEl.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); run(); }, false);
+  qEl.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter' || ev.keyCode === 13){ ev.preventDefault(); ev.stopPropagation(); run(); }
+  }, false);
+}
+
 /* ---------------- 일정 ---------------- */
 function openItemForm(it){
   var trip = activeTrip();
@@ -1375,6 +1572,7 @@ function openItemForm(it){
     field('장소·일정 이름', input('title','text', cur.title, 'placeholder="예: 촌촌킴 점심" required')) +
     field('카테고리', select('category', catOptions, cur.category || 'food')) +
     field('메모', '<textarea name="memo" rows="2" placeholder="예약 시간, 이동 시간, 팁">' + esc(cur.memo || '') + '</textarea>') +
+    placeSearchField() +
     '<div class="two">' +
       field('위도', input('lat','number', cur.lat, 'step="any" inputmode="decimal" placeholder="12.2449"')) +
       field('경도', input('lng','number', cur.lng, 'step="any" inputmode="decimal" placeholder="109.1959"')) +
@@ -1411,6 +1609,13 @@ function openItemForm(it){
       }
       saveState(); render(); toast(isNew ? '일정을 추가했어요' : '저장했어요');
     }
+  });
+
+  var root = $('#modalRoot');
+  wirePlaceSearch(root.querySelector('form'), {
+    titleInput: root.querySelector('[name="title"]'),
+    latInput: root.querySelector('[name="lat"]'),
+    lngInput: root.querySelector('[name="lng"]')
   });
 }
 
@@ -1492,6 +1697,7 @@ function openStayForm(s){
     '</div>' +
     field('객실·요금제', input('roomType','text', cur.roomType, 'placeholder="디럭스 오션뷰 (조식 포함)"')) +
     field('주소', input('address','text', cur.address)) +
+    placeSearchField('숙소 이름을 검색해 고르면 위도·경도(빈칸이면 주소도)가 채워져요.') +
     '<div class="two">' +
       field('위도', input('lat','number', cur.lat, 'step="any" inputmode="decimal"')) +
       field('경도', input('lng','number', cur.lng, 'step="any" inputmode="decimal"')) +
@@ -1511,6 +1717,14 @@ function openStayForm(s){
       else Object.assign(s, obj);
       saveState(); render(); toast('저장했어요');
     }
+  });
+
+  var root = $('#modalRoot');
+  wirePlaceSearch(root.querySelector('form'), {
+    titleInput: root.querySelector('[name="name"]'),
+    addrInput: root.querySelector('[name="address"]'),
+    latInput: root.querySelector('[name="lat"]'),
+    lngInput: root.querySelector('[name="lng"]')
   });
 }
 
