@@ -1456,11 +1456,22 @@ function geoOne(url, norm){
   });
 }
 
+var geoLastNomi = 0;
+
 function geoSearch(text){
   var q = encodeURIComponent(text);
+  var now = Date.now();
+  // Nominatim은 초당 1회 이하로만 부탁하는 무료 서비스라 1.1초 안에 다시 찾으면 Photon만 부른다
+  var nomiJob;
+  if(now - geoLastNomi < 1100){
+    nomiJob = Promise.resolve({ok: true, list: []});
+  } else {
+    geoLastNomi = now;
+    nomiJob = geoOne(GEO_NOMINATIM + '?format=jsonv2&limit=5&addressdetails=1&accept-language=ko,en&q=' + q, geoNormNominatim);
+  }
   var jobs = [
     geoOne(GEO_PHOTON + '?limit=5&q=' + q, geoNormPhoton),
-    geoOne(GEO_NOMINATIM + '?format=jsonv2&limit=5&addressdetails=1&accept-language=ko,en&q=' + q, geoNormNominatim)
+    nomiJob
   ];
   return Promise.all(jobs).then(function(res){
     var photon = res[0], nomi = res[1];
