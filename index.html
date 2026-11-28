@@ -1465,12 +1465,22 @@ function geoSearch(text){
   return Promise.all(jobs).then(function(res){
     var photon = res[0], nomi = res[1];
     if(!photon.ok && !nomi.ok) throw new Error('geo network');
-    var merged = photon.list.slice();
-    nomi.list.forEach(function(r){
-      var dup = merged.some(function(m){
-        return Math.abs(m.lat - r.lat) < 0.0003 && Math.abs(m.lng - r.lng) < 0.0003;
+    var hangul = /[\uAC00-\uD7A3]/.test(text);
+    // 한국어로 찾으면 Nominatim(한국 지명·주소에 강함) 먼저, 영문으로 찾으면 Photon(순위가 좋음) 먼저
+    var first = hangul ? nomi.list : photon.list;
+    var second = hangul ? photon.list : nomi.list;
+    var merged = first.slice();
+    second.forEach(function(r){
+      var idx = -1;
+      merged.some(function(m, i){
+        if(Math.abs(m.lat - r.lat) < 0.0003 && Math.abs(m.lng - r.lng) < 0.0003){ idx = i; return true; }
+        return false;
       });
-      if(!dup) merged.push(r);
+      if(idx < 0){ merged.push(r); return; }
+      var m = merged[idx];
+      // 같은 곳이면 한국어로 찾았을 때 한국어 이름을 앞세운다
+      if(hangul && /[\uAC00-\uD7A3]/.test(r.name) && !/[\uAC00-\uD7A3]/.test(m.name)) merged[idx] = r;
+      else if(!m.addr && r.addr) merged[idx] = {name:m.name, addr:r.addr, lat:m.lat, lng:m.lng};
     });
     return merged.slice(0, 5);
   });
