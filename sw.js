@@ -1,5 +1,5 @@
 /* 여행 플래너 서비스 워커 — 앱 껍데기는 오프라인에서도 열린다 */
-var CACHE = 'travel-planner-v3';
+var CACHE = 'travel-planner-v4';
 var SHELL = [
   './',
   './index.html',
