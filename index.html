@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <style>
 :root{
   --bg:#f3f6f8; --card:#ffffff; --text:#12222c; --muted:#6d818f; --line:#e6eef3;
@@ -235,7 +235,11 @@ main.map-mode{overflow:hidden;padding:0;display:flex;flex-direction:column}
   white-space:nowrap;max-width:90%;
 }
 .map-fail{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
-.leaflet-container{font:inherit}
+.maplibregl-map{font:inherit}
+.maplibregl-ctrl-attrib{font-size:10px}
+.maplibregl-popup-content{padding:10px 12px;border-radius:14px;font:inherit;box-shadow:var(--shadow-2)}
+.maplibregl-popup-tip{border-top-color:#fff!important;border-bottom-color:#fff!important}
+.pinwrap{width:28px;height:28px}
 .pin{
   width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin,#0fbfa6);
   display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.28);border:2px solid #fff;
@@ -420,7 +424,7 @@ function timeLabel(t){ return t ? t : '시간 미정'; }
    ======================================================================= */
 var state = null;
 var ui = { tab:'schedule', day:0, mapAll:false, _scroll:{}, _tab:null };
-var map = null, mapLayer = null, leafletPromise = null;
+var map = null, mapMarkers = [], maplibrePromise = null, mapStyleData = null;
 
 function normalizeState(s){
   if(!s || typeof s !== 'object') return null;
@@ -747,32 +751,56 @@ function mapView(trip){
   '</div>';
 }
 
-function ensureLeaflet(){
-  if(window.L) return Promise.resolve();
-  if(leafletPromise) return leafletPromise;
-  leafletPromise = new Promise(function(resolve, reject){
+/* 지도: OpenFreeMap 벡터 타일 + MapLibre GL (레티나에서도 선명, 지명은 영문 우선) */
+var MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
+var MAP_CENTER = [109.1959, 12.2449]; // 나트랑
+var MAP_FALLBACK_STYLE = {version: 8, sources: {}, layers: [
+  {id: 'bg', type: 'background', paint: {'background-color': '#eef2ef'}}
+]};
+
+function ensureMapLibre(){
+  if(window.maplibregl) return Promise.resolve();
+  if(maplibrePromise) return maplibrePromise;
+  maplibrePromise = new Promise(function(resolve, reject){
     var s = document.createElement('script');
-    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.src = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js';
     s.async = true;
     var done = false;
     var timer = setTimeout(function(){
       if(done) return;
-      done = true; leafletPromise = null; reject(new Error('leaflet-timeout'));
-    }, 12000);
+      done = true; maplibrePromise = null; reject(new Error('maplibre-timeout'));
+    }, 15000);
     s.onload = function(){ if(done) return; done = true; clearTimeout(timer); resolve(); };
-    s.onerror = function(){ if(done) return; done = true; clearTimeout(timer); leafletPromise = null; reject(new Error('leaflet-load')); };
+    s.onerror = function(){ if(done) return; done = true; clearTimeout(timer); maplibrePromise = null; reject(new Error('maplibre-load')); };
     document.head.appendChild(s);
   });
-  return leafletPromise;
+  return maplibrePromise;
 }
 
-function pinIcon(n, color){
-  return window.L.divIcon({
-    className: 'pinwrap',
-    html: '<div class="pin" style="--pin:' + color + '"><span>' + n + '</span></div>',
-    iconSize: [28, 28],
-    iconAnchor: [14, 28],
-    popupAnchor: [0, -26]
+// 스타일의 지명 라벨을 영문(name:en) 우선으로 바꾼다. 없으면 라틴 표기, 그다음 현지어.
+function englishLabels(style){
+  (style.layers || []).forEach(function(l){
+    if(l.type !== 'symbol' || !l.layout) return;
+    var tf = l.layout['text-field'];
+    if(tf == null) return;
+    var asText = '';
+    try{ asText = JSON.stringify(tf); }catch(e){ return; }
+    if(asText.indexOf('name') === -1) return; // 도로번호(ref) 등은 그대로
+    l.layout['text-field'] = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']];
+  });
+  return style;
+}
+
+function loadMapStyle(){
+  if(mapStyleData) return Promise.resolve(mapStyleData);
+  return fetch(MAP_STYLE_URL, {cache: 'force-cache'}).then(function(res){
+    if(!res.ok) throw new Error('style-' + res.status);
+    return res.json();
+  }).then(function(json){
+    mapStyleData = englishLabels(json);
+    return mapStyleData;
+  }).catch(function(){
+    return null; // 오프라인 등: 단색 배경 위에 핀·경로만 그린다
   });
 }
 
@@ -787,8 +815,9 @@ function popupHTML(it, n){
 }
 
 function drawMap(trip){
-  if(!map || !mapLayer) return;
-  mapLayer.clearLayers();
+  if(!map) return;
+  mapMarkers.forEach(function(m){ try{ m.remove(); }catch(e){} });
+  mapMarkers = [];
   var days = tripDays(trip);
   var targets = [];
   if(ui.mapAll){
@@ -799,6 +828,7 @@ function drawMap(trip){
   }
   var allPts = [];
   var missing = 0;
+  var routes = [];
 
   targets.forEach(function(d){
     var color = DAY_COLORS[(d.index - 1) % DAY_COLORS.length];
@@ -809,19 +839,24 @@ function drawMap(trip){
       return it.date === d.date && (it.lat == null || it.lng == null);
     }).length;
 
-    var latlngs = [];
+    var coords = [];
     pts.forEach(function(it, i){
-      var ll = [it.lat, it.lng];
-      latlngs.push(ll);
+      var ll = [it.lng, it.lat];
+      coords.push(ll);
       allPts.push(ll);
-      window.L.marker(ll, {icon: pinIcon(i+1, color), title: it.title})
-        .bindPopup(popupHTML(it, i+1), {maxWidth: 240})
-        .addTo(mapLayer);
+      var pinEl = document.createElement('div');
+      pinEl.className = 'pinwrap';
+      pinEl.innerHTML = '<div class="pin" style="--pin:' + color + '"><span>' + (i+1) + '</span></div>';
+      pinEl.title = it.title || '';
+      var mk = new window.maplibregl.Marker({element: pinEl, anchor: 'bottom'})
+        .setLngLat(ll)
+        .setPopup(new window.maplibregl.Popup({maxWidth: '240px', offset: 30, closeButton: false})
+          .setHTML(popupHTML(it, i+1)))
+        .addTo(map);
+      mapMarkers.push(mk);
     });
-    if(latlngs.length > 1){
-      window.L.polyline(latlngs, {
-        color: color, weight: 3, opacity: .85, dashArray: '7 8', lineCap: 'round'
-      }).addTo(mapLayer);
+    if(coords.length > 1){
+      routes.push({type: 'Feature', properties: {color: color}, geometry: {type: 'LineString', coordinates: coords}});
     }
   });
 
@@ -838,30 +873,59 @@ function drawMap(trip){
     }
   }
 
+  var fc = {type: 'FeatureCollection', features: routes};
+  var styleReady = false;
+  try{ styleReady = map.isStyleLoaded(); }catch(e){}
+  if(styleReady){
+    var src = map.getSource('route');
+    if(src){
+      src.setData(fc);
+    } else {
+      map.addSource('route', {type: 'geojson', data: fc});
+      map.addLayer({
+        id: 'route', type: 'line', source: 'route',
+        layout: {'line-cap': 'round', 'line-join': 'round'},
+        paint: {'line-color': ['get', 'color'], 'line-width': 3, 'line-opacity': .85, 'line-dasharray': [2, 1.6]}
+      });
+    }
+  }
+
   if(allPts.length === 1){
-    map.setView(allPts[0], 14);
+    map.jumpTo({center: allPts[0], zoom: 14});
   } else if(allPts.length > 1){
-    map.fitBounds(window.L.latLngBounds(allPts), {padding: [38, 38], maxZoom: 15});
+    var b = new window.maplibregl.LngLatBounds(allPts[0], allPts[0]);
+    allPts.forEach(function(p){ b.extend(p); });
+    map.fitBounds(b, {padding: 38, maxZoom: 15, duration: 0});
   } else {
-    map.setView([12.2449, 109.1959], 12);
+    map.jumpTo({center: MAP_CENTER, zoom: 12});
   }
 }
 
 function initMapView(trip){
   var el = $('#map');
   if(!el) return;
-  ensureLeaflet().then(function(){
+  ensureMapLibre().then(function(){
     if(!$('#map')) return;
-    if(!map){
-      map = window.L.map(el, {zoomControl: true, attributionControl: true});
-      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap 기여자'
-      }).addTo(map);
-      mapLayer = window.L.layerGroup().addTo(map);
+    if(map){
+      drawMap(trip);
+      setTimeout(function(){ if(map) map.resize(); }, 90);
+      return;
     }
-    drawMap(trip);
-    setTimeout(function(){ if(map) map.invalidateSize(); }, 90);
+    loadMapStyle().then(function(styleData){
+      if(!$('#map')) return;
+      var style = styleData ? JSON.parse(JSON.stringify(styleData)) : MAP_FALLBACK_STYLE;
+      map = new window.maplibregl.Map({
+        container: el,
+        style: style,
+        center: MAP_CENTER,
+        zoom: 12,
+        attributionControl: {compact: true},
+        dragRotate: false,
+        touchPitch: false
+      });
+      map.on('load', function(){ if(map) drawMap(trip); });
+      setTimeout(function(){ if(map) map.resize(); }, 90);
+    });
   }).catch(function(){
     el.innerHTML = '<div class="map-fail">지도를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 열어 주세요.</div>';
   });
@@ -871,7 +935,7 @@ function resetMap(){
   if(map){
     try{ map.remove(); }catch(e){}
   }
-  map = null; mapLayer = null;
+  map = null; mapMarkers = [];
 }
 
 /* =======================================================================

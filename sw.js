@@ -1,5 +1,6 @@
 /* 여행 플래너 서비스 워커 — 앱 껍데기는 오프라인에서도 열린다 */
-var CACHE = 'travel-planner-v4';
+var CACHE = 'travel-planner-v5';
+var TILES = 'travel-planner-tiles-v2';
 var SHELL = [
   './',
   './index.html',
@@ -7,8 +8,8 @@ var SHELL = [
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+  'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css',
+  'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js'
 ];
 
 self.addEventListener('install', function(event){
@@ -24,11 +25,21 @@ self.addEventListener('install', function(event){
 self.addEventListener('activate', function(event){
   event.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k !== CACHE; })
+      return Promise.all(keys.filter(function(k){ return k !== CACHE && k !== TILES; })
         .map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
 });
+
+// 지도 타일 캐시가 무한정 커지지 않게 오래된 항목부터 조금씩 비운다
+function trimCache(name, max){
+  return caches.open(name).then(function(c){
+    return c.keys().then(function(reqs){
+      if(reqs.length <= max) return;
+      return Promise.all(reqs.slice(0, reqs.length - max).map(function(r){ return c.delete(r); }));
+    });
+  }).catch(function(){});
+}
 
 self.addEventListener('fetch', function(event){
   var req = event.request;
@@ -37,7 +48,26 @@ self.addEventListener('fetch', function(event){
   var url;
   try{ url = new URL(req.url); }catch(e){ return; }
 
-  // 지도 타일처럼 용량이 큰 외부 요청은 캐시 우선 + 백그라운드 갱신
+  // 지도 벡터 타일·스타일·폰트: 별도 타일 캐시에 캐시 우선 + 백그라운드 갱신
+  if(/(^|\.)openfreemap\.org$/.test(url.hostname)){
+    event.respondWith(
+      caches.open(TILES).then(function(cache){
+        return cache.match(req).then(function(hit){
+          var network = fetch(req).then(function(res){
+            if(res && (res.ok || res.type === 'opaque')){
+              var copy = res.clone();
+              cache.put(req, copy).then(function(){ return trimCache(TILES, 700); }).catch(function(){});
+            }
+            return res;
+          }).catch(function(){ return hit; });
+          return hit || network;
+        });
+      })
+    );
+    return;
+  }
+
+  // 그 밖의 외부 요청(Leaflet 아닌 라이브러리 CDN 등)은 앱 캐시 우선
   if(url.origin !== self.location.origin){
     event.respondWith(
       caches.match(req).then(function(hit){
