@@ -449,6 +449,15 @@ main{padding-bottom:40px}
   margin-top:11px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--ink2);
   background:#F7FBFF;border:1px dashed rgba(91,155,213,.4);border-radius:12px;padding:9px 11px
 }
+/* fortune card : 넓은 화면에서 한 줄 전체 + 안쪽 두 단 */
+#card-fortune .fx{display:grid;gap:11px}
+#card-fortune .fx-head{margin:0 0 2px;color:#2E86D9}
+@media (min-width:760px){
+  #card-fortune{grid-column:1/-1}
+  #card-fortune .fx{grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+  #card-fortune .fx-col{border-left:1px solid var(--line);padding-left:18px}
+  #card-fortune .fx-col .goal{margin-top:0}
+}
 
 /* timeline */
 .tl{position:relative;margin-top:12px;padding-left:4px}
@@ -975,18 +984,23 @@ footer{
         </div>
         <span class="pill lav">오늘</span>
       </div>
-      <div class="goal">🌙 11/30(월) 오늘 : <b style="color:#12558F">차분히 마무리하기 좋은 날</b> — 새 일을 벌이기보다 미뤄 둔 것 정리하기</div>
-      <div class="tl">
-        <div class="tl-day"><span class="d">이번 주 핵심 흐름</span><span class="l"></span><span class="left">12/2 · 12/5 베스트</span></div>
-        <div class="tl-item"><span class="tm">12/2</span><span class="ic">💫</span><span class="tx"><b>수) 대인관계 베스트 데이</b> — 미뤄 둔 연락·부탁·약속은 이날</span></div>
-        <div class="tl-item"><span class="tm">12/5</span><span class="ic">🌿</span><span class="tx"><b>토) 컨디션 베스트 데이</b> — 몸 쓰는 일이나 나들이도 좋아요</span></div>
-        <div class="tl-item"><span class="tm">12/3</span><span class="ic">⚠️</span><span class="tx"><b>목) 출국일 주의</b> — 어지럼증·지출 조심, 물과 간식 챙기기</span></div>
-      </div>
-      <div class="divider"></div>
-      <div class="card-sub" style="margin:0 0 2px;color:#2E86D9">📿 예정된 기도·점사 일정</div>
-      <div class="rows">
-        <div class="row todo"><span class="tick"></span><span><b>12/1(화) 10:00</b> 사찰 동지·삼재소멸기도 접수 확인<span class="mini">전화 한 통으로 접수 여부만 확인하면 돼요</span></span><span class="when" data-due="2026-12-01T10:00">D-1</span></div>
-        <div class="row todo"><span class="tick"></span><span><b>1/2(토) 14:00</b> 부천 은호당 신점 리마인드<span class="mini">예약 시간과 가는 길은 전날 다시 알려드릴게요</span></span><span class="when" data-due="2027-01-02T14:00">D-33</span></div>
+      <div class="fx">
+        <div>
+          <div class="goal">🌙 11/30(월) 오늘 : <b style="color:#12558F">차분히 마무리하기 좋은 날</b> — 새 일을 벌이기보다 미뤄 둔 것 정리하기</div>
+          <div class="tl">
+            <div class="tl-day"><span class="d">이번 주 핵심 흐름</span><span class="l"></span><span class="left">12/2 · 12/5 베스트</span></div>
+            <div class="tl-item"><span class="tm">12/2</span><span class="ic">💫</span><span class="tx"><b>(수) 대인관계 베스트 데이</b> — 미뤄 둔 연락·부탁·약속은 이날</span></div>
+            <div class="tl-item"><span class="tm">12/5</span><span class="ic">🌿</span><span class="tx"><b>(토) 컨디션 베스트 데이</b> — 몸 쓰는 일이나 나들이도 좋아요</span></div>
+            <div class="tl-item"><span class="tm">12/3</span><span class="ic">⚠️</span><span class="tx"><b>(목) 출국일 주의</b> — 어지럼증·지출 조심, 물과 간식 챙기기</span></div>
+          </div>
+        </div>
+        <div class="fx-col">
+          <div class="card-sub fx-head">📿 예정된 기도·점사 일정</div>
+          <div class="rows">
+            <div class="row todo"><span class="tick"></span><span><b>12/1(화) 10:00</b> 사찰 동지·삼재소멸기도 접수 확인<span class="mini">전화 한 통으로 접수 여부만 확인하면 돼요</span></span><span class="when" data-due="2026-12-01T10:00">D-1</span></div>
+            <div class="row todo"><span class="tick"></span><span><b>1/2(토) 14:00</b> 부천 은호당 신점 리마인드<span class="mini">예약 시간과 가는 길은 전날 다시 알려드릴게요</span></span><span class="when" data-due="2027-01-02T14:00">D-33</span></div>
+          </div>
+        </div>
       </div>
       <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:10px">사주 원문과 생년월일은 담지 않았어요. 지금 챙길 흐름만 짧게 정리해 뒀어요.</p>
     </article>
