@@ -1,5 +1,5 @@
 /* 꿀주먹트립 서비스 워커 — 앱 껍데기는 오프라인에서도 열린다 */
-var CACHE = 'travel-planner-v9';
+var CACHE = 'travel-planner-v10';
 var TILES = 'travel-planner-tiles-v2';
 var SHELL = [
   './',
@@ -47,6 +47,11 @@ self.addEventListener('fetch', function(event){
 
   var url;
   try{ url = new URL(req.url); }catch(e){ return; }
+
+  // 만두 비서실(/office/)은 이 서비스 워커가 절대 가로채지 않는다 → 항상 네트워크의 최신 HTML
+  if(url.origin === self.location.origin && url.pathname.indexOf('/office') === 0){
+    return;
+  }
 
   // 장소 검색용 지오코딩 API는 캐시하지 않고 항상 네트워크로 바로 보낸다(막힌 결과가 남지 않게)
   if(url.hostname === 'nominatim.openstreetmap.org' || url.hostname === 'photon.komoot.io'){
