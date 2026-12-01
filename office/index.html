@@ -643,6 +643,12 @@ footer{
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   html{scroll-behavior:auto}
 }
+/* ============ 7. 또리 날씨 카드 ============ */
+#card-weather .hi{display:inline;font-size:inherit;font-weight:800;color:#12558F;margin:0;letter-spacing:-.01em}
+#card-weather .g2 .num{background:linear-gradient(135deg,#EAF5FF,#CFE8FF);box-shadow:inset 0 0 0 1px rgba(91,155,213,.3);font-size:11.5px}
+@media (min-width:900px){
+  #card-weather .goal2{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -668,7 +674,7 @@ footer{
       </div>
     </div>
     <div class="top-meta">
-      <span class="stamp">업데이트 2026.12.01 (화) 20:41</span>
+      <span class="stamp">업데이트 2026.12.01 (화) 20:43</span>
       <span class="ddbadge"><i></i>✈️ 나트랑 D-2</span>
     </div>
   </div>
@@ -1011,27 +1017,27 @@ footer{
     <span class="sec-note">군자 · 둔촌 기준</span>
   </div>
   <p class="sec-say"><b>또리</b>내일 아침 3도까지 떨어져요. 두꺼운 코트에 목도리, 퇴근길엔 우산까지요!</p>
-  <div class="cards">
+  <div class="cards one">
 
     <article class="card" id="card-weather" data-cat="weather">
       <div class="by"><span class="ava ava-weather" aria-hidden="true"></span><span class="by-t"><b>또리</b><em>기상캐스터 비서</em><i>오늘 밤부터 내일까지, 출근길 옷차림까지 챙겨 드려요.</i></span></div>
       <div class="card-h">
         <div>
           <div class="card-title">또리 · 오늘 밤 &amp; 내일 날씨</div>
-          <div class="card-sub">서울 군자동 · 둔촌동(강동) 기준 · 12/1(화) 20:41 조회</div>
+          <div class="card-sub">서울 군자동 · 둔촌동(강동) 기준 · 12/1(화) 20:43 조회</div>
         </div>
         <span class="pill blue">☁️ 내일 3° / 13°</span>
       </div>
       <div class="goal2">
         <div class="g2"><span class="num">🌙</span><div><b>오늘 밤 (12/1)</b><span>구름 조금 · 5~6° · 바람 약함(북서 2~3km/h) · 강수 0%</span></div></div>
-        <div class="g2"><span class="num">🌥</span><div><b>내일 (12/2 수)</b><span>흐림 · 최저 <b>3°</b> / 최고 <b>13°</b> · 낮 강수 0% · 밤부터 비 80%</span></div></div>
+        <div class="g2"><span class="num">🌥</span><div><b>내일 (12/2 수)</b><span>흐림 · 최저 <span class="hi">3°</span> / 최고 <span class="hi">13°</span> · 낮 강수 0% · 밤부터 비 80%</span></div></div>
         <div class="g2"><span class="num">🌡</span><div><b>체감 &amp; 일교차</b><span>지금 6°(체감 6°) · 내일 아침 3°는 바람이 약해 체감도 2~3° 수준(내 계산) · 일교차 10°</span></div></div>
-        <div class="g2"><span class="num">😷</span><div><b>미세먼지</b><span>오늘 광진구 초미세먼지 PM2.5 8㎍/㎥ · 미세먼지 PM10 23㎍/㎥ 모두 <b>좋음</b> / 내일 서울 예보는 둘 다 <b>보통</b></span></div></div>
-        <div class="g2"><span class="num">🧥</span><div><b>내일 출근길 옷차림</b><span>울 코트나 경량 패딩 + 기모 니트, 기모 슬랙스 · <b>목도리 필수</b>, 손 시리면 얇은 장갑 · 낮 13°엔 아우터 벗고 이너만, 사무실 냉난방 대비 얇은 가디건 하나 · 퇴근길 비 80%라 <b>접이식 우산</b>과 젖어도 되는 신발</span></div></div>
+        <div class="g2"><span class="num">😷</span><div><b>미세먼지</b><span>오늘 광진구 PM2.5 <span class="hi">8㎍/㎥</span> · PM10 <span class="hi">23㎍/㎥</span> 둘 다 좋음 / 내일 서울 예보는 둘 다 보통</span></div></div>
+        <div class="g2"><span class="num">🧥</span><div><b>내일 출근길 옷차림</b><span>울 코트나 경량 패딩 + 기모 니트, 기모 슬랙스 · <span class="hi">목도리 필수</span>, 손 시리면 얇은 장갑 · 낮 13°엔 아우터 벗고 이너만, 사무실 냉난방 대비 얇은 가디건 하나 · 퇴근길 비 80%라 <span class="hi">접이식 우산</span>과 젖어도 되는 신발</span></div></div>
         <div class="g2"><span class="num">✈️</span><div><b>나트랑 12/3~12/6 참고</b><span>25~29°로 덥지만 비·이슬비 65~91% — 얇은 우비나 작은 우산 챙기세요</span></div></div>
       </div>
       <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:11px">내일 09:00 사전입국신고 하러 나갈 때 4°예요. 오늘 밤엔 창문 꼭 닫고 주무세요.</p>
-      <p style="font-size:10px;color:#9AB0C6;font-weight:600;margin-top:6px;line-height:1.6">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> · 12/1(화) 20:41 조회 기준, 예보는 바뀔 수 있어요</p>
+      <p style="font-size:10px;color:#9AB0C6;font-weight:600;margin-top:6px;line-height:1.6">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> · 12/1(화) 20:43 조회 기준, 예보는 바뀔 수 있어요</p>
     </article>
 
   </div>
