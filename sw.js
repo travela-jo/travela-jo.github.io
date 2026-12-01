@@ -1,5 +1,5 @@
 /* 꿀주먹트립 서비스 워커 — 앱 껍데기는 오프라인에서도 열린다 */
-var CACHE = 'travel-planner-v8';
+var CACHE = 'travel-planner-v9';
 var TILES = 'travel-planner-tiles-v2';
 var SHELL = [
   './',

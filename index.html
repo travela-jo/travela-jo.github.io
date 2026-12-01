@@ -112,6 +112,7 @@ main.map-mode{overflow:hidden;padding:0;display:flex;flex-direction:column}
 .cat{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--c,#0fbfa6);background:color-mix(in srgb,var(--c,#0fbfa6) 12%,#fff);border-radius:7px;padding:2px 7px}
 .tcard strong{display:block;font-size:15px;font-weight:700;margin:5px 0 0;letter-spacing:-.01em}
 .tcard .memo{font-size:12.5px;color:#5d7482;margin-top:3px;white-space:pre-wrap}
+.tcard .memo a,.pop a.memolink{color:#1d7fc4;text-decoration:underline;word-break:break-all}
 .tcard .pinflag{font-size:11px;color:var(--mint);font-weight:700;margin-top:5px;display:inline-block}
 .tacts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
 .mini{
@@ -386,6 +387,12 @@ function esc(s){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
   });
 }
+/* 메모 안의 http(s) 주소를 눌러서 열 수 있게 */
+function linkify(s){
+  return esc(s).replace(/(https?:\/\/[^\s<]+)/g, function(u){
+    return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+  });
+}
 function pad2(n){ return String(n).padStart(2,'0'); }
 function todayISO(){
   var d = new Date();
@@ -531,7 +538,7 @@ function sampleState(){
       item('2026-12-03','19:30','인천공항 도착','etc','',37.4602,126.4407),
       item('2026-12-03','21:50','인천공항 출발 (7C2303)','flight','제주항공 · 깜라인 01:10 도착 예정',37.4602,126.4407),
       /* Day 2 */
-      item('2026-12-04','01:10','깜라인공항 도착','flight','베나자 VIP 패스트트랙(확정) · 스타인월드 픽업',11.9982,109.2194),
+      item('2026-12-04','01:10','깜라인공항 도착','flight','베나자 VIP 패스트트랙(확정) · 스타인월드 픽업 확정: 공항 4번 기둥 · 승용차(최대 2명) · Havana 호텔행\n안내 링크(출발 하루 전 12/2 최종 안내): https://www.starinworld.com/amend/4',11.9982,109.2194),
       item('2026-12-04','02:00','하바나 나트랑 호텔 체크인','stay','새벽 2시 레이트 체크인 요청',12.2449,109.1959),
       item('2026-12-04','12:00','찬 스파','spa','CHAN SPA · 32 Hùng Vương · 발마사지',12.2406,109.1948),
       item('2026-12-04','14:00','목식당 (해피아워 10%)','food','74 Hồng Bàng · 15시 전 주문 10% 할인 · 카톡 2층 예약 권장',12.2405,109.1895),
@@ -539,7 +546,7 @@ function sampleState(){
       item('2026-12-04','17:00','화이트스파&네일','spa','네일 & 패디 + 90분 마사지 코스 (예약금 30만동 입금완)',12.2389,109.1900),
       /* Day 3 */
       item('2026-12-05','09:30','야사카 세신스파 (Han Beauty)','spa','120분 코스 · 얼굴 각질 빼고 수분팩만 요청',12.2491,109.1961),
-      item('2026-12-05','13:00','Pixu Makeup','etc','125 Thích Quảng Đức · 내추럴 메이크업 시안 지참',12.2411,109.1776),
+      item('2026-12-05','13:00','Pixu Makeup (확정)','etc','확정 · 125 Thích Quảng Đức (xoài studio 건물, VCN Phước Hải) · 내추럴 메이크업 시안 지참\n지도: https://maps.app.goo.gl/43dbGZX8Xz4tNT267',12.2411,109.1777),
       item('2026-12-05','14:30','포한푹 뚝배기 쌀국수','food','19 Ngô Gia Tự · 75,000동 · 현금만 가능',12.2441,109.1911),
       item('2026-12-05','15:30','롯데마트 냐짱점 + 1층 가디언','sight','쿨링 라이너·치약·니베아·바세린 쿨링·코쿤·먹거리 쇼핑',12.2517,109.1770),
       item('2026-12-05','18:30','피자 포피스 / 야시장 아이쇼핑','food','쉐라톤점 또는 시내 야시장 가볍게 구경',12.2463,109.1961),
@@ -711,7 +718,7 @@ function itemCard(it, idx, total){
       '<div class="tcard" role="button" tabindex="0" data-act="edit-item" data-id="' + it.id + '">' +
         '<span class="cat" style="--c:' + cat.color + '">' + cat.icon + ' ' + esc(cat.label) + '</span>' +
         '<strong>' + esc(it.title) + '</strong>' +
-        (it.memo ? '<p class="memo">' + esc(it.memo) + '</p>' : '') +
+        (it.memo ? '<p class="memo">' + linkify(it.memo) + '</p>' : '') +
         (hasPin ? '<span class="pinflag">📍 지도 핀</span>' : '') +
       '</div>' +
       '<div class="tacts">' +
@@ -839,7 +846,7 @@ function popupHTML(it, n){
   return '<div class="pop">' +
     '<b>' + n + '. ' + esc(it.title) + '</b>' +
     '<span>' + esc(timeLabel(it.time)) + ' · ' + cat.icon + ' ' + esc(cat.label) + '</span>' +
-    (it.memo ? '<p>' + esc(it.memo) + '</p>' : '') +
+    (it.memo ? '<p>' + linkify(it.memo) + '</p>' : '') +
     '<a href="' + gmapsDirUrl(it) + '" target="_blank" rel="noopener">구글맵 길찾기 →</a>' +
   '</div>';
 }
