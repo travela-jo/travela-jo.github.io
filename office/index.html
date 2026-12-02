@@ -479,6 +479,10 @@ main{padding-bottom:40px}
 .tl-item .ic{flex:0 0 22px;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:#F3F9FF;font-size:12px}
 .tl-item .tx{font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.015em;line-height:1.45}
 .tl-item .tx b{color:var(--ink);font-weight:800}
+.tl-item.done .tx{color:#7B93A9;text-decoration:line-through;text-decoration-color:rgba(120,145,170,.45)}
+.tl-item.done .tx b{color:#7B93A9}
+.tl-item.done .ic{background:#E9F8F1}
+.tl-item .ok{flex:0 0 auto;align-self:center;font-size:10px;font-weight:800;color:#0F6B5B;background:#E4F8F3;border:1px solid rgba(45,180,150,.3);border-radius:7px;padding:1px 6px;white-space:nowrap}
 
 /* routine */
 .routine-list{margin-top:6px}
@@ -674,7 +678,7 @@ footer{
       </div>
     </div>
     <div class="top-meta">
-      <span class="stamp">업데이트 2026.12.02 (수) 10:22</span>
+      <span class="stamp">업데이트 2026.12.02 (수) 12:52</span>
       <span class="ddbadge"><i></i>✈️ 나트랑 D-1</span>
     </div>
   </div>
@@ -699,7 +703,7 @@ footer{
     </div>
     <div>
       <div class="bubble-name" id="bubbleName">만두</div>
-      <p class="bubble-text" id="bubbleText">아라님, 3D 비서실에 오늘도 여덟 명이 출근했어요 🩵 아침 <b>2도</b>라 따뜻한 코트에 목도리 챙기시고, <b>나트랑 D-1</b> · 09:00 사전입국신고만 남았어요. 밤 11시부터 비예요! 아래 동물 비서를 눌러 보세요!</p>
+      <p class="bubble-text" id="bubbleText">아라님, 3D 비서실에 오늘도 여덟 명이 출근했어요 🩵 아침 <b>2도</b>라 따뜻한 코트에 목도리 챙기시고, <b>나트랑 D-1</b> · 사전입국신고까지 끝나서 이제 <b>내일 밤 출국</b>만 남았어요. 밤 11시부터 비예요! 아래 동물 비서를 눌러 보세요!</p>
     </div>
    </div>
   </div>
@@ -717,7 +721,7 @@ footer{
    <div class="crew">
      <div class="crew-h"><span class="live"></span>오늘 출근한 동물 비서들<small>8명 · 눌러서 인사</small></div>
      <div class="crew-list">
-      <button type="button" class="chip hot" data-name="뭉치" data-tab="travel" data-target="card-nhatrang" data-msg="저는 뭉치, 여행 비서예요 ✈️ 나트랑은 <b>D-1</b>, 내일 밤 출발이에요! 오늘 09:00 사전입국신고만 남았어요." aria-label="뭉치 · 여행 비서 — 인사 듣고 바로 가기">
+      <button type="button" class="chip hot" data-name="뭉치" data-tab="travel" data-target="card-nhatrang" data-msg="저는 뭉치, 여행 비서예요 ✈️ 나트랑은 <b>D-1</b>, 내일 밤 출발이에요! 준비는 <b>12 / 12</b> 다 끝났어요." aria-label="뭉치 · 여행 비서 — 인사 듣고 바로 가기">
         <span class="ava ava-travel" aria-hidden="true"></span>
         <b>뭉치</b><small>여행</small>
       </button>
@@ -806,7 +810,7 @@ footer{
   <div class="cards">
 
     <article class="card" id="card-nhatrang" data-cat="travel">
-      <div class="by"><span class="ava ava-travel" aria-hidden="true"></span><span class="by-t"><b>뭉치</b><em>여행 비서</em><i>내일 밤 출발! 남은 건 사전입국신고(PAI) 하나예요.</i></span></div>
+      <div class="by"><span class="ava ava-travel" aria-hidden="true"></span><span class="by-t"><b>뭉치</b><em>여행 비서</em><i>내일 밤 출발! 준비 12개 모두 끝났어요.</i></span></div>
       <div class="card-h">
         <div>
           <div class="card-title">나트랑 3박 4일 힐링 여행</div>
@@ -820,8 +824,8 @@ footer{
         <span class="pt">깜라인</span>
       </div>
       <div class="prog">
-        <div class="prog-bar"><i style="width:92%"></i></div>
-        <span class="prog-txt">11 / 12 완료</span>
+        <div class="prog-bar"><i style="width:100%"></i></div>
+        <span class="prog-txt">12 / 12 완료</span>
       </div>
       <div class="divider"></div>
       <div class="card-sub" style="margin:0 0 4px;color:#2E86D9">✅ 끝난 준비</div>
@@ -834,11 +838,10 @@ footer{
         <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>09:30 야사카 세신스파</b> 확정</span></div>
         <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>13:00 Pixu Makeup</b> 확정<span class="mini">125 Thích Quảng Đức (xoài studio 건물) · <a href="https://maps.app.goo.gl/43dbGZX8Xz4tNT267" target="_blank" rel="noopener">지도</a></span></span></div>
         <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span><b>환전 완료</b> (USD 200 · 12/3 인천공항 T1 수령 + 트래블머니)</span></div>
+        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span><b>사전입국신고(PAI)</b> 제출 완료<span class="mini">12/4 입국분 · 12/2 09:00 접수 완료</span></span></div>
       </div>
-      <div class="card-sub" style="margin:12px 0 4px;color:#C2410C">⏳ 남은 것 1개</div>
-      <div class="rows">
-        <div class="row todo"><span class="tick"></span><span><b>오늘 09:00 사전입국신고</b> 작성<span class="mini">12/4 입국분 · 09:00 오픈 · 항공편·숙소명 필요</span></span><span class="when soon">오늘</span></div>
-      </div>
+      <div class="card-sub" style="margin:12px 0 4px;color:#0F6B5B">✅ 남은 것 0개 — 출국만 앞뒀어요</div>
+      <p style="font-size:11.5px;color:var(--ink2);font-weight:700;margin:2px 0 0;line-height:1.55">12개 준비 전부 끝났어요. 12/3(목) 밤 <b>인천 T1</b>에서 USD 200만 찾으시면 돼요.</p>
       <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:10px;line-height:1.6">
         ※ 현지 : 오늘(12/2) 칸호아에 <b>뇌우·국지호우 주의보</b>(15~30mm·국지 80mm), 파고 2~4m로 <b>해변 입수 금지 유지</b>예요. 도착일(12/3)도 비 90%라 호텔 수영장·시내 마사지·세신 위주로 다니시고 우비·작은 우산 챙기세요.
       </p>
@@ -935,7 +938,7 @@ footer{
       </div>
       <div class="tl">
         <div class="tl-day"><span class="d">12/2 (수)</span><span class="l"></span><span class="left">오늘</span></div>
-        <div class="tl-item"><span class="tm">09:00</span><span class="ic">🛂</span><span class="tx">나트랑 <b>사전입국신고</b> — 12/4 입국분 작성 (오늘 09:00 오픈)</span></div>
+        <div class="tl-item done"><span class="tm">09:00</span><span class="ic">✅</span><span class="tx">나트랑 <b>사전입국신고</b> — 12/4 입국분 제출 완료</span><span class="ok">완료</span></div>
         <div class="tl-item"><span class="tm">09:00</span><span class="ic">🏠</span><span class="tx"><b>청량리 롯데캐슬 하이루체</b> 무순위 접수 (09:00~17:30 · 하루만)</span></div>
         <div class="tl-item"><span class="tm">15:00</span><span class="ic">🎉</span><span class="tx"><b>국가보훈부·여성인권진흥원</b> 발표 확인</span></div>
         <div class="tl-item"><span class="tm">퇴근 후</span><span class="ic">🩺</span><span class="tx"><b>금강한의원</b> (신대방삼거리역 2번 출구 · ~20:00 야간진료)</span></div>
@@ -1030,7 +1033,7 @@ footer{
         <div class="g2"><span class="num">🧥</span><div><b>오늘 옷차림</b><span>아침 2°라 따뜻한 울 코트나 경량 패딩 + 목도리, 기모 슬랙스 · 낮 14°엔 아우터 벗고 이너만, 사무실 대비 얇은 가디건 · 퇴근 늦으면 <span class="hi">접이식 우산 필수</span></span></div></div>
         <div class="g2"><span class="num">✈️</span><div><b>나트랑 12/3~12/6 참고</b><span>25~29°에 비·이슬비 61~90% · 오늘 새벽 칸호아 <span class="hi">뇌우·높은 파도(2~3m) 주의보</span>, 해변 입수 금지 유지 — 마사지·실내 위주로</span></div></div>
       </div>
-      <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:11px">오늘 09:00 사전입국신고 하러 나갈 때 4°예요. 밤 11시부터 비라 우산 꼭 챙기고, 창문 닫고 주무세요.</p>
+      <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:11px">오늘 아침 4°였고 사전입국신고는 마쳤어요. 밤 11시부터 비라 우산 꼭 챙기고, 창문 닫고 주무세요.</p>
       <p style="font-size:10px;color:#9AB0C6;font-weight:600;margin-top:6px;line-height:1.6">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> · 12/2(수) 07:27 조회 기준, 예보는 바뀔 수 있어요</p>
     </article>
 
