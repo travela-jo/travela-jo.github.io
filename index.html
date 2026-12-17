@@ -615,6 +615,15 @@ var QD_BEER_MEMO = '八大关 풍경구 · 花石楼·제2해수욕장 바닷가
   '맥주박물관 1공장(본관, 登州路56号)은 2026.12.1~2027.6월 말 리모델링 휴관 중 (2027.2.21 일부 재개관 예정) → 등주루 길의 1903 빵집·굿즈샵만 영업\n'+
   '대안: 칭다오 맥주 2공장 「순생투어」(台柳路602号 · 08:30~16:00 입장 · 온라인 사전예약제 · 원액+순생 각 1잔·맥주안주 콩 포함) — 춘허러우에서 차 15분';
 
+/* 2일차 저녁: 무예슬거 양꼬치 (四平路39号甲 · 좌표는 WGS-84, OSM·앱 지도 기준) */
+var QD_WUYE_MEMO = '牧野石歌羊肉串·活烤海鲜 (延吉路店) · 四平路39号甲 (연길로·체육가 교차로 서쪽 10m) · 타이동 야시장까지 도보 10~15분\n'+
+  '평일 16:30 오픈(주말 11:30~) · 17:00은 오픈 직후라 웨이팅 없음, 18시 넘으면 줄 섬 → 피크 전 이른 저녁 추천\n'+
+  '직원이 다 구워줌 · 어린양 꼬치 + 오이무침(拍黄瓜) + 연유식빵 + 또띠아에 싸 먹기 · 생마늘은 무료(구운 마늘꼬치는 따로 주문)\n'+
+  '디엔핑에서 牧野石歌羊肉串·活烤海鲜(延吉路店) 검색해 세트 할인(오렌지 2인 169위안 · 1인 80~90위안) · 주문은 테이블 QR(알리페이·위챗)';
+var QD_TAEDONG_OLD_MEMO = '台东夜市 · 생과일주스 9.9위안 · 망고 15위안 · 꼬치/꿔바로우 가볍게';
+var QD_TAEDONG_MEMO = '台东夜市 · 무예슬거에서 도보 10~15분 산책 · 생과일주스 9.9위안·망고 15위안 가볍게 입가심 · 20:00 무씨진공부까지 차 10분';
+var QD_WUYE_KEY = 'travel-planner-qingdao-wuyeshige';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -658,7 +667,8 @@ function qingdaoTrip(){
       item('2027-01-01','12:00','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
       item('2027-01-01','12:40','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
       item('2027-01-01','14:30','팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)','sight',QD_BEER_MEMO,36.0508,120.3472),
-      item('2027-01-01','17:30','타이동 야시장','food','台东夜市 · 생과일주스 9.9위안 · 망고 15위안 · 꼬치/꿔바로우 가볍게',36.08349,120.35039),
+      item('2027-01-01','17:00','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
+      item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
       /* Day 3 · 1/2(토) 쇼핑 · 로컬 맛집 · 마지막 힐링 */
@@ -762,6 +772,52 @@ function patchQingdaoBeerMuseum(){
   target.lng = 120.3472;
   saveState();
   return true;
+}
+
+/* 이미 저장된 칭다오 여행에 2일차 17:00 무예슬거 양꼬치 저녁을 넣고 타이동 야시장을 18:15로 옮긴다
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 시간·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoWuyeshige(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !trip.items) return false;
+  var changed = false;
+
+  // 1) 무예슬거 일정이 없으면 타이동 야시장 바로 앞(같은 날 마지막 일정)에 넣는다
+  var has = false;
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(it.date === '2027-01-01' && it.title && it.title.indexOf('무예슬거') >= 0){ has = true; break; }
+  }
+  if(!has){
+    var newItem = {id:uid(), date:'2027-01-01', time:'17:00', title:'무예슬거 양꼬치 저녁',
+                   category:'food', memo:QD_WUYE_MEMO, lat:36.08479, lng:120.35695};
+    var insertAt = -1, lastOfDay = -1;
+    for(var j = 0; j < trip.items.length; j++){
+      var jt = trip.items[j];
+      if(jt.date !== '2027-01-01') continue;
+      lastOfDay = j;
+      if(insertAt < 0 && jt.title && jt.title.indexOf('타이동') >= 0) insertAt = j;
+    }
+    if(insertAt < 0) insertAt = lastOfDay >= 0 ? lastOfDay + 1 : trip.items.length;
+    trip.items.splice(insertAt, 0, newItem);
+    changed = true;
+  }
+
+  // 2) 타이동 야시장은 17:30 → 18:15 (사용자가 다른 시간으로 바꿔 두었으면 그대로 둔다)
+  for(var k = 0; k < trip.items.length; k++){
+    var td = trip.items[k];
+    if(td.date === '2027-01-01' && td.title && td.title.indexOf('타이동') >= 0){
+      if(td.time === '17:30' || td.time === '17:00'){ td.time = '18:15'; changed = true; }
+      if(td.memo === QD_TAEDONG_OLD_MEMO){ td.memo = QD_TAEDONG_MEMO; changed = true; }
+      break;
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('2일차에 무예슬거 양꼬치 저녁을 넣고 타이동 야시장을 18:15로 옮겼어요');
+  }
+  return changed;
 }
 
 /* =======================================================================
@@ -2131,8 +2187,10 @@ function handleAction(act, el){
       if(qr === 'added'){ closeModal(); render(); toast('칭다오 3박 4일 여행을 추가했어요!'); }
       else if(qr === 'exists'){
         var qpatched = patchQingdaoBeerMuseum();
+        var qwuye = patchQingdaoWuyeshige(true);
         closeModal(); render();
-        toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!' : '이미 추가된 칭다오 여행으로 이동했어요');
+        toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
+              : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!' : '이미 추가된 칭다오 여행으로 이동했어요'));
       }
       break;
     }
@@ -2324,6 +2382,16 @@ document.addEventListener('keydown', function(ev){
    시작
    ======================================================================= */
 state = loadState();
+
+/* 이미 칭다오 여행을 저장해 둔 기기에도 2일차 무예슬거 양꼬치 저녁이 한 번만 자동으로 들어가게 한다
+   (사용자가 지운 일정을 다시 넣지 않도록 표시를 남긴다) */
+try{
+  var qdSaved = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(qdSaved && !localStorage.getItem(QD_WUYE_KEY)){
+    if(patchQingdaoWuyeshige(true)) toast('2일차에 무예슬거 양꼬치 저녁을 넣고 타이동 야시장을 18:15로 옮겼어요');
+    localStorage.setItem(QD_WUYE_KEY, '1');
+  }
+}catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
     try{ history.replaceState(null, '', location.pathname); }catch(e){}
@@ -2352,7 +2420,10 @@ function clearPresetQuery(){
       var r = addQingdaoPreset();
       if(r === 'added') toast('칭다오 3박 4일 여행을 추가했어요!');
       else if(r === 'exists'){
-        if(patchQingdaoBeerMuseum()) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
+        var qbeer = patchQingdaoBeerMuseum();
+        var qwuye = patchQingdaoWuyeshige(true);
+        if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
+        else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
