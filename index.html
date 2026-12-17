@@ -362,8 +362,8 @@ var EXP_CATS = [
   {id:'etc',     label:'기타',        icon:'📌'}
 ];
 
-var CURRENCIES = ['KRW','VND','JPY','USD'];
-var DEFAULT_RATES = {VND:0.055, JPY:9.5, USD:1380};
+var CURRENCIES = ['KRW','VND','JPY','USD','CNY'];
+var DEFAULT_RATES = {VND:0.055, JPY:9.5, USD:1380, CNY:195};
 var DAY_COLORS = ['#0fbfa6','#3aa0ee','#f0a13c','#8b5cf6','#ec6aa8','#22c55e','#0ea5e9'];
 var WEEK = ['일','월','화','수','목','금','토'];
 var TABS = [
@@ -453,7 +453,7 @@ function normalizeState(s){
   if(!Array.isArray(s.trips)) s.trips = [];
   if(!s.rates || typeof s.rates !== 'object') s.rates = Object.assign({KRW:1}, DEFAULT_RATES);
   if(!s.rates.KRW) s.rates.KRW = 1;
-  ['VND','JPY','USD'].forEach(function(c){
+  ['VND','JPY','USD','CNY'].forEach(function(c){
     if(typeof s.rates[c] !== 'number' || !isFinite(s.rates[c])) s.rates[c] = DEFAULT_RATES[c];
   });
   s.trips.forEach(function(t){
@@ -603,6 +603,139 @@ function sampleState(){
     rates: Object.assign({KRW:1}, DEFAULT_RATES),
     trips: [trip]
   };
+}
+
+/* =======================================================================
+   프리셋: 칭다오 3박 4일 (2026-12-31 ~ 2027-01-03)
+   - ?preset=qingdao-1231 로 열거나 내 여행 목록에서 추가한다
+   - 공개 저장소이므로 예약번호·이름·연락처는 넣지 않는다
+   ======================================================================= */
+function qingdaoTrip(){
+  function item(date, time, title, category, memo, lat, lng){
+    return {id:uid(), date:date, time:time, title:title, category:category,
+            memo:memo || '', lat:(lat == null ? null : lat), lng:(lng == null ? null : lng)};
+  }
+  function ck(cat, label, done){
+    return {id:uid(), cat:cat, label:label, done:!!done};
+  }
+  var HOTEL = [36.067289, 120.383439];
+  var MIXC  = [36.0668, 120.3724];
+  var ICN2  = [37.46847, 126.434742];
+  var TAO1  = [36.3608, 120.0870];
+  return {
+    id: 'qingdao-1231',
+    preset: 'qingdao-1231',
+    title: '칭다오 3박 4일 힐링',
+    startDate: '2026-12-31',
+    endDate: '2027-01-03',
+    note: '혼자 힐링 · 진에어 LJ0841/LJ0842 · 홀리데이 인 칭다오 시티 센터 3박',
+    defaultCurrency: 'CNY',
+    items: [
+      /* Day 1 · 12/31(목) 도착 · 네일 · 5·4광장 야경 */
+      item('2026-12-31','03:15','광나루역 극동아파트 · N6703 심야버스','move','N6703 심야버스 → 05:00경 인천공항 T2 도착 · 티머니GO 예매·정류장 위치 미리 확인',37.544268,127.103221),
+      item('2026-12-31','05:00','인천공항 T2 도착','move','체크인 카운터·면세점 · 아침 식사',ICN2[0],ICN2[1]),
+      item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
+      item('2026-12-31','08:15','칭다오 교동공항(T1) 도착','flight','입국수속 후 디디추싱으로 호텔 이동 (약 45~50분 · 100~130위안)',TAO1[0],TAO1[1]),
+      item('2026-12-31','09:30','호텔 짐 보관','stay','홀리데이 인 칭다오 시티 센터 · 체크인은 14:00부터, 프런트에 짐 맡기고 출발',HOTEL[0],HOTEL[1]),
+      item('2026-12-31','10:30','완샹청(MixC) · 루위 점심','food','炉鱼(LUYU) 마늘 농어찜 소자 약 2.8만 원 · 헤이티(HEYTEA) 망고/포도 티 · 완샹청 5층',MIXC[0],MIXC[1]),
+      item('2026-12-31','13:30','일캐럿네일 젤네일','etc','一克拉美甲美睫 · 海门路17号 海纳尊邸 2단원 601 (1층 철문 → 엘리베이터 6층) · 케어+젤네일 138위안 · 200위안 넘으면 나눠 결제\n대안: 就是这家·美甲美睫(5·4광장점) 자석젤+오버레이 148위안',36.064307,120.371474),
+      item('2026-12-31','15:30','호텔 체크인 & 휴식','stay','피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분',HOTEL[0],HOTEL[1]),
+      item('2026-12-31','18:00','선가어수교 저녁','food','船歌鱼水饺 5·4광장점 (东海西路37号) · 새우·삼치 물만두 1인분 · 혼자 식사 가능',36.06185,120.38310),
+      item('2026-12-31','19:30','5·4광장 레이저쇼','sight','五月的风 · 레이저쇼 19:30 시작 · 완전 롱패딩 타임',36.06123,120.38015),
+      item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
+      item('2026-12-31','20:40','영족당 발·전신 마사지','spa','盈足堂 · 海门路57号 (샹그릴라 맞은편) · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청',36.0650,120.3718),
+
+      /* Day 2 · 1/1(금) 새해 구시가지 · 야시장 */
+      item('2027-01-01','09:30','소어산 공원 · 란차오거 전망대','sight','小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음',36.05867,120.33128),
+      item('2027-01-01','10:45','신호산 공원 (선택)','sight','信号山公园 · 소어산에서 도보 약 15분 · 30분 코스. 빡빡하면 생략하고 천주교당으로',36.06633,120.32644),
+      item('2027-01-01','11:20','천주교당 & 중산로','sight','圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기',36.06801,120.31565),
+      item('2027-01-01','12:00','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
+      item('2027-01-01','12:40','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
+      item('2027-01-01','14:30','칭다오 맥주박물관','sight','青岛啤酒博物馆 (登州路56号) · 술 안 마시면 구경 1시간 컷 · 옆 덩저우루\n대안: 팔대관 별장 거리 카페',36.07897,120.34256),
+      item('2027-01-01','17:30','타이동 야시장','food','台东夜市 · 생과일주스 9.9위안 · 망고 15위안 · 꼬치/꿔바로우 가볍게',36.08349,120.35039),
+      item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
+
+      /* Day 3 · 1/2(토) 쇼핑 · 로컬 맛집 · 마지막 힐링 */
+      item('2027-01-02','09:00','호텔 피트니스 & 아침','stay','피트니스 06:00~23:00 무료 · 여유로운 아침',HOTEL[0],HOTEL[1]),
+      item('2027-01-02','11:00','완샹청 쇼핑','sight','완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트',MIXC[0],MIXC[1]),
+      item('2027-01-02','13:00','샹이거 1인 북경오리','food','上逸阁老北京焖炉烤鸭 (漳州二路115号甲) · A세트 65위안 · 예약 불가(오픈런·웨이팅) · 11:00~21:30\n대안: 완샹청 5층 희가훠궈 1인 59.9위안',36.06650,120.39570),
+      item('2027-01-02','15:00','완샹청 카페 & 아이쇼핑','food','茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디',MIXC[0],MIXC[1]),
+      item('2027-01-02','17:30','카이하이 해산물 저녁','food','开海红岛海鲜虾水饺 (완샹청 4층 L422) · 새우만두·바지락 볶음 · 11:00~14:00 / 17:00~21:00 · 차 자리비 3위안',MIXC[0],MIXC[1]),
+      item('2027-01-02','19:30','마지막 전신+발 마사지 90분','spa','盈足堂 (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30',36.0650,120.3718),
+      item('2027-01-02','21:00','짐 정리 & 취침','stay','내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에',HOTEL[0],HOTEL[1]),
+
+      /* Day 4 · 1/3(일) 오전 귀국 */
+      item('2027-01-03','06:30','체크아웃 · 공항 이동','move','디디추싱 45~50분 · 새벽이라 차 잡는 데 5분 여유',HOTEL[0],HOTEL[1]),
+      item('2027-01-03','07:25','교동공항(T1) 도착','move','국제선 출국수속 · 09:20 출발',TAO1[0],TAO1[1]),
+      item('2027-01-03','09:20','LJ0842 칭다오 출발','flight','진에어 · 위탁 15kg 포함 · 11:50 인천 T2 도착',TAO1[0],TAO1[1]),
+      item('2027-01-03','11:50','인천공항 T2 도착','flight','점심쯤 집 복귀',ICN2[0],ICN2[1])
+    ],
+    flights: [
+      {id:uid(), leg:'out', airline:'진에어', flightNo:'LJ0841', date:'2026-12-31',
+       depAirport:'인천 (T2)', arrAirport:'칭다오 교동 (T1)', depTime:'07:20', arrTime:'08:15', arrNextDay:false,
+       bookingNo:'', seat:'', memo:'위탁수하물 15kg 포함 · 광나루역 극동아파트 03:15 N6703 심야버스 → 05:00경 T2'},
+      {id:uid(), leg:'back', airline:'진에어', flightNo:'LJ0842', date:'2027-01-03',
+       depAirport:'칭다오 교동 (T1)', arrAirport:'인천 (T2)', depTime:'09:20', arrTime:'11:50', arrNextDay:false,
+       bookingNo:'', seat:'', memo:'위탁수하물 15kg 포함 · 06:30경 호텔 출발'}
+    ],
+    stays: [
+      {id:uid(), name:'홀리데이 인 칭다오 시티 센터', nameEn:'Holiday Inn Qingdao City Centre By IHG',
+       checkIn:'2026-12-31T14:00', checkOut:'2027-01-03T12:00',
+       roomType:'스탠다드 룸 (1인)', address:'1 Xuzhou Road, Shinan District, Qingdao',
+       lat:HOTEL[0], lng:HOTEL[1], memo:'피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분 · 완샹청 도보 15분'}
+    ],
+    others: [
+      {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:30', ref:'',
+       memo:'海门路17号 海纳尊邸 2단원 601 · 위챗으로 1~2일 전 예약 · 케어+젤네일 138위안 (200위안 넘으면 나눠 결제)'},
+      {id:uid(), name:'영족당 (盈足堂)', date:'2026-12-31', time:'20:40', ref:'',
+       memo:'海门路57号 · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청'},
+      {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
+       memo:'云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807'}
+    ],
+    expenses: [],
+    checklist: [
+      ck('서류','여권',false),
+      ck('서류','진에어 모바일 체크인 (12/30)',false),
+      ck('서류','여행자보험',false),
+      ck('결제·금융','알리페이 카드 연동',false),
+      ck('결제·금융','위챗페이 카드 연동',false),
+      ck('결제·금융','위안화 환전·트래블로그 충전',false),
+      ck('결제·금융','티머니GO N6703 예매',false),
+      ck('전자기기','중국 eSIM',false),
+      ck('전자기기','보조배터리 (기내 반입)',false),
+      ck('전자기기','충전기·케이블',false),
+      ck('전자기기','중국형 멀티 어댑터',false),
+      ck('의류·소지품','롱패딩',false),
+      ck('의류·소지품','목도리·장갑',false),
+      ck('의류·소지품','핫팩',false),
+      ck('의류·소지품','편한 운동화',false),
+      ck('의류·소지품','운동복 (피트니스)',false),
+      ck('건강','상비약',false),
+      ck('건강','립밤·핸드크림',false),
+      ck('건강','마스크',false),
+      ck('기타','일캐럿네일 위챗 예약',false),
+      ck('기타','영족당·무씨진공부 예약',false),
+      ck('기타','번역 앱(파파고)·따종디엔핑 설치',false)
+    ]
+  };
+}
+
+/* 칭다오 프리셋을 새 여행으로 추가(이미 있으면 그 여행으로 이동) */
+function addQingdaoPreset(skipConfirm){
+  var existing = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(existing){
+    state.activeTripId = existing.id;
+    ui.day = 0; ui.mapAll = false; ui.tab = 'schedule';
+    saveState();
+    return 'exists';
+  }
+  if(!skipConfirm && !confirm('만두가 정리한 칭다오 3박 4일(12/31~1/3) 여행을 새 여행으로 추가할까요?\n지금 보고 있는 여행 기록은 그대로 남습니다.')) return 'canceled';
+  var trip = qingdaoTrip();
+  state.trips.push(trip);
+  state.activeTripId = trip.id;
+  ui.day = 0; ui.mapAll = false; ui.tab = 'schedule';
+  saveState();
+  return 'added';
 }
 
 /* =======================================================================
@@ -790,7 +923,16 @@ function mapView(trip){
 
 /* 지도: OpenFreeMap 벡터 타일 + MapLibre GL (레티나에서도 선명, 지명은 영문 우선) */
 var MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
-var MAP_CENTER = [109.1959, 12.2449]; // 나트랑
+var MAP_CENTER = [109.1959, 12.2449]; // 나트랑(기본값)
+// 여행의 첫 좌표를 지도 중심으로 쓴다(여행지가 바뀌어도 엉뚱한 곳에서 시작하지 않게)
+function tripCenter(trip){
+  if(!trip) return MAP_CENTER;
+  var first = trip.items.find(function(it){ return it.lat != null && it.lng != null; });
+  if(first) return [first.lng, first.lat];
+  var st = (trip.stays || []).filter(function(s){ return s.lat != null && s.lng != null; })[0];
+  if(st) return [st.lng, st.lat];
+  return MAP_CENTER;
+}
 var MAP_FALLBACK_STYLE = {version: 8, sources: {}, layers: [
   {id: 'bg', type: 'background', paint: {'background-color': '#eef2ef'}}
 ]};
@@ -934,7 +1076,7 @@ function drawMap(trip){
     allPts.forEach(function(p){ b.extend(p); });
     map.fitBounds(b, {padding: 38, maxZoom: 15, duration: 0});
   } else {
-    map.jumpTo({center: MAP_CENTER, zoom: 12});
+    map.jumpTo({center: tripCenter(trip), zoom: 12});
   }
 }
 
@@ -954,7 +1096,7 @@ function initMapView(trip){
       map = new window.maplibregl.Map({
         container: el,
         style: style,
-        center: MAP_CENTER,
+        center: tripCenter(trip),
         zoom: 12,
         attributionControl: {compact: true},
         dragRotate: false,
@@ -1105,7 +1247,7 @@ function expensesView(trip){
     '</div>';
   }).join('');
 
-  var rateRow = ['VND','JPY','USD'].map(function(c){
+  var rateRow = CURRENCIES.filter(function(c){ return c !== 'KRW'; }).map(function(c){
     return '<label class="rate"><span>1 ' + c + '</span>' +
       '<input type="number" step="any" inputmode="decimal" value="' + state.rates[c] + '" data-rate="' + c + '" aria-label="' + c + ' 환율">' +
       '<em>원</em></label>';
@@ -1344,7 +1486,8 @@ function openTripsModal(){
       '</div>';
     }).join('') +
   '</div>' +
-  '<button type="button" class="btn ghost full" data-act="new-trip">+ 새 여행 추가</button>';
+  '<button type="button" class="btn ghost full" data-act="new-trip">+ 새 여행 추가</button>' +
+  '<button type="button" class="btn ghost full" style="margin-top:8px" data-act="add-qingdao">🇨🇳 칭다오 3박 4일 (12/31~1/3) 일정 추가</button>';
   openModal({title:'내 여행', body:body});
 }
 
@@ -1814,7 +1957,7 @@ function openOtherForm(o){
 function openExpenseForm(e){
   var trip = activeTrip(); if(!trip) return;
   var isNew = !e;
-  var cur = e || {title:'', amount:'', currency:'VND', category:'food', date: todayISO()};
+  var cur = e || {title:'', amount:'', currency: (trip && trip.defaultCurrency) || 'VND', category:'food', date: todayISO()};
   var days = tripDays(trip);
   var inRange = days.some(function(d){ return d.date === cur.date; });
   if(isNew && !inRange) cur.date = days.length ? days[0].date : todayISO();
@@ -1957,6 +2100,12 @@ function handleAction(act, el){
       closeModal();
       openTripForm(null);
       break;
+    case 'add-qingdao': {
+      var qr = addQingdaoPreset();
+      if(qr === 'added'){ closeModal(); render(); toast('칭다오 3박 4일 여행을 추가했어요!'); }
+      else if(qr === 'exists'){ closeModal(); render(); toast('이미 추가된 칭다오 여행으로 이동했어요'); }
+      break;
+    }
     case 'edit-trip':
       openTripForm(state.trips.find(function(t){ return t.id === el.dataset.id; }));
       break;
@@ -2145,10 +2294,16 @@ document.addEventListener('keydown', function(ev){
    시작
    ======================================================================= */
 state = loadState();
+function clearPresetQuery(){
+  if(window.history && history.replaceState){
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  }
+}
 (function applyPresetIfRequested(){
   try{
     var params = new URLSearchParams(location.search);
-    if(params.get('preset') === 'nhatrang-1203'){
+    var preset = params.get('preset');
+    if(preset === 'nhatrang-1203'){
       var hadSaved = !!localStorage.getItem(STORE_KEY);
       var fresh = sampleState().trips[0];
       if(!hadSaved){
@@ -2162,9 +2317,12 @@ state = loadState();
           toast('새 일정과 준비물을 반영했어요!');
         }
       }
-      if(window.history && history.replaceState){
-        history.replaceState(null, '', location.pathname);
-      }
+      clearPresetQuery();
+    } else if(preset === 'qingdao-1231'){
+      var r = addQingdaoPreset();
+      if(r === 'added') toast('칭다오 3박 4일 여행을 추가했어요!');
+      else if(r === 'exists') toast('이미 추가된 칭다오 여행으로 이동했어요');
+      clearPresetQuery();
     }
   }catch(e){}
 })();
