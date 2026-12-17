@@ -610,6 +610,11 @@ function sampleState(){
    - ?preset=qingdao-1231 로 열거나 내 여행 목록에서 추가한다
    - 공개 저장소이므로 예약번호·이름·연락처는 넣지 않는다
    ======================================================================= */
+/* 맥주박물관 본관 휴관(2026.12.1~2027.6월 말)에 따른 2일차 대체 일정 안내 */
+var QD_BEER_MEMO = '八大关 풍경구 · 花石楼·제2해수욕장 바닷가 산책 (구역 무료 · 16:50쯤 해 지므로 16:30까지)\n'+
+  '맥주박물관 1공장(본관, 登州路56号)은 2026.12.1~2027.6월 말 리모델링 휴관 중 (2027.2.21 일부 재개관 예정) → 등주루 길의 1903 빵집·굿즈샵만 영업\n'+
+  '대안: 칭다오 맥주 2공장 「순생투어」(台柳路602号 · 08:30~16:00 입장 · 온라인 사전예약제 · 원액+순생 각 1잔·맥주안주 콩 포함) — 춘허러우에서 차 15분';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -652,7 +657,7 @@ function qingdaoTrip(){
       item('2027-01-01','11:20','천주교당 & 중산로','sight','圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기',36.06801,120.31565),
       item('2027-01-01','12:00','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
       item('2027-01-01','12:40','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
-      item('2027-01-01','14:30','칭다오 맥주박물관','sight','青岛啤酒博物馆 (登州路56号) · 술 안 마시면 구경 1시간 컷 · 옆 덩저우루\n대안: 팔대관 별장 거리 카페',36.07897,120.34256),
+      item('2027-01-01','14:30','팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)','sight',QD_BEER_MEMO,36.0508,120.3472),
       item('2027-01-01','17:30','타이동 야시장','food','台东夜市 · 생과일주스 9.9위안 · 망고 15위안 · 꼬치/꿔바로우 가볍게',36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
@@ -738,6 +743,25 @@ function addQingdaoPreset(skipConfirm){
   ui.day = 0; ui.mapAll = false; ui.tab = 'schedule';
   saveState();
   return 'added';
+}
+
+/* 이미 추가된 칭다오 여행에 옛 맥주박물관 일정이 남아 있으면 휴관 안내 일정으로 바꾼다 */
+function patchQingdaoBeerMuseum(){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !trip.items) return false;
+  var target = null;
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(it.date === '2027-01-01' && it.title && it.title.indexOf('맥주박물관') >= 0){ target = it; break; }
+  }
+  if(!target) return false;
+  if(!confirm('칭다오 맥주박물관이 2026.12.1~2027.6월 말 리모델링 휴관이라, 2일차 14:30 일정을 「팔대관 풍경구 산책(또는 맥주 2공장 순생투어)」으로 바꿀까요?\n다른 일정과 가계부 기록은 그대로 둡니다.')) return false;
+  target.title = '팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)';
+  target.memo = QD_BEER_MEMO;
+  target.lat = 36.0508;
+  target.lng = 120.3472;
+  saveState();
+  return true;
 }
 
 /* =======================================================================
@@ -2323,7 +2347,10 @@ function clearPresetQuery(){
     } else if(preset === 'qingdao-1231'){
       var r = addQingdaoPreset();
       if(r === 'added') toast('칭다오 3박 4일 여행을 추가했어요!');
-      else if(r === 'exists') toast('이미 추가된 칭다오 여행으로 이동했어요');
+      else if(r === 'exists'){
+        if(patchQingdaoBeerMuseum()) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
+        else toast('이미 추가된 칭다오 여행으로 이동했어요');
+      }
       clearPresetQuery();
     }
   }catch(e){}
