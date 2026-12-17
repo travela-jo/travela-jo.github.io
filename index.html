@@ -2129,7 +2129,11 @@ function handleAction(act, el){
     case 'add-qingdao': {
       var qr = addQingdaoPreset();
       if(qr === 'added'){ closeModal(); render(); toast('칭다오 3박 4일 여행을 추가했어요!'); }
-      else if(qr === 'exists'){ closeModal(); render(); toast('이미 추가된 칭다오 여행으로 이동했어요'); }
+      else if(qr === 'exists'){
+        var qpatched = patchQingdaoBeerMuseum();
+        closeModal(); render();
+        toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!' : '이미 추가된 칭다오 여행으로 이동했어요');
+      }
       break;
     }
     case 'edit-trip':
