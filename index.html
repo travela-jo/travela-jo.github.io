@@ -92,6 +92,13 @@ main.map-mode{overflow:hidden;padding:0;display:flex;flex-direction:column}
 .day-head{display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px 8px}
 .day-head h3{font-size:15px;font-weight:800}
 .day-head p{font-size:12px;color:var(--muted);margin-top:1px}
+.day-head>div{min-width:0}
+.day-weather{
+  display:inline-flex;align-items:center;margin-top:5px;max-width:100%;
+  background:var(--sky-soft);color:#1d6fa5;border:1px solid #d4e7fa;border-radius:14px;
+  padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
 
 /* ---------- timeline ---------- */
 .timeline{position:relative;padding-top:2px}
@@ -464,6 +471,7 @@ function normalizeState(s){
     t.others = Array.isArray(t.others) ? t.others : [];
     t.expenses = Array.isArray(t.expenses) ? t.expenses : [];
     t.checklist = Array.isArray(t.checklist) ? t.checklist : [];
+    if(!t.dayWeather || typeof t.dayWeather !== 'object') t.dayWeather = {};
     t.items.forEach(function(it){
       if(typeof it.lat === 'string') it.lat = it.lat.trim() === '' ? null : Number(it.lat);
       if(typeof it.lng === 'string') it.lng = it.lng.trim() === '' ? null : Number(it.lng);
@@ -505,7 +513,8 @@ function tripDays(trip){
   if(!s || !e || e < s) return [];
   var cur = trip.startDate, guard = 0;
   while(guard < 90){
-    days.push({index: days.length + 1, date: cur});
+    days.push({index: days.length + 1, date: cur,
+               weather: (trip.dayWeather && trip.dayWeather[cur]) || ''});
     if(cur === trip.endDate) break;
     cur = addDaysISO(cur, 1);
     if(!cur) break;
@@ -692,6 +701,15 @@ var QD_D3_SQUARE_TITLE = '5·4광장 야경·레이저쇼 산책 & 숙소 휴식
 var QD_D3_SQUARE_MEMO = '五月的风 · 허마선생 장본 짐 숙소에 두고 나와 5·4광장 레이저쇼·야경 감상 후 20:00 마사지 이동\n'+
   '레이저쇼 19:30 시작 · 완전 롱패딩 타임 · 인존몰에서 도보 약 15분 · 호텔 도보 약 10분\n'+
   '20:00 마사지 전까지 여유 있게 · 겨울 바닷바람 차가우니 목도리·장갑 챙기기';
+
+/* v27: 일차 헤더 상단 예상 날씨 칩 — 칭다오 12/31~1/3 중기예보 (2026-12-19 기준) */
+var QD_WEATHER_KEY = 'travel-planner-qingdao-weather';
+var QD_WEATHER = {
+  '2026-12-31': '⛅ 구름 조금 -2~4°C (강수 0% · 중기예보)',
+  '2027-01-01': '☀️ 맑음 -1~4°C (강수 0% · 중기예보)',
+  '2027-01-02': '☁️ 구름 많음 -1~5°C (강수 0% · 중기예보)',
+  '2027-01-03': '⛅ 맑음~구름 1~5°C (중기예보)'
+};
 var QD_D3_NIGHT_TITLE = '가벼운 야식(선택) & 짐 정리';
 var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점 가볍게 야식 · 내일 06:30 체크아웃 준비(여권·보조배터리는 기내 가방에)';
 var QD_D3_NIGHT_OLD_TITLE = '짐 정리 & 취침';
@@ -889,6 +907,7 @@ function qingdaoTrip(){
     endDate: '2027-01-03',
     note: '혼자 힐링 · 진에어 LJ0841/LJ0842 · 홀리데이 인 칭다오 시티 센터 3박',
     defaultCurrency: 'CNY',
+    dayWeather: Object.assign({}, QD_WEATHER),
     items: [
       /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 영족당 마사지 (v27 — 레이저쇼·요트 야경은 3일차로) */
       item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
@@ -2127,6 +2146,22 @@ function patchQingdaoLaserShow(quiet){
   return changed;
 }
 
+/* 이미 저장된 칭다오 여행에도 일차별 예상 날씨(dayWeather)를 채운다 (멱등) */
+function patchQingdaoWeather(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  if(!trip.dayWeather || typeof trip.dayWeather !== 'object') trip.dayWeather = {};
+  var changed = false;
+  Object.keys(QD_WEATHER).forEach(function(d){
+    if(trip.dayWeather[d] !== QD_WEATHER[d]){ trip.dayWeather[d] = QD_WEATHER[d]; changed = true; }
+  });
+  if(changed){
+    saveState();
+    if(!quiet) toast('일차 상단에 예상 날씨를 넣었어요');
+  }
+  return changed;
+}
+
 /* =======================================================================
    공통 헬퍼
    ======================================================================= */
@@ -2280,7 +2315,9 @@ function scheduleView(trip){
 
   html += '<div class="chips">' + chips + '</div>' +
     '<div class="day-head"><div><h3>Day ' + cur.index + ' · ' + fullDateLabel(cur.date) + '</h3>' +
-    '<p>' + items.length + '개의 일정' + (items.length ? ' · 순서는 ↑↓로 바꿀 수 있어요' : '') + '</p></div></div>' +
+    '<p>' + items.length + '개의 일정' + (items.length ? ' · 순서는 ↑↓로 바꿀 수 있어요' : '') + '</p>' +
+    (cur.weather ? '<div class="day-weather">' + esc(cur.weather) + '</div>' : '') +
+    '</div></div>' +
     '<div class="timeline">' + list + '</div>';
   return html;
 }
@@ -3508,7 +3545,8 @@ function handleAction(act, el){
         var qd2wanhechun = patchQingdaoDay2Wanhechun(true);
         var qmart = patchQingdaoMart(true);
         var qlaser = patchQingdaoLaserShow(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); }catch(e){}
+        var qweather = patchQingdaoWeather(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3525,7 +3563,8 @@ function handleAction(act, el){
               : (qd2wanhechun ? '2일차 점심을 완허춘(란산루 17호)로 바꿨어요!'
               : (qmart ? '1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!'
               : (qlaser ? '1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))));
+              : (qweather ? '일차 상단에 예상 날씨를 넣었어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))));
       }
       break;
     }
@@ -3791,6 +3830,11 @@ try{
     if(patchQingdaoLaserShow(true)) toast('1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요');
     localStorage.setItem(QD_LASER_KEY, '1');
   }
+  /* 일차 상단 예상 날씨(dayWeather)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_WEATHER_KEY)){
+    patchQingdaoWeather(true);
+    localStorage.setItem(QD_WEATHER_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3835,7 +3879,8 @@ function clearPresetQuery(){
         var qd2wanhechun = patchQingdaoDay2Wanhechun(true);
         var qmart = patchQingdaoMart(true);
         var qlaser = patchQingdaoLaserShow(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); }catch(e){}
+        var qweather = patchQingdaoWeather(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3851,6 +3896,7 @@ function clearPresetQuery(){
         else if(qd2wanhechun) toast('2일차 점심을 완허춘(란산루 17호)로 바꿨어요!');
         else if(qmart) toast('1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!');
         else if(qlaser) toast('1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!');
+        else if(qweather) toast('일차 상단에 예상 날씨를 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
