@@ -656,6 +656,17 @@ var QD_MIYA_OTHER_MEMO = '예약 확정 · 2027-01-01 11:00 · 1인 · 예약금
   '米娅美学(万象城店) · 山东省青岛市市南区海门路17号 海纳尊邸 (완샹청 9번 문 맞은편 · 1일차 일캐럿네일과 같은 건물)\n'+
   '헤어+메이크업 188위안 기준 약 1시간 30분 (11:00~12:30) · 시안: 촉촉 글리터 메이크업 + 까치집 번';
 
+/* v21: 3일차(1/2) 13:00 점심 샹이거 → 하이디라오 (인존몰 6층) 교체
+   · 海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층 (浮山所站 C口旁)
+   · 좌표는 OSM/OpenFreeMap 기준 银座INZONE 海底捞火锅 노드 36.066319, 120.385966
+     (360지도·GCJ-02 좌표 120.3920, 36.0667과 혼동 주의) */
+var QD_HAIDILAO_KEY = 'travel-planner-qingdao-haidilao';
+var QD_HAIDILAO_TITLE = '하이디라오 (인존몰 6층)';
+var QD_HAIDILAO_LAT = 36.066319;
+var QD_HAIDILAO_LNG = 120.385966;
+var QD_HAIDILAO_MEMO = '海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층\n'+
+  '1인 Half(0.5인분) 주문 가능 · 토마토탕+마라/버섯탕 추천 · 주말 점심 웨이팅 있을 수 있어 따종디엔핑 원격 줄서기 권장 · 완샹청에서 디디 5분/도보 12분 · 식사 후 완샹청 복귀';
+
 /* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
 var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
 var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
@@ -813,7 +824,7 @@ function qingdaoTrip(){
       item('2027-01-02','08:00','아침 · 찬가팔보죽','food','赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)',36.06022,120.367741),
       item('2027-01-02','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
       item('2027-01-02','11:00','완샹청 쇼핑','sight','완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트',MIXC[0],MIXC[1]),
-      item('2027-01-02','13:00','샹이거 1인 북경오리','food','上逸阁老北京焖炉烤鸭 (漳州二路115号甲) · A세트 65위안 · 예약 불가(오픈런·웨이팅) · 11:00~21:30\n대안: 완샹청 5층 희가훠궈 1인 59.9위안 · 루위 옆 外婆家 마파두부 9.9위안+공깃밥 3위안',36.06650,120.39570),
+      item('2027-01-02','13:00',QD_HAIDILAO_TITLE,'food',QD_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
       item('2027-01-02','15:00','완샹청 카페 & 아이쇼핑','food','茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디',MIXC[0],MIXC[1]),
       item('2027-01-02','17:30','카이하이 해산물 저녁','food','开海红岛海鲜虾水饺 (완샹청 4층 L422) · 새우만두·바지락 볶음 · 11:00~14:00 / 17:00~21:00 · 차 자리비 3위안',MIXC[0],MIXC[1]),
       item('2027-01-02','19:30','마지막 전신+발 마사지 90분','spa',QD_SPA_D3_MEMO,36.0650,120.3718),
@@ -1556,6 +1567,33 @@ function patchQingdaoMiya(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 3일차(1/2) 13:00 일정이 샹이거 1인 북경오리이면
+   하이디라오 (인존몰 6층)으로 바꾼다 (v21)
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 제목은 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoHaidilao(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !trip.items) return false;
+  var changed = false;
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(!it || it.date !== '2027-01-02') continue;
+    if(it.title && it.title.indexOf('샹이거') >= 0){
+      it.title = QD_HAIDILAO_TITLE;
+      it.memo = QD_HAIDILAO_MEMO;
+      it.lat = QD_HAIDILAO_LAT;
+      it.lng = QD_HAIDILAO_LNG;
+      changed = true;
+      break;
+    }
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요');
   }
   return changed;
 }
@@ -2934,7 +2972,8 @@ function handleAction(act, el){
         var qmakeup = patchQingdaoLisaMakeup(true);
         var qbus = patchQingdaoBus(true);
         var qmiya = patchQingdaoMiya(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); }catch(e){}
+        var qhaidilao = patchQingdaoHaidilao(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -2944,7 +2983,8 @@ function handleAction(act, el){
               : (qmakeup ? '리사메이크업 예약 확정 정보를 반영했어요!'
               : (qbus ? 'N6703 심야버스 예매 확정 정보를 반영했어요!'
               : (qmiya ? '2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))));
+              : (qhaidilao ? '3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))));
       }
       break;
     }
@@ -3175,6 +3215,11 @@ try{
     if(patchQingdaoMiya(true)) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요');
     localStorage.setItem(QD_MIYA_KEY, '1');
   }
+  /* 3일차 점심 샹이거 → 하이디라오 (인존몰 6층)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_HAIDILAO_KEY)){
+    if(patchQingdaoHaidilao(true)) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요');
+    localStorage.setItem(QD_HAIDILAO_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3212,7 +3257,8 @@ function clearPresetQuery(){
         var qmakeup = patchQingdaoLisaMakeup(true);
         var qbus = patchQingdaoBus(true);
         var qmiya = patchQingdaoMiya(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); }catch(e){}
+        var qhaidilao = patchQingdaoHaidilao(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3221,6 +3267,7 @@ function clearPresetQuery(){
         else if(qmakeup) toast('리사메이크업 예약 확정 정보(16:00·새 주소·예약금 50위안)를 반영했어요!');
         else if(qbus) toast('N6703 심야버스 예매 확정 정보(03:15·18,000원)를 반영했어요!');
         else if(qmiya) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!');
+        else if(qhaidilao) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
