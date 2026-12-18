@@ -650,7 +650,7 @@ var QD_MIYA_MEMO = '米娅美学(万象城店) · 山东省青岛市市南区海
   '1/1 11:00 1인 예약 확정 · 예약금 ¥50 알리페이 결제 완료 / 잔금 ¥138(또는 6주년·현장가 확인) 현장 결제 · 시안 2종(촉촉 글리터+까치집 번) 전달 완료\n'+
   '헤어+메이크업 188위안 기준 · 약 1시간 30분 (11:00~12:30)\n'+
   '찾아가는 길: 1일차 일캐럿네일과 같은 건물(海纳尊邸) · 완샹청 9번 출입구 맞은편 · 1층 검은 철문 → 로비 왼쪽 엘리베이터 (층·호수는 매장 안내 확인)\n'+
-  '12:30 종료 후 디디로 춘허러우(중산로)까지 약 15~20분 (5.3km · 15~20위안)';
+  '12:30 종료 후 디디로 민국해해선교자루(중산로 31호)까지 약 15~20분 (5.3km · 15~20위안)';
 var QD_MIYA_OTHER_NAME = '미야 메이크업 (米娅美学 완샹청점)';
 var QD_MIYA_OTHER_MEMO = '예약 확정 · 2027-01-01 11:00 · 1인 · 예약금 ¥50 알리페이 결제 완료 / 잔금 ¥138(또는 6주년·현장가 확인) 현장 결제 · 시안 2종(촉촉 글리터+까치집 번) 전달 완료\n'+
   '米娅美学(万象城店) · 山东省青岛市市南区海门路17号 海纳尊邸 (완샹청 9번 문 맞은편 · 1일차 일캐럿네일과 같은 건물)\n'+
@@ -701,6 +701,17 @@ var QD_D1_DINNER_MEMO = '外婆家(万象城店) · 완샹청 5층 · 마파두�
 var QD_D1_MIXC_LAT = 36.0668;
 var QD_D1_MIXC_LNG = 120.3724;
 
+/* v24: 2일차(1/1) 13:00 점심 춘허러우 → 민국해해선교자루 (民国海海鲜饺子楼 · 青岛市市南区中山路31号)
+   · 좌표는 OSM/OpenFreeMap 노드(amenity=restaurant, 民国海鲜饺子楼) 36.06537, 120.31397
+     (같은 건물 民国酒店 36.06542, 120.31398 · 360지도·GCJ-02 좌표 36.06541, 120.31894와 혼동 주의) */
+var QD_D2_LUNCH_V24_KEY = 'travel-planner-qingdao-day2-minguohai';
+var QD_D2_LUNCH_V24_TITLE = '민국해해선교자루 점심';
+var QD_D2_LUNCH_V24_LAT = 36.06537;
+var QD_D2_LUNCH_V24_LNG = 120.31397;
+var QD_D2_LUNCH_V24_MEMO = '民国海海鲜饺子楼 (中山路31号 · 09:00~21:30) · 알록달록 4색 해산물 물만두 모둠(새우·삼치·오징어·낙지) 추천 · 1인 식사 가능 · 깔끔한 매장\n'+
+  '12:30 미야 메이크업 종료 → 디디 15~20분 → 13:00 도착 · 점심 50분\n'+
+  '식사 후 도보 5~7분 → 잔교';
+
 /* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
 var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
 var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
@@ -713,7 +724,7 @@ var QD_D2_LUNCH_MEMO = '春和楼 (중산로 146号 · 10:00~21:30) 고기만두
   '대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)';
 var QD_D2_ZHANQIAO_OLD_MEMO = '栈桥 · 바닷가 산책';
 var QD_D2_ZHANQIAO_MEMO = '栈桥 · 바닷가 산책 · 겨울 갈매기\n'+
-  '춘허러우에서 중산로 따라 도보 15분(1.1km) → 35분 산책 후 도보 12분(0.85km) 천주교당';
+  '민국해해선교자루에서 도보 5~7분 → 35분 산책 후 도보 12분(0.85km) 천주교당';
 var QD_D2_CHURCH_OLD_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기';
 var QD_D2_CHURCH_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기\n'+
   '잔교에서 도보 12분(0.85km) → 35분 → 디디 8분(1.7km) 또는 도보 25분 소어산';
@@ -845,7 +856,7 @@ function qingdaoTrip(){
       item('2027-01-01','07:30','아침 · 지엔빙 & 또우장','food',QD_D2_BREAKFAST_MEMO,36.064361,120.376525),
       item('2027-01-01','08:10',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
       item('2027-01-01','11:00',QD_MIYA_TITLE,'etc',QD_MIYA_MEMO,QD_MIYA_LAT,QD_MIYA_LNG),
-      item('2027-01-01','13:00','춘허러우 점심','food',QD_D2_LUNCH_MEMO,36.07068,120.3134),
+      item('2027-01-01','13:00',QD_D2_LUNCH_V24_TITLE,'food',QD_D2_LUNCH_V24_MEMO,QD_D2_LUNCH_V24_LAT,QD_D2_LUNCH_V24_LNG),
       item('2027-01-01','14:05','잔교','sight',QD_D2_ZHANQIAO_MEMO,36.06064,120.31461),
       item('2027-01-01','14:50','천주교당 & 중산로','sight',QD_D2_CHURCH_MEMO,36.06801,120.31565),
       item('2027-01-01','15:35','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_MEMO,36.05867,120.33128),
@@ -1085,7 +1096,7 @@ function patchQingdaoMorningWorkout(quiet){
 
   // 5) 2일차 프리셋 일정은 화면이 배열 순서대로 보이므로 시간순으로 다시 늘어놓는다
   //    (사용자가 따로 넣은 일정은 있던 자리 그대로 둔다)
-  var QD_ORDER = ['지엔빙','피트니스','미야','춘허러우','잔교','천주교당','소어산','대학로','팔대관','무예슬거','타이동','무씨진공부'];
+  var QD_ORDER = ['지엔빙','피트니스','미야','민국해해선교자루','춘허러우','잔교','천주교당','소어산','대학로','팔대관','무예슬거','타이동','무씨진공부'];
   function qdRank(title){
     if(!title) return -1;
     for(var r = 0; r < QD_ORDER.length; r++){ if(title.indexOf(QD_ORDER[r]) >= 0) return r; }
@@ -1429,7 +1440,7 @@ function patchQingdaoMiya(quiet){
   var changed = false;
   var i, it, o;
 
-  var QD_ORDER = ['지엔빙','피트니스','미야','춘허러우','잔교','천주교당','소어산','대학로','무예슬거','타이동','무씨진공부'];
+  var QD_ORDER = ['지엔빙','피트니스','미야','민국해해선교자루','춘허러우','잔교','천주교당','소어산','대학로','무예슬거','타이동','무씨진공부'];
   function qdRank(title){
     if(!title) return -1;
     for(var r = 0; r < QD_ORDER.length; r++){ if(title.indexOf(QD_ORDER[r]) >= 0) return r; }
@@ -1788,6 +1799,48 @@ function patchQingdaoDay1Meals(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 2일차(1/1) 13:00 점심을 v24에 맞게 바꾼다
+   - 춘허러우 점심 → 민국해해선교자루 점심 (民国海海鲜饺子楼 · 中山路31号 · 제목·메모·좌표)
+   - 잔교 메모의 '춘허러우에서 중산로 따라 도보 15분(1.1km)' → '민국해해선교자루에서 도보 5~7분'
+   - 미야 메이크업 메모의 '춘허러우(중산로)' → '민국해해선교자루(중산로 31호)'
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoDay2Lunch(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D2 = '2027-01-01';
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(!it || it.date !== D2) continue;
+    // ① 13:00 점심: 춘허러우 점심 → 민국해해선교자루 점심
+    if(it.title && it.title.indexOf('춘허러우') >= 0){
+      it.title = QD_D2_LUNCH_V24_TITLE;
+      it.memo = QD_D2_LUNCH_V24_MEMO;
+      it.category = 'food';
+      it.lat = QD_D2_LUNCH_V24_LAT;
+      it.lng = QD_D2_LUNCH_V24_LNG;
+      changed = true;
+      continue;
+    }
+    // ② 잔교 메모: 춘허러우 기준 도보 안내 → 민국해해선교자루 기준으로
+    if(it.title && it.title.indexOf('잔교') >= 0 && it.memo && it.memo.indexOf('춘허러우에서 중산로 따라 도보 15분(1.1km)') >= 0){
+      it.memo = it.memo.replace('춘허러우에서 중산로 따라 도보 15분(1.1km)', '민국해해선교자루에서 도보 5~7분');
+      changed = true;
+    }
+    // ③ 미야 메이크업 메모: 12:30 종료 후 디디 도착지
+    if(it.memo && it.memo.indexOf('춘허러우(중산로)') >= 0){
+      it.memo = it.memo.replace('춘허러우(중산로)', '민국해해선교자루(중산로 31호)');
+      changed = true;
+    }
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요');
   }
   return changed;
 }
@@ -3169,7 +3222,8 @@ function handleAction(act, el){
         var qhaidilao = patchQingdaoHaidilao(true);
         var qd3 = patchQingdaoDay3BrunchDinner(true);
         var qd1meals = patchQingdaoDay1Meals(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); }catch(e){}
+        var qd2lunch = patchQingdaoDay2Lunch(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3182,7 +3236,8 @@ function handleAction(act, el){
               : (qhaidilao ? '3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!'
               : (qd3 ? '3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!'
               : (qd1meals ? '1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))));
+              : (qd2lunch ? '2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))));
       }
       break;
     }
@@ -3428,6 +3483,11 @@ try{
     if(patchQingdaoDay1Meals(true)) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요');
     localStorage.setItem(QD_D1_MEALS_KEY, '1');
   }
+  /* 2일차 점심 춘허러우 → 민국해해선교자루(중산로 31호)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_D2_LUNCH_V24_KEY)){
+    if(patchQingdaoDay2Lunch(true)) toast('2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요');
+    localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3468,7 +3528,8 @@ function clearPresetQuery(){
         var qhaidilao = patchQingdaoHaidilao(true);
         var qd3 = patchQingdaoDay3BrunchDinner(true);
         var qd1meals = patchQingdaoDay1Meals(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); }catch(e){}
+        var qd2lunch = patchQingdaoDay2Lunch(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3480,6 +3541,7 @@ function clearPresetQuery(){
         else if(qhaidilao) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!');
         else if(qd3) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!');
         else if(qd1meals) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!');
+        else if(qd2lunch) toast('2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
