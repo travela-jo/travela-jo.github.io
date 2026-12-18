@@ -723,6 +723,40 @@ var QD_D2_LUNCH_V25_MEMO = '万和春排骨米饭 (兰山路17号 · 10:30~20:30
   '12:30 미야 메이크업 종료 → 디디 15~20분 → 13:00 도착 · 점심 50분\n'+
   '식사 후 도보 5분(약 320m) → 잔교';
 
+/* v26: 대형마트 장보기 3곳 분산 — 1일차(12/31) 19:15 이온몰/자스커(永旺东部购物中心)
+   · 3일차(1/2) 13:00 따룬파 RT마트(大润发 宁夏路店) · 17:00 허마선생(盒马鲜生 银座商城店)
+   · 좌표는 OSM/OpenFreeMap 노드 기준 (360지도·GCJ-02 좌표와 혼동 주의)
+     - 永旺东部购物中心(佳世客) 36.063024, 120.391718 · 香港中路72号 (겨울 08:30~22:00)
+     - 大润发 宁夏路店 36.081301, 120.387585 · 宁夏路162号 (08:00~22:00 · 공식 홈페이지)
+     - 盒马鲜生(银座商城店) 36.065924, 120.386351 · 香港中路29号 银座商城 = 하이디라오와 같은 건물(INZONE) */
+var QD_MART_KEY = 'travel-planner-qingdao-mart';
+var QD_D1_AEON_TITLE = '이온몰 / 자스커 동부점 (永旺东部购物中心 · 佳世客)';
+var QD_D1_AEON_LAT = 36.063024;
+var QD_D1_AEON_LNG = 120.391718;
+var QD_D1_AEON_MEMO = '永旺东部购物中心(佳世客) · 青岛市市南区香港中路72号 (1층 식품 슈퍼)\n'+
+  '08:30~22:00 영업 · 깔끔한 홈플러스급 대형마트! 첫날 밤 먹을 생수·과일·요거트·간식 장보고, 차·미니어처 백주 구경 후 디디 타고 영족당(20:40) 이동\n'+
+  '완샹청에서 디디 5~7분 · 영족당(海门路57号)까지 디디 8분';
+var QD_D3_RTMART_TITLE = '따룬파 RT마트 (大润发 宁夏路店)';
+var QD_D3_RTMART_LAT = 36.081301;
+var QD_D3_RTMART_LNG = 120.387585;
+var QD_D3_RTMART_MEMO = '大润发 宁夏路店 · 青岛市市南区宁夏路162号 (08:00~22:00)\n'+
+  '08:00~22:00 영업 · 이마트급 초대형 로컬 마트! 프란치·이색 오레오/레이스·라오산차·소품·원장맥주(59.9위안) 본격 기념품 쇼핑 (육류 제품 반입 금지 주의)\n'+
+  '12:45 완샹청 출발 · 디디 10~15분 → 13:00 도착 · 1시간~1시간 20분 쇼핑 → 디디 10분 → 15:30 하이디라오 (인존몰 6층)';
+var QD_D3_HEMA_TITLE = '허마선생 (盒马鲜生 · 인존몰점)';
+var QD_D3_HEMA_LAT = 36.065924;
+var QD_D3_HEMA_LNG = 120.386351;
+var QD_D3_HEMA_MEMO = '盒马鲜生(银座商城店) · 青岛市市南区香港中路29号 银座商城 = 하이디라오와 같은 건물 인존몰 B1\n'+
+  '10:00~22:00 영업 · 밥 먹고 소화 겸 구경! 알리바바 신선 마트에서 마지막 밤 먹을 손질 망고·과일·요거트·PB 간식 픽업 후 숙소 들어가 짐 정리\n'+
+  '하이디라오 6층에서 B1로 내려가면 됨 · 숙소(홀리데이 인)까지 도보 5분';
+
+/* v26: 3일차 11:00 완샹청 쇼핑·하이디라오 메모의 이동 안내를 따룬파 RT마트 경유 동선으로 맞춘다 */
+var QD_D3_MIXC_V26_MEMO = '완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트\n'+
+  '茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디\n'+
+  '11:00~12:40 여유 있게 쇼핑·카페·아이쇼핑 → 12:45쯕 완샹청 출발 · 디디 10~15분 → 13:00 따룬파 RT마트';
+var QD_D3_HAIDILAO_V26_MEMO = '海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층\n'+
+  '브레이크타임 없는 24시간 매장 · 15~16시 점저로 웨이팅 없는 황금 시간대 · 1인 Half(0.5인분) 주문 가능 · 토마토탕+마라/버섯탕 추천 · 따룬파 RT마트에서 디디 10분\n'+
+  '식사 후 같은 건물 B1 허마선생(17:00)으로';
+
 /* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
 var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
 var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
@@ -848,7 +882,7 @@ function qingdaoTrip(){
     note: '혼자 힐링 · 진에어 LJ0841/LJ0842 · 홀리데이 인 칭다오 시티 센터 3박',
     defaultCurrency: 'CNY',
     items: [
-      /* Day 1 · 12/31(목) 도착 · 네일 · 5·4광장 야경 */
+      /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 5·4광장 야경 (v26) */
       item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
       item('2026-12-31','05:00','인천공항 T2 도착','move','체크인 카운터·면세점 · 아침 식사',ICN2[0],ICN2[1]),
       item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
@@ -859,6 +893,7 @@ function qingdaoTrip(){
       item('2026-12-31','15:30','호텔 체크인 & 휴식','stay','피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분',HOTEL[0],HOTEL[1]),
       item('2026-12-31','16:00',QD_MAKEUP_TITLE,'etc',QD_MAKEUP_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
       item('2026-12-31','18:00',QD_D1_DINNER_TITLE,'food',QD_D1_DINNER_MEMO,MIXC[0],MIXC[1]),
+      item('2026-12-31','19:15',QD_D1_AEON_TITLE,'sight',QD_D1_AEON_MEMO,QD_D1_AEON_LAT,QD_D1_AEON_LNG),
       item('2026-12-31','19:30','5·4광장 레이저쇼','sight','五月的风 · 레이저쇼 19:30 시작 · 완전 롱패딩 타임',36.06123,120.38015),
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
       item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
@@ -876,11 +911,13 @@ function qingdaoTrip(){
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
-      /* Day 3 · 1/2(토) 완샹청 쇼핑·카페 → 하이디라오 점저 → 54광장 산책 → 마지막 힐링 (v22) */
+      /* Day 3 · 1/2(토) 완샹청 쇼핑 → 따룬파 RT마트 → 하이디라오 점저 → 허마선생 → 54광장 산책 → 마지막 힐링 (v22·v26) */
       item('2027-01-02','08:00','아침 · 찬가팔보죽','food','赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)',36.06022,120.367741),
       item('2027-01-02','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
-      item('2027-01-02','11:00',QD_D3_MIXC_TITLE,'sight',QD_D3_MIXC_MEMO,MIXC[0],MIXC[1]),
-      item('2027-01-02','15:30',QD_D3_HAIDILAO_TITLE,'food',QD_D3_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
+      item('2027-01-02','11:00',QD_D3_MIXC_TITLE,'sight',QD_D3_MIXC_V26_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-02','13:00',QD_D3_RTMART_TITLE,'sight',QD_D3_RTMART_MEMO,QD_D3_RTMART_LAT,QD_D3_RTMART_LNG),
+      item('2027-01-02','15:30',QD_D3_HAIDILAO_TITLE,'food',QD_D3_HAIDILAO_V26_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
+      item('2027-01-02','17:00',QD_D3_HEMA_TITLE,'sight',QD_D3_HEMA_MEMO,QD_D3_HEMA_LAT,QD_D3_HEMA_LNG),
       item('2027-01-02','18:00',QD_D3_SQUARE_TITLE,'sight',QD_D3_SQUARE_MEMO,36.0604,120.3812),
       item('2027-01-02','20:00','마지막 전신+발 마사지 90분','spa',QD_SPA_D3_MEMO,36.0650,120.3718),
       item('2027-01-02','21:40',QD_D3_NIGHT_TITLE,'stay',QD_D3_NIGHT_MEMO,HOTEL[0],HOTEL[1]),
@@ -1904,6 +1941,110 @@ function patchQingdaoDay2Wanhechun(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('2일차 점심을 완허춘(란산루 17호)로 바꿨어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행에 대형마트 장보기 일정을 v26 최종안으로 맞춘다
+   - 1일차(12/31) 19:15 이온몰/자스커 동부점(永旺东部购物中心) → 18:00 와이포지아 저녁 바로 다음
+   - 3일차(1/2) 13:00 따룬파 RT마트(大润发 宁夏路店) → 11:00 완샹청 쇼핑 바로 다음
+   - 3일차(1/2) 17:00 헤마선생(盒马鲜生 · 은좌성) → 15:30 하이디라오 점져 바로 다음
+   - 3일차 11:00 완샹청 쇼핑·15:30 하이디라오 메모의 이동 안내도 새 동선으로 맞춘다
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 이미 같은 항목이 있으면 사용자가 고친 제목·메모를 건드리지 않는다 */
+function patchQingdaoMart(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31', D3 = '2027-01-02';
+  var i, it;
+
+  function findItem(date, keys){
+    for(var k = 0; k < trip.items.length; k++){
+      var kt = trip.items[k];
+      if(!kt || kt.date !== date || !kt.title) continue;
+      for(var n = 0; n < keys.length; n++){
+        if(kt.title.indexOf(keys[n]) >= 0) return kt;
+      }
+    }
+    return null;
+  }
+  function insertAt(date, anchorKeys, item, after){
+    var at = -1, last = -1;
+    for(var k = 0; k < trip.items.length; k++){
+      var kt = trip.items[k];
+      if(!kt || kt.date !== date) continue;
+      last = k;
+      if(at < 0 && kt.title){
+        for(var n = 0; n < anchorKeys.length; n++){
+          if(kt.title.indexOf(anchorKeys[n]) >= 0){ at = after ? k + 1 : k; break; }
+        }
+      }
+    }
+    if(at < 0){
+      for(var m = 0; m < trip.items.length; m++){
+        var mt = trip.items[m];
+        if(!mt || mt.date !== date) continue;
+        if(mt.time && mt.time >= item.time){ at = m; break; }
+      }
+    }
+    if(at < 0) at = last >= 0 ? last + 1 : trip.items.length;
+    trip.items.splice(at, 0, item);
+  }
+
+  // 1) 1일차 19:15 이온몰/자스커 — 18:00 와이포지아 저녁 다음, 20:40 영족당 앞
+  var d1 = findItem(D1, ['이온몰', '자스커', '永旺']);
+  if(!d1){
+    var oldD1 = findItem(D1, ['완샹청 마트']);
+    if(oldD1){
+      oldD1.time = '19:15'; oldD1.title = QD_D1_AEON_TITLE; oldD1.category = 'sight';
+      oldD1.memo = QD_D1_AEON_MEMO; oldD1.lat = QD_D1_AEON_LAT; oldD1.lng = QD_D1_AEON_LNG;
+      changed = true;
+    } else {
+      insertAt(D1, ['와이포지아'], {id:uid(), date:D1, time:'19:15', title:QD_D1_AEON_TITLE,
+        category:'sight', memo:QD_D1_AEON_MEMO, lat:QD_D1_AEON_LAT, lng:QD_D1_AEON_LNG}, true);
+      changed = true;
+    }
+  }
+
+  // 2) 3일차 13:00 따룬파 RT마트 — 11:00 완샹청 쇼핑 다음, 15:30 하이디라오 앞
+  var d3rt = findItem(D3, ['따룬파', 'RT마트', '大润发']);
+  if(!d3rt){
+    var oldD3 = findItem(D3, ['완샹청 마트']);
+    if(oldD3){
+      oldD3.time = '13:00'; oldD3.title = QD_D3_RTMART_TITLE; oldD3.category = 'sight';
+      oldD3.memo = QD_D3_RTMART_MEMO; oldD3.lat = QD_D3_RTMART_LAT; oldD3.lng = QD_D3_RTMART_LNG;
+      changed = true;
+    } else {
+      insertAt(D3, ['완샹청 쇼핑'], {id:uid(), date:D3, time:'13:00', title:QD_D3_RTMART_TITLE,
+        category:'sight', memo:QD_D3_RTMART_MEMO, lat:QD_D3_RTMART_LAT, lng:QD_D3_RTMART_LNG}, true);
+      changed = true;
+    }
+  }
+
+  // 3) 3일차 17:00 헤마선생 — 15:30 하이디라오 점져 다음
+  var d3hm = findItem(D3, ['헤마', '盒马']);
+  if(!d3hm){
+    insertAt(D3, ['하이디라오'], {id:uid(), date:D3, time:'17:00', title:QD_D3_HEMA_TITLE,
+      category:'sight', memo:QD_D3_HEMA_MEMO, lat:QD_D3_HEMA_LAT, lng:QD_D3_HEMA_LNG}, true);
+    changed = true;
+  }
+
+  // 4) 3일차 11:00 완샹청 쇼핑 메모: 15:10 완샹청 출발 → 12:45 출발·따룬파 경유
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D3) continue;
+    if(it.title && it.title.indexOf('완샹청 쇼핑') >= 0 && it.memo === QD_D3_MIXC_MEMO){
+      it.memo = QD_D3_MIXC_V26_MEMO; changed = true;
+    }
+    if(it.title && it.title.indexOf('하이디라오') >= 0 && it.memo === QD_D3_HAIDILAO_MEMO){
+      it.memo = QD_D3_HAIDILAO_V26_MEMO; changed = true;
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요');
   }
   return changed;
 }
@@ -3287,7 +3428,8 @@ function handleAction(act, el){
         var qd1meals = patchQingdaoDay1Meals(true);
         var qd2lunch = patchQingdaoDay2Lunch(true);
         var qd2wanhechun = patchQingdaoDay2Wanhechun(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); }catch(e){}
+        var qmart = patchQingdaoMart(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3302,7 +3444,8 @@ function handleAction(act, el){
               : (qd1meals ? '1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!'
               : (qd2lunch ? '2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요!'
               : (qd2wanhechun ? '2일차 점심을 완허춘(란산루 17호)로 바꿨어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))));
+              : (qmart ? '1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))));
       }
       break;
     }
@@ -3558,6 +3701,11 @@ try{
     if(patchQingdaoDay2Wanhechun(true)) toast('2일차 점심을 완허춘(란산루 17호)로 바꿨어요');
     localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1');
   }
+  /* 1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_MART_KEY)){
+    if(patchQingdaoMart(true)) toast('1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요');
+    localStorage.setItem(QD_MART_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3600,7 +3748,8 @@ function clearPresetQuery(){
         var qd1meals = patchQingdaoDay1Meals(true);
         var qd2lunch = patchQingdaoDay2Lunch(true);
         var qd2wanhechun = patchQingdaoDay2Wanhechun(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); }catch(e){}
+        var qmart = patchQingdaoMart(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3614,6 +3763,7 @@ function clearPresetQuery(){
         else if(qd1meals) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!');
         else if(qd2lunch) toast('2일차 점심을 민국해해선교자루(중산로 31호)로 바꿨어요!');
         else if(qd2wanhechun) toast('2일차 점심을 완허춘(란산루 17호)로 바꿨어요!');
+        else if(qmart) toast('1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
