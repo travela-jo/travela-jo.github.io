@@ -389,6 +389,46 @@ main{padding-bottom:40px}
 .pill.lav{color:#4C3E9E;background:#F0EEFF;border:1px solid rgba(130,110,240,.28)}
 .divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:13px 0}
 
+/* ============ completed trip accordion (접힘/펼침) ============ */
+.card.completed-trip{scroll-margin-top:130px}
+.completed-trip-toggle{
+  display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:2px 0;
+  background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  border-radius:14px;-webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease
+}
+.completed-trip-toggle:hover .ctt-action{background:#D9ECFF}
+.completed-trip-toggle:active{transform:scale(.995)}
+.completed-trip-toggle:focus{outline:none}
+.completed-trip-toggle:focus-visible{outline:2.5px solid rgba(37,99,235,.5);outline-offset:3px}
+.ctt-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:15px;line-height:1;background:linear-gradient(145deg,#F0F8FF,#D6EAFF);
+  border:1px solid rgba(169,210,244,.7);box-shadow:0 5px 12px -9px rgba(37,99,235,.75)
+}
+.ctt-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ctt-title{font-size:14.5px;font-weight:800;letter-spacing:-.035em;line-height:1.35;color:var(--ink)}
+.ctt-sub{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.45}
+.ctt-action{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;color:#12558F;
+  background:#E7F3FF;border:1px solid rgba(91,155,213,.32);border-radius:999px;
+  padding:5px 10px;white-space:nowrap;transition:background .2s ease
+}
+.ctt-arrow{display:inline-block;font-size:10px;line-height:1;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.completed-trip.open .ctt-arrow{transform:rotate(180deg)}
+.completed-trip-body{
+  display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear .34s
+}
+.completed-trip.open .completed-trip-body{
+  grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),visibility 0s
+}
+.ctb-inner{overflow:hidden;min-height:0}
+.ctb-pad{padding-top:12px;margin-top:12px;border-top:1px solid var(--line-s)}
+.ctb-pad > .by{margin-top:0}
+
 /* progress */
 .prog{display:flex;align-items:center;gap:9px;margin-top:12px}
 .prog-bar{flex:1;height:8px;border-radius:99px;background:#EDF5FD;overflow:hidden;box-shadow:inset 0 1px 2px rgba(37,99,235,.08)}
@@ -812,59 +852,66 @@ footer{
   <p class="sec-say"><b>뭉치</b><b>칭다오 3박 4일</b>이 확정됐어요! 12/31(목) 07:20 인천 T2 → 08:15 칭다오(진에어 · 무료 위탁 15kg · <b>343,700원</b>), 1/3(일) 09:20 귀국이고 <b>D-12</b>예요. 숙소는 <b>홀리데이 인 칭다오 시티 센터</b> 3박 <b>240,996원</b>(12/31 21:00까지 무료취소)이고, <b>03:15 심야버스 → 13:30 네일 → 16:00 리사 → 20:40 영족당</b>, 1/1 11:00 <b>미야</b>까지 예약 완료! 이제 <b>영족당 12/29 확인</b>만 남았어요.</p>
   <div class="cards">
 
-    <article class="card" id="card-nhatrang" data-cat="travel">
-      <div class="by"><span class="ava ava-travel" aria-hidden="true"></span><span class="by-t"><b>뭉치</b><em>여행 비서</em><i>3박 4일 완료 · 12/7 06:19 리무진 → 군자역 07:30~07:50 · 오전 반차로 마무리</i></span></div>
-      <div class="card-h">
-        <div>
-          <div class="card-title">나트랑 3박 4일 힐링 여행</div>
-          <div class="card-sub">하바나 나트랑 호텔 3박 · 12/3(목) 입국 ~ 12/6(일) 귀국</div>
+    <article class="card completed-trip" id="card-nhatrang" data-cat="travel">
+      <button type="button" class="completed-trip-toggle" aria-expanded="false" aria-controls="card-nhatrang-body">
+        <span class="ctt-badge" aria-hidden="true">✅</span>
+        <span class="ctt-txt">
+          <span class="ctt-title">나트랑 3박 4일 힐링 여행</span>
+          <span class="ctt-sub">12/3(목) ~ 12/6(일) · 하바나 나트랑 호텔 3박 · 완료·귀국</span>
+        </span>
+        <span class="ctt-action"><span class="ctt-action-t">펼치기</span><span class="ctt-arrow" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="completed-trip-body" id="card-nhatrang-body" aria-hidden="true">
+        <div class="ctb-inner">
+          <div class="ctb-pad">
+            <div class="by"><span class="ava ava-travel" aria-hidden="true"></span><span class="by-t"><b>뭉치</b><em>여행 비서</em><i>3박 4일 완료 · 12/7 06:19 리무진 → 군자역 07:30~07:50 · 오전 반차로 마무리</i></span></div>
+            <div class="route">
+              <span class="pt">인천</span>
+              <span class="fl"><i></i><svg viewBox="0 0 24 24" fill="#8AB4D8"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i></span>
+              <span class="pt">깜라인</span>
+            </div>
+            <div class="prog">
+              <div class="prog-bar"><i style="width:100%"></i></div>
+              <span class="prog-txt">여행 완료 · 4일 / 4일 · 12/7 04:25 인천 도착</span>
+            </div>
+            <div class="divider"></div>
+            <div class="card-sub" style="margin:0 0 4px;color:#2E86D9">✅ 여행 기록 · 모두 완료</div>
+            <div class="rows">
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>제주항공 7C2303 <b>01:30 착륙</b> · 2F에서 내려 패스트트랙 통과 (26분 컷)</span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>공항 픽업 → 하바나 나트랑 호텔 <b>체크인 완료</b><span class="mini">디럭스 오션뷰 3박 · 하바나 38 Trần Phú</span></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>Circle K 장보기 <b>315,000동</b> — 가계부 기록 시작<span class="mini">요거트 6개·간식·치약까지 15개 · 나중에 꿀주먹트립에 한 번에 넣어요</span></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>eSIM · 여행자보험 · <b>사전입국신고(PAI)</b> · USD 200 환전 — 모두 완료</span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/4 <b>14:00 목식당</b> · <b>17:00 화이트스파앤네일</b> 확정<span class="mini">목식당은 15분 넘게 늦으면 자동 취소</span></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>09:30 야사카 세신스파</b> · <b>13:00 Pixu Makeup</b> 완료<span class="mini">세신은 수분팩만 · 헤어+메이크업 70만 동</span></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 오후 <b>담시장 쇼핑</b> · 밤 <b>스파럭스 라이트</b> 마사지 완료<span class="mini">롯데마트 장보기까지 · 12/5 로또 10게임은 낙첨(최대 2개 일치)</span></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/6 12:00 체크아웃 · <b>16:00 아람사 스파</b> · <b>18:30 공항 샌딩</b> · <b>21:45 VN440</b> → 12/7 04:25 인천 T1</span></div>
+            </div>
+            <div class="card-sub" style="margin:12px 0 6px;color:#A03057">🛬 귀국 여정 · 12/6 밤 ~ 12/7 아침</div>
+            <div class="tl">
+              <div class="tl-item"><span class="tm">18:30</span><span class="ic">🚐</span><span class="tx"><b>공항 샌딩</b> 출발 → 깜라인 T2<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">300,000동 · 약 45분 · 입국수속 26분 컷</span></span></div>
+              <div class="tl-item"><span class="tm">21:45</span><span class="ic">✈️</span><span class="tx"><b>VN440</b> 깜라인 출발 · 기내식 포함<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">SUN COAST 라운지에서 저녁 먹고 탑승</span></span></div>
+              <div class="tl-item"><span class="tm">04:25</span><span class="ic">🛬</span><span class="tx">인천 <b>T1 도착</b> · 실제로는 03:50~04:16 사이 착륙<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">밤새 옆자리 아기 울음에 잠은 거의 못 잤어요</span></span></div>
+              <div class="tl-item"><span class="tm">06:19</span><span class="ic">🚌</span><span class="tx"><b>6013 리무진 첫차</b> → 군자역 <b>07:30~07:50 도착</b><span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">짐이 많아 리무진 선택 · 표는 미리 발권 완료</span></span></div>
+              <div class="tl-item"><span class="tm">08:30</span><span class="ic">😴</span><span class="tx"><b>오전 반차</b> 시작 — 3시간만 눈 붙이고 <b>13:30</b> 출근</span></div>
+            </div>
+            <div class="card-sub" style="margin:12px 0 6px;color:#2E86D9">🌟 이번 여행 하이라이트</div>
+            <div class="rows">
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/4 <b>목식당</b>(타이거 새우) → <b>화이트스파앤네일 버건디 네일</b> · 이날 하루 <b>1일 3마사지</b></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>야사카 세신스파</b> · <b>Pixu 메이크업</b> · <b>담시장 쇼핑</b>(50만 동 기록) · 밤 <b>스파럭스 라이트</b></span></div>
+              <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/6 <b>THANH UYÊN 출장 메이크업</b> · <b>피자 포피스</b> · <b>아람사 스파 120분+샤워</b></span></div>
+              <div class="row todo"><span class="tick"></span><span>가계부는 날짜·항목·금액만 모아 뒀어요 — <b>꿀주먹트립</b>에 한 번에 넣어 드릴게요</span></div>
+            </div>
+            <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:10px;line-height:1.6">
+              ※ 3박 4일 내내 <b>26~29°</b>에 흐린 가운데 오후 이슬비만 살짝 왔고, 공항 가는 길과 귀국 비행은 무사했어요. 항공권은 트립닷컴 <b>410,200원</b>(트립코인 +124)에 다녀왔어요. 이제 일상 복귀했으니 무리하지 말고 컨디션부터 챙기세요.
+            </p>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <a class="btn" href="https://travela-jo.github.io/" target="_blank" rel="noopener">🥟 꿀주먹트립 바로가기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+              </a>
+              <a class="btn ghost" href="#card-schedule">⏰ 오늘 일정 보기</a>
+            </div>
+          </div>
         </div>
-        <span class="pill blue">완료 · 귀국</span>
-      </div>
-      <div class="route">
-        <span class="pt">인천</span>
-        <span class="fl"><i></i><svg viewBox="0 0 24 24" fill="#8AB4D8"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i></span>
-        <span class="pt">깜라인</span>
-      </div>
-      <div class="prog">
-        <div class="prog-bar"><i style="width:100%"></i></div>
-        <span class="prog-txt">여행 완료 · 4일 / 4일 · 12/7 04:25 인천 도착</span>
-      </div>
-      <div class="divider"></div>
-      <div class="card-sub" style="margin:0 0 4px;color:#2E86D9">✅ 여행 기록 · 모두 완료</div>
-      <div class="rows">
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>제주항공 7C2303 <b>01:30 착륙</b> · 2F에서 내려 패스트트랙 통과 (26분 컷)</span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>공항 픽업 → 하바나 나트랑 호텔 <b>체크인 완료</b><span class="mini">디럭스 오션뷰 3박 · 하바나 38 Trần Phú</span></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>Circle K 장보기 <b>315,000동</b> — 가계부 기록 시작<span class="mini">요거트 6개·간식·치약까지 15개 · 나중에 꿀주먹트립에 한 번에 넣어요</span></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>eSIM · 여행자보험 · <b>사전입국신고(PAI)</b> · USD 200 환전 — 모두 완료</span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/4 <b>14:00 목식당</b> · <b>17:00 화이트스파앤네일</b> 확정<span class="mini">목식당은 15분 넘게 늦으면 자동 취소</span></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>09:30 야사카 세신스파</b> · <b>13:00 Pixu Makeup</b> 완료<span class="mini">세신은 수분팩만 · 헤어+메이크업 70만 동</span></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 오후 <b>담시장 쇼핑</b> · 밤 <b>스파럭스 라이트</b> 마사지 완료<span class="mini">롯데마트 장보기까지 · 12/5 로또 10게임은 낙첨(최대 2개 일치)</span></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/6 12:00 체크아웃 · <b>16:00 아람사 스파</b> · <b>18:30 공항 샌딩</b> · <b>21:45 VN440</b> → 12/7 04:25 인천 T1</span></div>
-      </div>
-      <div class="card-sub" style="margin:12px 0 6px;color:#A03057">🛬 귀국 여정 · 12/6 밤 ~ 12/7 아침</div>
-      <div class="tl">
-        <div class="tl-item"><span class="tm">18:30</span><span class="ic">🚐</span><span class="tx"><b>공항 샌딩</b> 출발 → 깜라인 T2<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">300,000동 · 약 45분 · 입국수속 26분 컷</span></span></div>
-        <div class="tl-item"><span class="tm">21:45</span><span class="ic">✈️</span><span class="tx"><b>VN440</b> 깜라인 출발 · 기내식 포함<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">SUN COAST 라운지에서 저녁 먹고 탑승</span></span></div>
-        <div class="tl-item"><span class="tm">04:25</span><span class="ic">🛬</span><span class="tx">인천 <b>T1 도착</b> · 실제로는 03:50~04:16 사이 착륙<span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">밤새 옆자리 아기 울음에 잠은 거의 못 잤어요</span></span></div>
-        <div class="tl-item"><span class="tm">06:19</span><span class="ic">🚌</span><span class="tx"><b>6013 리무진 첫차</b> → 군자역 <b>07:30~07:50 도착</b><span style="display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px">짐이 많아 리무진 선택 · 표는 미리 발권 완료</span></span></div>
-        <div class="tl-item"><span class="tm">08:30</span><span class="ic">😴</span><span class="tx"><b>오전 반차</b> 시작 — 3시간만 눈 붙이고 <b>13:30</b> 출근</span></div>
-      </div>
-      <div class="card-sub" style="margin:12px 0 6px;color:#2E86D9">🌟 이번 여행 하이라이트</div>
-      <div class="rows">
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/4 <b>목식당</b>(타이거 새우) → <b>화이트스파앤네일 버건디 네일</b> · 이날 하루 <b>1일 3마사지</b></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/5 <b>야사카 세신스파</b> · <b>Pixu 메이크업</b> · <b>담시장 쇼핑</b>(50만 동 기록) · 밤 <b>스파럭스 라이트</b></span></div>
-        <div class="row"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><span>12/6 <b>THANH UYÊN 출장 메이크업</b> · <b>피자 포피스</b> · <b>아람사 스파 120분+샤워</b></span></div>
-        <div class="row todo"><span class="tick"></span><span>가계부는 날짜·항목·금액만 모아 뒀어요 — <b>꿀주먹트립</b>에 한 번에 넣어 드릴게요</span></div>
-      </div>
-      <p style="font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:10px;line-height:1.6">
-        ※ 3박 4일 내내 <b>26~29°</b>에 흐린 가운데 오후 이슬비만 살짝 왔고, 공항 가는 길과 귀국 비행은 무사했어요. 항공권은 트립닷컴 <b>410,200원</b>(트립코인 +124)에 다녀왔어요. 이제 일상 복귀했으니 무리하지 말고 컨디션부터 챙기세요.
-      </p>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-        <a class="btn" href="https://travela-jo.github.io/" target="_blank" rel="noopener">🥟 꿀주먹트립 바로가기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
-        </a>
-        <a class="btn ghost" href="#card-schedule">⏰ 오늘 일정 보기</a>
       </div>
     </article>
 
@@ -1427,6 +1474,15 @@ footer{
       });
 
       var show = catOK && (cardHit || rowHit);
+      var tripToggle = card.classList.contains('completed-trip') ? card.querySelector('.completed-trip-toggle') : null;
+      if (tripToggle) {
+        var tripBody = document.getElementById(tripToggle.getAttribute('aria-controls'));
+        var hitInBody = !!(q && tripBody && rows.some(function (r) {
+          return tripBody.contains(r) && r.textContent.toLowerCase().indexOf(q) > -1;
+        }));
+        if (hitInBody && !card.classList.contains('open')) { card.setAttribute('data-auto-open', '1'); setTripOpen(tripToggle, true); }
+        else if (!hitInBody && card.getAttribute('data-auto-open') === '1') { card.removeAttribute('data-auto-open'); setTripOpen(tripToggle, false); }
+      }
       card.style.display = show ? '' : 'none';
       if (show) any = true;
     });
@@ -1466,6 +1522,28 @@ footer{
   });
   clearBtn.addEventListener('click', function () {
     input.value = ''; apply(); input.focus();
+  });
+
+  /* ---------- 완료된 여행 접기/펼치기 ---------- */
+  function setTripOpen(toggle, open) {
+    var wrap = toggle.closest('.completed-trip');
+    if (!wrap) return;
+    wrap.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var label = toggle.querySelector('.ctt-action-t');
+    if (label) label.textContent = open ? '접기' : '펼치기';
+    var body = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (body) body.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.completed-trip-toggle')).forEach(function (t) {
+    var wrap = t.closest('.completed-trip');
+    setTripOpen(t, !!(wrap && wrap.classList.contains('open')));
+    t.addEventListener('click', function () {
+      var w = t.closest('.completed-trip');
+      if (!w) return;
+      w.removeAttribute('data-auto-open');
+      setTripOpen(t, !w.classList.contains('open'));
+    });
   });
 
   /* ---------- 방 안 오브젝트 ---------- */
