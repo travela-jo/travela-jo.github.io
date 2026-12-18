@@ -690,6 +690,17 @@ var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점
 var QD_D3_NIGHT_OLD_TITLE = '짐 정리 & 취침';
 var QD_D3_NIGHT_OLD_MEMO = '내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에';
 
+/* v23: 1일차(12/31) 점심 루위 확정 메모 정리 · 저녁 선가어수교 → 와이포지아(外婆家 완샹청점)
+   · 炉鱼(LUYU) · 外婆家(万象城店): 완샹청 5층 · 좌표는 MIXC(36.0668, 120.3724) */
+var QD_D1_MEALS_KEY = 'travel-planner-qingdao-day1-meals';
+var QD_D1_LUNCH_TITLE = '완샹청(MixC) · 루위 점심';
+var QD_D1_LUNCH_MEMO = '炉鱼(LUYU) · 완샹청 5층 · 마늘 농어찜 소자 약 2.8만 원 · 후식으로 헤이티(HEYTEA) 망고/포도 티';
+var QD_D1_DINNER_OLD_TITLE = '선가어수교 저녁';
+var QD_D1_DINNER_TITLE = '와이포지아(外婆家) 저녁';
+var QD_D1_DINNER_MEMO = '外婆家(万象城店) · 완샹청 5층 · 마파두부(9.9위안)+공깃밥(3위안), 갈릭당면새우, 동파육, 룽징차 새우볶음 등 가성비 인기 · 1인 식사 가능 · 16:00 리사메이크업(칭다오센터) 종료 후 이동 → 저녁 웨이팅 시 따종디엔핑 원격 줄서기 권장 · 식사 후 5·4광장 레이저쇼(19:30) 이동';
+var QD_D1_MIXC_LAT = 36.0668;
+var QD_D1_MIXC_LNG = 120.3724;
+
 /* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
 var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
 var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
@@ -821,11 +832,11 @@ function qingdaoTrip(){
       item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
       item('2026-12-31','08:15','칭다오 교동공항(T1) 도착','flight','입국수속 후 디디추싱으로 호텔 이동 (약 45~50분 · 100~130위안)',TAO1[0],TAO1[1]),
       item('2026-12-31','09:30','호텔 짐 보관','stay','홀리데이 인 칭다오 시티 센터 · 체크인은 14:00부터, 프런트에 짐 맡기고 출발',HOTEL[0],HOTEL[1]),
-      item('2026-12-31','10:30','완샹청(MixC) · 루위 점심','food','炉鱼(LUYU) 마늘 농어찜 소자 약 2.8만 원 · 헤이티(HEYTEA) 망고/포도 티 · 완샹청 5층\n바로 옆 外婆家(와이포지아) 완샹청점: 마파두부 9.9위안+공깃밥 3위안',MIXC[0],MIXC[1]),
+      item('2026-12-31','10:30',QD_D1_LUNCH_TITLE,'food',QD_D1_LUNCH_MEMO,MIXC[0],MIXC[1]),
       item('2026-12-31','13:30',QD_NAIL_TITLE,'etc',QD_NAIL_MEMO,36.064307,120.371474),
       item('2026-12-31','15:30','호텔 체크인 & 휴식','stay','피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분',HOTEL[0],HOTEL[1]),
       item('2026-12-31','16:00',QD_MAKEUP_TITLE,'etc',QD_MAKEUP_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
-      item('2026-12-31','18:00','선가어수교 저녁','food','船歌鱼水饺 5·4광장점 (东海西路37号) · 새우·삼치 물만두 1인분 · 혼자 식사 가능',36.06185,120.38310),
+      item('2026-12-31','18:00',QD_D1_DINNER_TITLE,'food',QD_D1_DINNER_MEMO,MIXC[0],MIXC[1]),
       item('2026-12-31','19:30','5·4광장 레이저쇼','sight','五月的风 · 레이저쇼 19:30 시작 · 완전 롱패딩 타임',36.06123,120.38015),
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
       item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
@@ -1742,6 +1753,41 @@ function patchQingdaoDay3BrunchDinner(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 1일차(12/31) 식사를 v23에 맞게 바꾼다
+   - 10:30 완샹청(MixC) · 루위 점심: 메모에 外婆家 대안 줄이 있으면 루위 확정 메모로 교체
+   - 18:00 선가어수교 저녁 → 와이포지아(外婆家) 저녁 (제목·메모·좌표 완샹청 MIXC)
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 항목은 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoDay1Meals(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31';
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(!it || it.date !== D1 || !it.title) continue;
+    // ① 10:30 루위 점심: 外婆家 대안 줄이 남아 있으면 루위 확정 메모로
+    if(it.title === QD_D1_LUNCH_TITLE && it.memo && it.memo.indexOf('外婆家') >= 0){
+      it.memo = QD_D1_LUNCH_MEMO;
+      changed = true;
+    }
+    // ② 18:00 선가어수교 저녁 → 와이포지아(外婆家) 저녁 (완샹청 5층 · MIXC 좌표)
+    if(it.title === QD_D1_DINNER_OLD_TITLE){
+      it.title = QD_D1_DINNER_TITLE;
+      it.memo = QD_D1_DINNER_MEMO;
+      it.category = 'food';
+      it.lat = QD_D1_MIXC_LAT;
+      it.lng = QD_D1_MIXC_LNG;
+      changed = true;
+    }
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요');
   }
   return changed;
 }
@@ -3122,7 +3168,8 @@ function handleAction(act, el){
         var qmiya = patchQingdaoMiya(true);
         var qhaidilao = patchQingdaoHaidilao(true);
         var qd3 = patchQingdaoDay3BrunchDinner(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); }catch(e){}
+        var qd1meals = patchQingdaoDay1Meals(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3134,7 +3181,8 @@ function handleAction(act, el){
               : (qmiya ? '2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!'
               : (qhaidilao ? '3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!'
               : (qd3 ? '3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))));
+              : (qd1meals ? '1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))));
       }
       break;
     }
@@ -3375,6 +3423,11 @@ try{
     if(patchQingdaoDay3BrunchDinner(true)) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요');
     localStorage.setItem(QD_D3_KEY, '1');
   }
+  /* 1일차 점심 루위 확정 메모·저녁 와이포지아(外婆家) 배정도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_D1_MEALS_KEY)){
+    if(patchQingdaoDay1Meals(true)) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요');
+    localStorage.setItem(QD_D1_MEALS_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3414,7 +3467,8 @@ function clearPresetQuery(){
         var qmiya = patchQingdaoMiya(true);
         var qhaidilao = patchQingdaoHaidilao(true);
         var qd3 = patchQingdaoDay3BrunchDinner(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); }catch(e){}
+        var qd1meals = patchQingdaoDay1Meals(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3425,6 +3479,7 @@ function clearPresetQuery(){
         else if(qmiya) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!');
         else if(qhaidilao) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!');
         else if(qd3) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!');
+        else if(qd1meals) toast('1일차 점심을 루위, 저녁을 와이포지아(外婆家)로 바꿨어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
