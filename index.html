@@ -617,21 +617,68 @@ var QD_BEER_MEMO = '八大关 풍경구 · 花石楼·제2해수욕장 바닷가
 
 /* 2일차 저녁: 무예슬거 양꼬치 (四平路39号甲 · 좌표는 WGS-84, OSM·앱 지도 기준) */
 var QD_WUYE_MEMO = '牧野石歌羊肉串·活烤海鲜 (延吉路店) · 四平路39号甲 (연길로·체육가 교차로 서쪽 10m) · 타이동 야시장까지 도보 10~15분\n'+
-  '평일 16:30 오픈(주말 11:30~) · 17:00은 오픈 직후라 웨이팅 없음, 18시 넘으면 줄 섬 → 피크 전 이른 저녁 추천\n'+
+  '평일 16:30 오픈(주말 11:30~) · 17:15 도착 — 오픈 직후라 웨이팅 없음, 18시 넘으면 줄 섬 → 피크 전 이른 저녁 추천\n'+
   '직원이 다 구워줌 · 어린양 꼬치 + 오이무침(拍黄瓜) + 연유식빵 + 또띠아에 싸 먹기 · 생마늘은 무료(구운 마늘꼬치는 따로 주문)\n'+
   '디엔핑에서 牧野石歌羊肉串·活烤海鲜(延吉路店) 검색해 세트 할인(오렌지 2인 169위안 · 1인 80~90위안) · 주문은 테이블 QR(알리페이·위챗)';
 var QD_TAEDONG_OLD_MEMO = '台东夜市 · 생과일주스 9.9위안 · 망고 15위안 · 꼬치/꿔바로우 가볍게';
 var QD_TAEDONG_MEMO = '台东夜市 · 무예슬거에서 도보 10~15분 산책 · 생과일주스 9.9위안·망고 15위안 가볍게 입가심 · 20:00 무씨진공부까지 차 10분';
 var QD_WUYE_KEY = 'travel-planner-qingdao-wuyeshige';
 
-/* 2일차 아침 식사 후 운동+샤워(09:00~11:00) 일정과 11:00 호텔 출발 기준으로 조정한 오전·오후 시간 */
+/* 2일차 아침 식사 후 운동+샤워 일정 (v20: 11:00 미야 메이크업에 맞춰 08:10~10:10으로 앞당김) */
 var QD_WORKOUT_KEY = 'travel-planner-qingdao-morning-workout';
 var QD_WORKOUT_TITLE = '호텔 피트니스 & 샤워 (2시간)';
-var QD_WORKOUT_D2_MEMO = '아침 식사 후 운동+샤워까지 2시간 (09:00~11:00) · 피트니스 06:00~23:00 무료 · 실내수영장';
+var QD_WORKOUT_D2_OLD_MEMO = '아침 식사 후 운동+샤워까지 2시간 (09:00~11:00) · 피트니스 06:00~23:00 무료 · 실내수영장';
+var QD_WORKOUT_D2_MEMO = '아침 식사 후 운동+샤워까지 2시간 (08:10~10:10) · 피트니스 06:00~23:00 무료 · 실내수영장\n'+
+  '10:10 호텔 출발 → 미야 메이크업 도보 15분(1.1km) 또는 디디 5분 → 10:25~10:30 도착 · 11:00 예약';
 var QD_WORKOUT_D3_MEMO = '찬가팔보죽 조식 다녀와서 운동+샤워까지 2시간 (09:00~11:00) · 06:00~23:00 무료 · 실내수영장';
 var QD_WORKOUT_D3_OLD_MEMO = '찬가팔보죽 조식 다녀와서 가볍게 · 06:00~23:00 무료 · 실내수영장';
 var QD_SOYESHAN_OLD_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음';
-var QD_SOYESHAN_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음\n여유 있으면 소어산에서 도보 15분 信号山公园(30분 코스) 선택 — 일정이 빠듯하면 생략하고 천주교당으로';
+var QD_SOYESHAN_V15_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음\n여유 있으면 소어산에서 도보 15분 信号山公园(30분 코스) 선택 — 일정이 빠듯하면 생략하고 천주교당으로';
+var QD_SOYESHAN_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음 (약 40분)\n'+
+  '천주교당에서 디디 8분(1.7km) → 40분 인생샷 후 도보 8분(0.55km) 大学路 카페거리\n'+
+  '여유 있으면 신호산 공원은 생략 · 팔대관까지 넣으려면 소어산·대학로를 줄이고 15:40쯤 디디 7분(1.7km) → 八大关 (일몰 16:50)';
+
+/* v20: 2일차(1/1) 미야 메이크업 米娅美学(万象城店) 예약 확정(2026-12-18 위챗 `预约好了`) — 11:00 · 1인
+   · 예약금 50위안 알리페이 결제 완료 · 잔금 138위안 현장 결제(또는 6주년·현장가 확인)
+   · 주소 海门路17号 海纳尊邸 = 1일차 일캐럿네일과 같은 건물(완샹청 9번 문 맞은편) → 좌표 동일
+   (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다) */
+var QD_MIYA_KEY = 'travel-planner-qingdao-miya-makeup';
+var QD_MIYA_TITLE = '미야 메이크업 · 헤어+메이크업 (예약 확정)';
+var QD_MIYA_LAT = 36.064307;
+var QD_MIYA_LNG = 120.371474;
+var QD_MIYA_MEMO = '米娅美学(万象城店) · 山东省青岛市市南区海门路17号 海纳尊邸\n'+
+  '1/1 11:00 1인 예약 확정 · 예약금 ¥50 알리페이 결제 완료 / 잔금 ¥138(또는 6주년·현장가 확인) 현장 결제 · 시안 2종(촉촉 글리터+까치집 번) 전달 완료\n'+
+  '헤어+메이크업 188위안 기준 · 약 1시간 30분 (11:00~12:30)\n'+
+  '찾아가는 길: 1일차 일캐럿네일과 같은 건물(海纳尊邸) · 완샹청 9번 출입구 맞은편 · 1층 검은 철문 → 로비 왼쪽 엘리베이터 (층·호수는 매장 안내 확인)\n'+
+  '12:30 종료 후 디디로 춘허러우(중산로)까지 약 15~20분 (5.3km · 15~20위안)';
+var QD_MIYA_OTHER_NAME = '미야 메이크업 (米娅美学 완샹청점)';
+var QD_MIYA_OTHER_MEMO = '예약 확정 · 2027-01-01 11:00 · 1인 · 예약금 ¥50 알리페이 결제 완료 / 잔금 ¥138(또는 6주년·현장가 확인) 현장 결제 · 시안 2종(촉촉 글리터+까치집 번) 전달 완료\n'+
+  '米娅美学(万象城店) · 山东省青岛市市南区海门路17号 海纳尊邸 (완샹청 9번 문 맞은편 · 1일차 일캐럿네일과 같은 건물)\n'+
+  '헤어+메이크업 188위안 기준 약 1시간 30분 (11:00~12:30) · 시안: 촉촉 글리터 메이크업 + 까치집 번';
+
+/* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
+var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
+var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
+  '07:30 식사 → 도보 10분(0.7km) 호텔 복귀 → 08:10 피트니스\n'+
+  '대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
+var QD_D2_LUNCH_OLD_MEMO = '春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)';
+var QD_D2_LUNCH_MEMO = '春和楼 (중산로 146号 · 10:00~21:30) 고기만두·볶음요리\n'+
+  '12:30 미야 메이크업 종료 → 디디 15~20분 (5.3km · 15~20위안) → 13:00 도착 · 점심 50분\n'+
+  '식사 후 중산로 상점가 따라 도보 15분(1.1km) → 잔교\n'+
+  '대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)';
+var QD_D2_ZHANQIAO_OLD_MEMO = '栈桥 · 바닷가 산책';
+var QD_D2_ZHANQIAO_MEMO = '栈桥 · 바닷가 산책 · 겨울 갈매기\n'+
+  '춘허러우에서 중산로 따라 도보 15분(1.1km) → 35분 산책 후 도보 12분(0.85km) 천주교당';
+var QD_D2_CHURCH_OLD_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기';
+var QD_D2_CHURCH_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기\n'+
+  '잔교에서 도보 12분(0.85km) → 35분 → 디디 8분(1.7km) 또는 도보 25분 소어산';
+var QD_D2_DAXUELU_MEMO = '大学路 카페거리 · 老舍故居(骆驼祥子博物馆) 골목 · 大学路·鱼山路 교차로 붉은 벽(网红墙)\n'+
+  '소어산에서 도보 8분(0.55km) → 25분 산책 · 16:50 일몰\n'+
+  '16:50 디디 출발 (약 4km · 13~15분) → 17:15 무예슬거 양꼬치';
+var QD_D2_WUYE_OLD_MEMO = '牧野石歌羊肉串·活烤海鲜 (延吉路店) · 四平路39号甲 (연길로·체육가 교차로 서쪽 10m) · 타이동 야시장까지 도보 10~15분\n'+
+  '평일 16:30 오픈(주말 11:30~) · 17:00은 오픈 직후라 웨이팅 없음, 18시 넘으면 줄 섬 → 피크 전 이른 저녁 추천\n'+
+  '직원이 다 구워줌 · 어린양 꼬치 + 오이무침(拍黄瓜) + 연유식빵 + 또띠아에 싸 먹기 · 생마늘은 무료(구운 마늘꼬치는 따로 주문)\n'+
+  '디엔핑에서 牧野石歌羊肉串·活烤海鲜(延吉路店) 검색해 세트 할인(오렌지 2인 169위안 · 1인 80~90위안) · 주문은 테이블 QR(알리페이·위챗)';
 
 /* 1일차 일캐럿네일 예약 확정(2026-12-18 따종디엔핑 채팅) — 12/31 13:30 · 1인 · 레오파드+캣아이 138위안 현장 결제
    (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다) */
@@ -749,15 +796,16 @@ function qingdaoTrip(){
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
       item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
 
-      /* Day 2 · 1/1(금) 새해 구시가지 · 야시장 (08:00 아침 → 09:00~11:00 운동+샤워 → 11:00 출발) */
-      item('2027-01-01','08:00','아침 · 지엔빙 & 또우장','food','磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕',36.064361,120.376525),
-      item('2027-01-01','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
-      item('2027-01-01','11:30','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_MEMO,36.05867,120.33128),
-      item('2027-01-01','12:30','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
-      item('2027-01-01','13:45','천주교당 & 중산로','sight','圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기',36.06801,120.31565),
-      item('2027-01-01','14:25','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
-      item('2027-01-01','15:15','팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)','sight',QD_BEER_MEMO,36.0508,120.3472),
-      item('2027-01-01','17:00','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
+      /* Day 2 · 1/1(금) 새해 구시가지 인생샷 · 야시장 (07:30 아침 → 08:10~10:10 운동+샤워 → 11:00 미야 메이크업 → 13:00 구시가지) */
+      item('2027-01-01','07:30','아침 · 지엔빙 & 또우장','food',QD_D2_BREAKFAST_MEMO,36.064361,120.376525),
+      item('2027-01-01','08:10',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-01','11:00',QD_MIYA_TITLE,'etc',QD_MIYA_MEMO,QD_MIYA_LAT,QD_MIYA_LNG),
+      item('2027-01-01','13:00','춘허러우 점심','food',QD_D2_LUNCH_MEMO,36.07068,120.3134),
+      item('2027-01-01','14:05','잔교','sight',QD_D2_ZHANQIAO_MEMO,36.06064,120.31461),
+      item('2027-01-01','14:50','천주교당 & 중산로','sight',QD_D2_CHURCH_MEMO,36.06801,120.31565),
+      item('2027-01-01','15:35','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_MEMO,36.05867,120.33128),
+      item('2027-01-01','16:25','대학로 카페거리 · 인생샷 산책','sight',QD_D2_DAXUELU_MEMO,36.0624,120.3272),
+      item('2027-01-01','17:15','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
@@ -800,6 +848,8 @@ function qingdaoTrip(){
        memo:QD_MAKEUP_OTHER_MEMO},
       {id:uid(), name:QD_SPA_OTHER_NAME, date:'2026-12-31', time:'20:40', ref:'',
        memo:QD_SPA_OTHER_MEMO},
+      {id:uid(), name:QD_MIYA_OTHER_NAME, date:'2027-01-01', time:'11:00', ref:'',
+       memo:QD_MIYA_OTHER_MEMO},
       {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
        memo:'云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807'}
     ],
@@ -945,7 +995,7 @@ function patchQingdaoMorningWorkout(quiet){
     }
   }
   if(!hasWorkout){
-    var newItem = {id:uid(), date:'2027-01-01', time:'09:00', title:QD_WORKOUT_TITLE,
+    var newItem = {id:uid(), date:'2027-01-01', time:'08:10', title:QD_WORKOUT_TITLE,
                    category:'stay', memo:QD_WORKOUT_D2_MEMO, lat:36.067289, lng:120.383439};
     var insertAt = -1;
     for(i = 0; i < trip.items.length; i++){
@@ -977,7 +1027,7 @@ function patchQingdaoMorningWorkout(quiet){
     if(it.date !== '2027-01-01' || !it.title) continue;
     if(it.title.indexOf('소어산') >= 0){
       if(it.time === '09:30'){ it.time = '11:30'; changed = true; }
-      if(it.memo === QD_SOYESHAN_OLD_MEMO){ it.memo = QD_SOYESHAN_MEMO; changed = true; }
+      if(it.memo === QD_SOYESHAN_OLD_MEMO){ it.memo = QD_SOYESHAN_V15_MEMO; changed = true; }
     } else if(it.title.indexOf('춘허러우') >= 0){
       if(it.time === '12:40'){ it.time = '12:30'; changed = true; }
     } else if(it.title.indexOf('천주교당') >= 0){
@@ -991,7 +1041,7 @@ function patchQingdaoMorningWorkout(quiet){
 
   // 5) 2일차 프리셋 일정은 화면이 배열 순서대로 보이므로 시간순으로 다시 늘어놓는다
   //    (사용자가 따로 넣은 일정은 있던 자리 그대로 둔다)
-  var QD_ORDER = ['지엔빙','피트니스','소어산','춘허러우','천주교당','잔교','팔대관','무예슬거','타이동','무씨진공부'];
+  var QD_ORDER = ['지엔빙','피트니스','미야','춘허러우','잔교','천주교당','소어산','대학로','팔대관','무예슬거','타이동','무씨진공부'];
   function qdRank(title){
     if(!title) return -1;
     for(var r = 0; r < QD_ORDER.length; r++){ if(title.indexOf(QD_ORDER[r]) >= 0) return r; }
@@ -1320,6 +1370,192 @@ function patchQingdaoBus(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('N6703 심야버스 예매 확정(18,000원·우등)을 반영했어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 2일차(1/1)에 미야 메이크업 예약 확정(11:00)·대학로 일정·예약 카드를 넣고
+   오전·오후 동선을 11:00 메이크업 기준으로 다시 맞춘다 (v20)
+   (2026-12-18 위챗 예약 확정: 1/1 11:00 완샹청점 · 예약금 50위안 알리페이 결제 완료)
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 시간·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoMiya(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var i, it, o;
+
+  var QD_ORDER = ['지엔빙','피트니스','미야','춘허러우','잔교','천주교당','소어산','대학로','무예슬거','타이동','무씨진공부'];
+  function qdRank(title){
+    if(!title) return -1;
+    for(var r = 0; r < QD_ORDER.length; r++){ if(title.indexOf(QD_ORDER[r]) >= 0) return r; }
+    return -1;
+  }
+
+  if(Array.isArray(trip.items)){
+    // 1) 아침 08:00 → 07:30 (운동·샤워 2시간을 11:00 전에 끝내기 위해)
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2027-01-01' && it.title && it.title.indexOf('지엔빙') >= 0){
+        if(it.time === '08:00' || it.time === '08:20'){ it.time = '07:30'; changed = true; }
+        if(it.memo === QD_D2_BREAKFAST_OLD_MEMO){ it.memo = QD_D2_BREAKFAST_MEMO; changed = true; }
+        break;
+      }
+    }
+
+    // 2) 운동+샤워 09:00 → 08:10
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2027-01-01' && it.title &&
+         (it.title.indexOf('피트니스') >= 0 || it.title.indexOf('샤워') >= 0 || it.title.indexOf('운동') >= 0)){
+        if(it.time === '09:00'){ it.time = '08:10'; changed = true; }
+        if(it.memo === QD_WORKOUT_D2_OLD_MEMO){ it.memo = QD_WORKOUT_D2_MEMO; changed = true; }
+        break;
+      }
+    }
+
+    // 3) 11:00 미야 메이크업 일정이 없으면 운동+샤워 바로 뒤에 넣는다
+    var hasMiya = false;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2027-01-01' &&
+         ((it.title && it.title.indexOf('미야') >= 0) || (it.memo && it.memo.indexOf('米娅美学') >= 0))){
+        hasMiya = true;
+        if(it.title === '미야 메이크업' || it.title === '미야 메이크업 · 헤어+메이크업'){ it.title = QD_MIYA_TITLE; changed = true; }
+        if(!it.memo){ it.memo = QD_MIYA_MEMO; changed = true; }
+        break;
+      }
+    }
+    if(!hasMiya){
+      var miyaItem = {id:uid(), date:'2027-01-01', time:'11:00', title:QD_MIYA_TITLE,
+                      category:'etc', memo:QD_MIYA_MEMO, lat:QD_MIYA_LAT, lng:QD_MIYA_LNG};
+      var insertAt = -1;
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(!it) continue;
+        if(it.date === '2027-01-01' && it.title &&
+           (it.title.indexOf('피트니스') >= 0 || it.title.indexOf('샤워') >= 0 || it.title.indexOf('운동') >= 0)){
+          insertAt = i + 1; break;
+        }
+      }
+      if(insertAt < 0){
+        for(i = 0; i < trip.items.length; i++){
+          it = trip.items[i];
+          if(it && it.date === '2027-01-01'){ insertAt = i; break; }
+        }
+      }
+      if(insertAt < 0) insertAt = trip.items.length;
+      trip.items.splice(insertAt, 0, miyaItem);
+      changed = true;
+    }
+
+    // 4) 2일차 오후 일정 시간·메모 재조정 (옛 값일 때만 바꾼다)
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== '2027-01-01' || !it.title) continue;
+      if(it.title.indexOf('춘허러우') >= 0){
+        if(it.time === '12:30'){ it.time = '13:00'; changed = true; }
+        if(it.memo === QD_D2_LUNCH_OLD_MEMO){ it.memo = QD_D2_LUNCH_MEMO; changed = true; }
+      } else if(it.title.indexOf('천주교당') >= 0){
+        if(it.time === '13:45' || it.time === '11:20'){ it.time = '14:50'; changed = true; }
+        if(it.memo === QD_D2_CHURCH_OLD_MEMO){ it.memo = QD_D2_CHURCH_MEMO; changed = true; }
+      } else if(it.title.indexOf('잔교') >= 0){
+        if(it.time === '14:25' || it.time === '12:00'){ it.time = '14:05'; changed = true; }
+        if(it.memo === QD_D2_ZHANQIAO_OLD_MEMO){ it.memo = QD_D2_ZHANQIAO_MEMO; changed = true; }
+      } else if(it.title.indexOf('소어산') >= 0){
+        if(it.time === '11:30' || it.time === '09:30'){ it.time = '15:35'; changed = true; }
+        if(it.memo === QD_SOYESHAN_OLD_MEMO || it.memo === QD_SOYESHAN_V15_MEMO){ it.memo = QD_SOYESHAN_MEMO; changed = true; }
+      } else if(it.title.indexOf('무예슬거') >= 0){
+        if(it.time === '17:00'){ it.time = '17:15'; changed = true; }
+        if(it.memo === QD_D2_WUYE_OLD_MEMO){ it.memo = QD_WUYE_MEMO; changed = true; }
+      }
+    }
+
+    // 5) 팔대관은 11:00 메이크업·대학로로 오후가 빡빡해져 프리셋 일정에서 뺀다 (프리셋 메모 그대로일 때만)
+    for(i = trip.items.length - 1; i >= 0; i--){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2027-01-01' && it.title && it.title.indexOf('팔대관') >= 0 && it.memo === QD_BEER_MEMO){
+        trip.items.splice(i, 1);
+        changed = true;
+      }
+    }
+
+    // 6) 대학로 카페거리 일정이 없으면 소어산 바로 뒤에 넣는다
+    var hasDaxue = false;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(it && it.date === '2027-01-01' && it.title && it.title.indexOf('대학로') >= 0){ hasDaxue = true; break; }
+    }
+    if(!hasDaxue){
+      var daxue = {id:uid(), date:'2027-01-01', time:'16:25', title:'대학로 카페거리 · 인생샷 산책',
+                   category:'sight', memo:QD_D2_DAXUELU_MEMO, lat:36.0624, lng:120.3272};
+      var dAt = -1;
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(it && it.date === '2027-01-01' && it.title && it.title.indexOf('소어산') >= 0){ dAt = i + 1; break; }
+      }
+      if(dAt < 0){
+        for(i = 0; i < trip.items.length; i++){
+          it = trip.items[i];
+          if(it && it.date === '2027-01-01' && it.title && it.title.indexOf('무예슬거') >= 0){ dAt = i; break; }
+        }
+      }
+      if(dAt < 0) dAt = trip.items.length;
+      trip.items.splice(dAt, 0, daxue);
+      changed = true;
+    }
+
+    // 7) 2일차 프리셋 일정을 시간순으로 다시 늘어놓는다 (사용자가 따로 넣은 일정은 있던 자리 그대로)
+    var slots = [], matched = [];
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(it && it.date === '2027-01-01' && qdRank(it.title) >= 0){ slots.push(i); matched.push(it); }
+    }
+    matched.sort(function(a, b){ return qdRank(a.title) - qdRank(b.title); });
+    var orderChanged = false;
+    for(i = 0; i < slots.length; i++){
+      if(trip.items[slots[i]] !== matched[i]){ orderChanged = true; break; }
+    }
+    if(orderChanged){
+      for(i = 0; i < slots.length; i++) trip.items[slots[i]] = matched[i];
+      changed = true;
+    }
+  }
+
+  // 8) 기타 예약 카드에 미야 메이크업(2027-01-01 11:00) 추가
+  var miyaOther = {id:uid(), name:QD_MIYA_OTHER_NAME, date:'2027-01-01', time:'11:00', ref:'', memo:QD_MIYA_OTHER_MEMO};
+  if(Array.isArray(trip.others)){
+    var hasOther = false;
+    for(i = 0; i < trip.others.length; i++){
+      o = trip.others[i];
+      if(o && o.name && (o.name.indexOf('미야') >= 0 || o.name.indexOf('米娅') >= 0)){
+        hasOther = true;
+        if(!o.memo){ o.memo = QD_MIYA_OTHER_MEMO; changed = true; }
+        break;
+      }
+    }
+    if(!hasOther){
+      var otherAt = -1;
+      for(i = 0; i < trip.others.length; i++){
+        o = trip.others[i];
+        if(o && o.date && o.date >= '2027-01-01'){ otherAt = i; break; }
+      }
+      if(otherAt < 0) trip.others.push(miyaOther);
+      else trip.others.splice(otherAt, 0, miyaOther);
+      changed = true;
+    }
+  } else {
+    trip.others = [miyaOther];
+    changed = true;
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요');
   }
   return changed;
 }
@@ -2697,7 +2933,8 @@ function handleAction(act, el){
         var qspa = patchQingdaoYingzutang(true);
         var qmakeup = patchQingdaoLisaMakeup(true);
         var qbus = patchQingdaoBus(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); }catch(e){}
+        var qmiya = patchQingdaoMiya(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -2706,7 +2943,8 @@ function handleAction(act, el){
               : (qspa ? '영족당 예약 메모를 반영했어요!'
               : (qmakeup ? '리사메이크업 예약 확정 정보를 반영했어요!'
               : (qbus ? 'N6703 심야버스 예매 확정 정보를 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))));
+              : (qmiya ? '2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))));
       }
       break;
     }
@@ -2932,6 +3170,11 @@ try{
     if(patchQingdaoBus(true)) toast('N6703 심야버스 예매 확정(18,000원·우등)을 반영했어요');
     localStorage.setItem(QD_BUS_KEY, '1');
   }
+  /* 2일차 미야 메이크업 예약 확정(1/1 11:00 완샹청점)과 오후 동선도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_MIYA_KEY)){
+    if(patchQingdaoMiya(true)) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요');
+    localStorage.setItem(QD_MIYA_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -2968,7 +3211,8 @@ function clearPresetQuery(){
         var qspa = patchQingdaoYingzutang(true);
         var qmakeup = patchQingdaoLisaMakeup(true);
         var qbus = patchQingdaoBus(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); }catch(e){}
+        var qmiya = patchQingdaoMiya(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -2976,6 +3220,7 @@ function clearPresetQuery(){
         else if(qspa) toast('영족당 예약 메모를 반영했어요!');
         else if(qmakeup) toast('리사메이크업 예약 확정 정보(16:00·새 주소·예약금 50위안)를 반영했어요!');
         else if(qbus) toast('N6703 심야버스 예매 확정 정보(03:15·18,000원)를 반영했어요!');
+        else if(qmiya) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
