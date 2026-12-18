@@ -697,6 +697,22 @@ var QD_MAKEUP_OTHER_MEMO = '예약 확정 · 2026-12-31 16:00 · 1인 · 예약�
   '찾아가는 법: 디디/택시 \'保时捷大厦(포르쉐빌딩)\' 하차 → 1층 로비 안내데스크/경비원께 엘리베이터 카드 요청 → 11층 → 엘리베이터 내려서 왼쪽 1110호';
 var QD_MAKEUP_CHECK = '리사메이크업 시안 사진 준비';
 
+/* 1일차 N6703 심야버스 티머니GO 예매 확정(2026-12-18) — 12/31 03:15 광나루역 → 인천공항 T2 · 18,000원 우등
+   (공개 저장소이므로 예매번호·이름·연락처는 넣지 않는다) */
+var QD_BUS_KEY = 'travel-planner-qingdao-n6703-bus';
+var QD_BUS_OLD_TITLE = '광나루역 극동아파트 · N6703 심야버스';
+var QD_BUS_TITLE = '광나루역 · N6703 심야버스 (예매 확정)';
+var QD_BUS_OLD_MEMO = 'N6703 심야버스 → 05:00경 인천공항 T2 도착 · 티머니GO 예매·정류장 위치 미리 확인';
+var QD_BUS_MEMO = '티머니GO 예매 확정 (18,000원 · 우등) → 05:00경 인천공항 T2 도착 · 광나루역 정류장 위치 미리 확인';
+var QD_BUS_FLIGHT_OLD_MEMO = '위탁수하물 15kg 포함 · 광나루역 극동아파트 03:15 N6703 심야버스 → 05:00경 T2';
+var QD_BUS_FLIGHT_MEMO = '위탁수하물 15kg 포함 · 03:15 광나루역 N6703 심야버스 예매 확정 (18,000원 · 우등) → 05:00경 인천공항 T2';
+var QD_BUS_OTHER_NAME = 'N6703 심야버스 (티머니GO)';
+var QD_BUS_OTHER_MEMO = '예매 확정 · 2026-12-31 03:15 · 광나루역 → 인천공항 T2 · 18,000원 (우등)\n'+
+  '티머니GO 앱 예매 완료 · 탑승 전 모바일 승차권 확인 · 광나루역 정류장 위치 미리 확인\n'+
+  '05:00경 인천공항 T2 도착 예정 · 진에어 LJ0841 07:20 출발';
+var QD_BUS_OLD_CHECK = '티머니GO N6703 예매';
+var QD_BUS_CHECK = 'N6703 모바일 승차권 확인';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -719,7 +735,7 @@ function qingdaoTrip(){
     defaultCurrency: 'CNY',
     items: [
       /* Day 1 · 12/31(목) 도착 · 네일 · 5·4광장 야경 */
-      item('2026-12-31','03:15','광나루역 극동아파트 · N6703 심야버스','move','N6703 심야버스 → 05:00경 인천공항 T2 도착 · 티머니GO 예매·정류장 위치 미리 확인',37.544268,127.103221),
+      item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
       item('2026-12-31','05:00','인천공항 T2 도착','move','체크인 카운터·면세점 · 아침 식사',ICN2[0],ICN2[1]),
       item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
       item('2026-12-31','08:15','칭다오 교동공항(T1) 도착','flight','입국수속 후 디디추싱으로 호텔 이동 (약 45~50분 · 100~130위안)',TAO1[0],TAO1[1]),
@@ -764,7 +780,7 @@ function qingdaoTrip(){
     flights: [
       {id:uid(), leg:'out', airline:'진에어', flightNo:'LJ0841', date:'2026-12-31',
        depAirport:'인천 (T2)', arrAirport:'칭다오 교동 (T1)', depTime:'07:20', arrTime:'08:15', arrNextDay:false,
-       bookingNo:'', seat:'', memo:'위탁수하물 15kg 포함 · 광나루역 극동아파트 03:15 N6703 심야버스 → 05:00경 T2'},
+       bookingNo:'', seat:'', memo:QD_BUS_FLIGHT_MEMO},
       {id:uid(), leg:'back', airline:'진에어', flightNo:'LJ0842', date:'2027-01-03',
        depAirport:'칭다오 교동 (T1)', arrAirport:'인천 (T2)', depTime:'09:20', arrTime:'11:50', arrNextDay:false,
        bookingNo:'', seat:'', memo:'위탁수하물 15kg 포함 · 06:30경 호텔 출발'}
@@ -776,6 +792,8 @@ function qingdaoTrip(){
        lat:HOTEL[0], lng:HOTEL[1], memo:'피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분 · 완샹청 도보 15분'}
     ],
     others: [
+      {id:uid(), name:QD_BUS_OTHER_NAME, date:'2026-12-31', time:'03:15', ref:'',
+       memo:QD_BUS_OTHER_MEMO},
       {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:30', ref:'',
        memo:QD_NAIL_OTHER_MEMO},
       {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'',
@@ -793,7 +811,7 @@ function qingdaoTrip(){
       ck('결제·금융','알리페이 카드 연동',false),
       ck('결제·금융','위챗페이 카드 연동',false),
       ck('결제·금융','위안화 환전·트래블로그 충전',false),
-      ck('결제·금융','티머니GO N6703 예매',false),
+      ck('결제·금융',QD_BUS_CHECK,false),
       ck('전자기기','중국 eSIM',false),
       ck('전자기기','보조배터리 (기내 반입)',false),
       ck('전자기기','충전기·케이블',false),
@@ -1224,6 +1242,84 @@ function patchQingdaoLisaMakeup(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('리사메이크업 예약 확정(12/31 16:00·새 주소·예약금 50위안)을 반영했어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 1일차 N6703 심야버스 일정·항공 메모·기타 예약·준비물을 예매 확정으로 최신화한다
+   (2026-12-18 티머니GO 예매 완료: 12/31 03:15 광나루역 → 인천공항 T2 · 18,000원 우등)
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoBus(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var i, it, f, o, c;
+
+  if(Array.isArray(trip.items)){
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2026-12-31' &&
+         ((it.title && it.title.indexOf('N6703') >= 0) || (it.memo && it.memo.indexOf('N6703') >= 0))){
+        if(it.title === QD_BUS_OLD_TITLE){ it.title = QD_BUS_TITLE; changed = true; }
+        if(it.memo === QD_BUS_OLD_MEMO){ it.memo = QD_BUS_MEMO; changed = true; }
+        break;
+      }
+    }
+  }
+
+  if(Array.isArray(trip.flights)){
+    for(i = 0; i < trip.flights.length; i++){
+      f = trip.flights[i];
+      if(f && f.flightNo === 'LJ0841'){
+        if(f.memo === QD_BUS_FLIGHT_OLD_MEMO){ f.memo = QD_BUS_FLIGHT_MEMO; changed = true; }
+        break;
+      }
+    }
+  }
+
+  var busOther = {id:uid(), name:QD_BUS_OTHER_NAME, date:'2026-12-31', time:'03:15', ref:'', memo:QD_BUS_OTHER_MEMO};
+  if(Array.isArray(trip.others)){
+    var hasOther = false;
+    for(i = 0; i < trip.others.length; i++){
+      o = trip.others[i];
+      if(o && o.name && (o.name.indexOf('N6703') >= 0 || o.name.indexOf('티머니') >= 0)){
+        hasOther = true;
+        if(o.memo === QD_BUS_OLD_MEMO || !o.memo){ o.memo = QD_BUS_OTHER_MEMO; changed = true; }
+        break;
+      }
+    }
+    if(!hasOther){
+      var otherAt = -1;
+      for(i = 0; i < trip.others.length; i++){
+        o = trip.others[i];
+        if(o && o.date === '2026-12-31' && o.time && o.time > '03:15'){ otherAt = i; break; }
+      }
+      if(otherAt < 0) trip.others.push(busOther);
+      else trip.others.splice(otherAt, 0, busOther);
+      changed = true;
+    }
+  } else {
+    trip.others = [busOther];
+    changed = true;
+  }
+
+  if(Array.isArray(trip.checklist)){
+    for(i = 0; i < trip.checklist.length; i++){
+      c = trip.checklist[i];
+      if(!c || !c.label) continue;
+      if(c.label.indexOf('N6703') >= 0 || c.label.indexOf('티머니') >= 0){
+        if(c.label !== QD_BUS_CHECK && (c.label.indexOf('예매') >= 0 || c.label.indexOf('티머니') >= 0)){
+          c.label = QD_BUS_CHECK; c.done = false; changed = true;
+        }
+      }
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('N6703 심야버스 예매 확정(18,000원·우등)을 반영했어요');
   }
   return changed;
 }
@@ -2600,7 +2696,8 @@ function handleAction(act, el){
         var qnail = patchQingdaoNail(true);
         var qspa = patchQingdaoYingzutang(true);
         var qmakeup = patchQingdaoLisaMakeup(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); }catch(e){}
+        var qbus = patchQingdaoBus(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -2608,7 +2705,8 @@ function handleAction(act, el){
               : (qnail ? '일캐럿네일 예약 확정 정보를 반영했어요!'
               : (qspa ? '영족당 예약 메모를 반영했어요!'
               : (qmakeup ? '리사메이크업 예약 확정 정보를 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))));
+              : (qbus ? 'N6703 심야버스 예매 확정 정보를 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))));
       }
       break;
     }
@@ -2829,6 +2927,11 @@ try{
     if(patchQingdaoLisaMakeup(true)) toast('리사메이크업 예약 확정(12/31 16:00·새 주소·예약금 50위안)을 반영했어요');
     localStorage.setItem(QD_MAKEUP_KEY, '1');
   }
+  /* 1일차 N6703 심야버스 예매 확정(12/31 03:15 광나루역 → 인천공항 T2·18,000원 우등)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_BUS_KEY)){
+    if(patchQingdaoBus(true)) toast('N6703 심야버스 예매 확정(18,000원·우등)을 반영했어요');
+    localStorage.setItem(QD_BUS_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -2864,13 +2967,15 @@ function clearPresetQuery(){
         var qnail = patchQingdaoNail(true);
         var qspa = patchQingdaoYingzutang(true);
         var qmakeup = patchQingdaoLisaMakeup(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); }catch(e){}
+        var qbus = patchQingdaoBus(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
         else if(qnail) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요!');
         else if(qspa) toast('영족당 예약 메모를 반영했어요!');
         else if(qmakeup) toast('리사메이크업 예약 확정 정보(16:00·새 주소·예약금 50위안)를 반영했어요!');
+        else if(qbus) toast('N6703 심야버스 예매 확정 정보(03:15·18,000원)를 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
