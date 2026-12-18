@@ -1065,20 +1065,22 @@ function patchQingdaoYingzutang(quiet){
   }
 
   if(Array.isArray(trip.checklist)){
-    var oldIdx = -1, hasWu = false;
+    var oldIdx = -1, spaIdx = -1, hasWu = false;
     for(i = 0; i < trip.checklist.length; i++){
       c = trip.checklist[i];
       if(!c || !c.label) continue;
       if(c.label === QD_SPA_OLD_CHECK) oldIdx = i;
-      if(c.label.indexOf('무씨진공부') >= 0) hasWu = true;
+      if(c.label === QD_SPA_CHECK) spaIdx = i;
+      if(c.label !== QD_SPA_OLD_CHECK && c.label.indexOf('무씨진공부') >= 0) hasWu = true;
     }
     if(oldIdx >= 0){
       trip.checklist[oldIdx].label = QD_SPA_CHECK;
+      if(spaIdx < 0) spaIdx = oldIdx;
       changed = true;
-      if(!hasWu){
-        trip.checklist.splice(oldIdx + 1, 0, {id:uid(), cat:trip.checklist[oldIdx].cat || '기타', label:QD_SPA_OTHER_CHECK, done:false});
-        changed = true;
-      }
+    }
+    if(spaIdx >= 0 && !hasWu){
+      trip.checklist.splice(spaIdx + 1, 0, {id:uid(), cat:trip.checklist[spaIdx].cat || '기타', label:QD_SPA_OTHER_CHECK, done:false});
+      changed = true;
     }
   }
 
