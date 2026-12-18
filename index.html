@@ -624,6 +624,15 @@ var QD_TAEDONG_OLD_MEMO = '台东夜市 · 생과일주스 9.9위안 · 망고 1
 var QD_TAEDONG_MEMO = '台东夜市 · 무예슬거에서 도보 10~15분 산책 · 생과일주스 9.9위안·망고 15위안 가볍게 입가심 · 20:00 무씨진공부까지 차 10분';
 var QD_WUYE_KEY = 'travel-planner-qingdao-wuyeshige';
 
+/* 2일차 아침 식사 후 운동+샤워(09:00~11:00) 일정과 11:00 호텔 출발 기준으로 조정한 오전·오후 시간 */
+var QD_WORKOUT_KEY = 'travel-planner-qingdao-morning-workout';
+var QD_WORKOUT_TITLE = '호텔 피트니스 & 샤워 (2시간)';
+var QD_WORKOUT_D2_MEMO = '아침 식사 후 운동+샤워까지 2시간 (09:00~11:00) · 피트니스 06:00~23:00 무료 · 실내수영장';
+var QD_WORKOUT_D3_MEMO = '찬가팔보죽 조식 다녀와서 운동+샤워까지 2시간 (09:00~11:00) · 06:00~23:00 무료 · 실내수영장';
+var QD_WORKOUT_D3_OLD_MEMO = '찬가팔보죽 조식 다녀와서 가볍게 · 06:00~23:00 무료 · 실내수영장';
+var QD_SOYESHAN_OLD_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음';
+var QD_SOYESHAN_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음\n여유 있으면 소어산에서 도보 15분 信号山公园(30분 코스) 선택 — 일정이 빠듯하면 생략하고 천주교당으로';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -659,21 +668,21 @@ function qingdaoTrip(){
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
       item('2026-12-31','20:40','영족당 발·전신 마사지','spa','盈足堂 · 海门路57号 (샹그릴라 맞은편) · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청',36.0650,120.3718),
 
-      /* Day 2 · 1/1(금) 새해 구시가지 · 야시장 */
-      item('2027-01-01','08:20','아침 · 지엔빙 & 또우장','food','磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕',36.064361,120.376525),
-      item('2027-01-01','09:30','소어산 공원 · 란차오거 전망대','sight','小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음',36.05867,120.33128),
-      item('2027-01-01','10:45','신호산 공원 (선택)','sight','信号山公园 · 소어산에서 도보 약 15분 · 30분 코스. 빡빡하면 생략하고 천주교당으로',36.06633,120.32644),
-      item('2027-01-01','11:20','천주교당 & 중산로','sight','圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기',36.06801,120.31565),
-      item('2027-01-01','12:00','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
-      item('2027-01-01','12:40','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
-      item('2027-01-01','14:30','팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)','sight',QD_BEER_MEMO,36.0508,120.3472),
+      /* Day 2 · 1/1(금) 새해 구시가지 · 야시장 (08:00 아침 → 09:00~11:00 운동+샤워 → 11:00 출발) */
+      item('2027-01-01','08:00','아침 · 지엔빙 & 또우장','food','磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕',36.064361,120.376525),
+      item('2027-01-01','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-01','11:30','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_MEMO,36.05867,120.33128),
+      item('2027-01-01','12:30','춘허러우 점심','food','春和楼 (중산로 146号) 고기만두·볶음요리\n대안: 타이동 완허춘 갈비덮밥 (台东三路63号 완다몰)',36.07068,120.3134),
+      item('2027-01-01','13:45','천주교당 & 중산로','sight','圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기',36.06801,120.31565),
+      item('2027-01-01','14:25','잔교','sight','栈桥 · 바닷가 산책',36.06064,120.31461),
+      item('2027-01-01','15:15','팔대관 풍경구 산책 (또는 맥주 2공장 순생투어)','sight',QD_BEER_MEMO,36.0508,120.3472),
       item('2027-01-01','17:00','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
       /* Day 3 · 1/2(토) 쇼핑 · 로컬 맛집 · 마지막 힐링 */
       item('2027-01-02','08:00','아침 · 찬가팔보죽','food','赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)',36.06022,120.367741),
-      item('2027-01-02','09:00','호텔 피트니스','stay','찬가팔보죽 조식 다녀와서 가볍게 · 06:00~23:00 무료 · 실내수영장',HOTEL[0],HOTEL[1]),
+      item('2027-01-02','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
       item('2027-01-02','11:00','완샹청 쇼핑','sight','완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트',MIXC[0],MIXC[1]),
       item('2027-01-02','13:00','샹이거 1인 북경오리','food','上逸阁老北京焖炉烤鸭 (漳州二路115号甲) · A세트 65위안 · 예약 불가(오픈런·웨이팅) · 11:00~21:30\n대안: 완샹청 5층 희가훠궈 1인 59.9위안 · 루위 옆 外婆家 마파두부 9.9위안+공깃밥 3위안',36.06650,120.39570),
       item('2027-01-02','15:00','완샹청 카페 & 아이쇼핑','food','茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디',MIXC[0],MIXC[1]),
@@ -816,6 +825,120 @@ function patchQingdaoWuyeshige(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('2일차에 무예슬거 양꼬치 저녁을 넣고 타이동 야시장을 18:15로 옮겼어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 2일차 아침에 호텔 피트니스 & 샤워(09:00~11:00) 일정을 넣고
+   오전·오후 일정을 11:00 호텔 출발 기준으로 다시 맞춘다. 3일차 피트니스 일정 제목·메모도 구체화한다
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 시간·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoMorningWorkout(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !trip.items) return false;
+  var changed = false;
+  var i, it;
+
+  // 1) 2일차 아침 08:20 → 08:00 (운동·샤워까지 2시간을 확보하기 위해)
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it.date === '2027-01-01' && it.title && it.title.indexOf('지엔빙') >= 0){
+      if(it.time === '08:20'){ it.time = '08:00'; changed = true; }
+      break;
+    }
+  }
+
+  // 2) 2일차 09:00 호텔 피트니스 & 샤워(2시간) 일정이 없으면 아침 바로 뒤에 넣는다
+  var hasWorkout = false;
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it.date === '2027-01-01' && it.title &&
+       (it.title.indexOf('피트니스') >= 0 || it.title.indexOf('샤워') >= 0 || it.title.indexOf('운동') >= 0)){
+      hasWorkout = true; break;
+    }
+  }
+  if(!hasWorkout){
+    var newItem = {id:uid(), date:'2027-01-01', time:'09:00', title:QD_WORKOUT_TITLE,
+                   category:'stay', memo:QD_WORKOUT_D2_MEMO, lat:36.067289, lng:120.383439};
+    var insertAt = -1;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(it.date === '2027-01-01' && it.title && it.title.indexOf('지엔빙') >= 0){ insertAt = i + 1; break; }
+    }
+    if(insertAt < 0){
+      for(i = 0; i < trip.items.length; i++){
+        if(trip.items[i].date === '2027-01-01'){ insertAt = i; break; }
+      }
+    }
+    if(insertAt < 0) insertAt = trip.items.length;
+    trip.items.splice(insertAt, 0, newItem);
+    changed = true;
+  }
+
+  // 3) 신호산 공원 단독 일정은 09:00~11:00 운동과 겹쳐 빼고, 선택 코스 안내는 소어산 메모에 남긴다
+  for(i = trip.items.length - 1; i >= 0; i--){
+    it = trip.items[i];
+    if(it.date === '2027-01-01' && it.title && it.title.indexOf('신호산') >= 0){
+      trip.items.splice(i, 1);
+      changed = true;
+    }
+  }
+
+  // 4) 오전~오후 일정 시간 재조정 (옛 시간일 때만 바꾼다)
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it.date !== '2027-01-01' || !it.title) continue;
+    if(it.title.indexOf('소어산') >= 0){
+      if(it.time === '09:30'){ it.time = '11:30'; changed = true; }
+      if(it.memo === QD_SOYESHAN_OLD_MEMO){ it.memo = QD_SOYESHAN_MEMO; changed = true; }
+    } else if(it.title.indexOf('춘허러우') >= 0){
+      if(it.time === '12:40'){ it.time = '12:30'; changed = true; }
+    } else if(it.title.indexOf('천주교당') >= 0){
+      if(it.time === '11:20'){ it.time = '13:45'; changed = true; }
+    } else if(it.title.indexOf('잔교') >= 0){
+      if(it.time === '12:00'){ it.time = '14:25'; changed = true; }
+    } else if(it.title.indexOf('팔대관') >= 0){
+      if(it.time === '14:30'){ it.time = '15:15'; changed = true; }
+    }
+  }
+
+  // 5) 2일차 프리셋 일정은 화면이 배열 순서대로 보이므로 시간순으로 다시 늘어놓는다
+  //    (사용자가 따로 넣은 일정은 있던 자리 그대로 둔다)
+  var QD_ORDER = ['지엔빙','피트니스','소어산','춘허러우','천주교당','잔교','팔대관','무예슬거','타이동','무씨진공부'];
+  function qdRank(title){
+    if(!title) return -1;
+    for(var r = 0; r < QD_ORDER.length; r++){ if(title.indexOf(QD_ORDER[r]) >= 0) return r; }
+    return -1;
+  }
+  var slots = [], matched = [];
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it.date === '2027-01-01' && qdRank(it.title) >= 0){ slots.push(i); matched.push(it); }
+  }
+  matched.sort(function(a, b){ return qdRank(a.title) - qdRank(b.title); });
+  var orderChanged = false;
+  for(i = 0; i < slots.length; i++){
+    if(trip.items[slots[i]] !== matched[i]){ orderChanged = true; break; }
+  }
+  if(orderChanged){
+    for(i = 0; i < slots.length; i++) trip.items[slots[i]] = matched[i];
+    changed = true;
+  }
+
+  // 6) 3일차 09:00 호텔 피트니스 → 운동+샤워(2시간) 제목·메모 구체화
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it.date !== '2027-01-02' || !it.title) continue;
+    if(it.title === '호텔 피트니스' || it.title === QD_WORKOUT_TITLE){
+      if(it.title !== QD_WORKOUT_TITLE){ it.title = QD_WORKOUT_TITLE; changed = true; }
+      if(it.memo === QD_WORKOUT_D3_OLD_MEMO){ it.memo = QD_WORKOUT_D3_MEMO; changed = true; }
+      break;
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('2일차 오전에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요');
   }
   return changed;
 }
@@ -2188,9 +2311,13 @@ function handleAction(act, el){
       else if(qr === 'exists'){
         var qpatched = patchQingdaoBeerMuseum();
         var qwuye = patchQingdaoWuyeshige(true);
+        var qworkout = patchQingdaoMorningWorkout(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
-              : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!' : '이미 추가된 칭다오 여행으로 이동했어요'));
+              : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
+              : (qworkout ? '2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')));
       }
       break;
     }
@@ -2391,6 +2518,11 @@ try{
     if(patchQingdaoWuyeshige(true)) toast('2일차에 무예슬거 양꼬치 저녁을 넣고 타이동 야시장을 18:15로 옮겼어요');
     localStorage.setItem(QD_WUYE_KEY, '1');
   }
+  /* 2일차 아침 운동+샤워 일정과 11:00 출발 기준 일정 재조정도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_WORKOUT_KEY)){
+    if(patchQingdaoMorningWorkout(true)) toast('2일차 아침식사 후 호텔 피트니스 & 샤워(09:00~11:00) 일정을 반영했어요');
+    localStorage.setItem(QD_WORKOUT_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -2422,8 +2554,11 @@ function clearPresetQuery(){
       else if(r === 'exists'){
         var qbeer = patchQingdaoBeerMuseum();
         var qwuye = patchQingdaoWuyeshige(true);
+        var qworkout = patchQingdaoMorningWorkout(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
+        else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
