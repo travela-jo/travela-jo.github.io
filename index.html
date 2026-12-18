@@ -676,6 +676,27 @@ var QD_SPA_OTHER_CHECK = '무씨진공부 9호점 예약';
 var QD_SPA_OLD_D3_MEMO = '盈足堂 (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
 var QD_SPA_D3_MEMO = '盈足堂·足疗·SPA(万象城店) (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
 
+/* 1일차 리사메이크업(LISA MAKEUP 青岛店) 예약 확정(2026-12-18 위챗 답변) — 12/31 16:00 · 1인
+   · 예약금 50위안 알리페이 결제 완료 · 잔금 현장 결제 · 새 주소 中铁中心大厦C座 1110室
+   (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다)
+   좌표는 OSM/OpenFreeMap 기준 中铁·青岛中心 36.06269, 120.37522 (GCJ-02 좌표 36.0639, 120.3799와 혼동 주의) */
+var QD_MAKEUP_KEY = 'travel-planner-qingdao-lisa-makeup';
+var QD_MAKEUP_TITLE = '리사메이크업 (예약 확정)';
+var QD_MAKEUP_LAT = 36.06269;
+var QD_MAKEUP_LNG = 120.37522;
+var QD_MAKEUP_MEMO = 'LISA MAKEUP (青岛店) · 위챗 a610853564 · 12/31 16:00 · 1인 예약 확정 (예약금 50위안 알리페이 결제 완료 · 잔금 현장 결제)\n'+
+  '코스: 6주년 특가 199위안 또는 정가 268위안 (트렌디 데일리/데이트 메이크업 · 윗속눈썹+헤어 포함 약 90분)\n'+
+  '새 주소: 山东省青岛市市南区香港中路8号 中铁中心大厦C座 1110室 (칭다오센터 8호)\n'+
+  '찾아가는 법: 디디/택시 \'保时捷大厦(포르쉐빌딩)\' 하차 → 1층 로비 안내데스크/경비원께 엘리베이터 카드 요청 → 11층 태그 → 엘리베이터 내려서 왼쪽 1110호\n'+
+  '준비 팁: 전날 팩하기 · 컬러렌즈/민감피부 개인 베이스 지참 · 30분 이상 지각 시 노쇼 취소';
+var QD_MAKEUP_OTHER_NAME = '리사메이크업 (LISA MAKEUP)';
+var QD_MAKEUP_OTHER_MEMO = '예약 확정 · 2026-12-31 16:00 · 1인 · 예약금 50위안 알리페이 결제 완료 · 잔금 현장 결제\n'+
+  'LISA MAKEUP (青岛店) · 위챗 a610853564\n'+
+  '코스: 6주년 특가 199위안 또는 정가 268위안 (트렌디 데일리/데이트 메이크업 · 윗속눈썹+헤어 포함 약 90분)\n'+
+  '山东省青岛市市南区香港中路8号 中铁中心大厦C座 1110室 (칭다오센터 8호)\n'+
+  '찾아가는 법: 디디/택시 \'保时捷大厦(포르쉐빌딩)\' 하차 → 1층 로비 안내데스크/경비원께 엘리베이터 카드 요청 → 11층 → 엘리베이터 내려서 왼쪽 1110호';
+var QD_MAKEUP_CHECK = '리사메이크업 시안 사진 준비';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -706,6 +727,7 @@ function qingdaoTrip(){
       item('2026-12-31','10:30','완샹청(MixC) · 루위 점심','food','炉鱼(LUYU) 마늘 농어찜 소자 약 2.8만 원 · 헤이티(HEYTEA) 망고/포도 티 · 완샹청 5층\n바로 옆 外婆家(와이포지아) 완샹청점: 마파두부 9.9위안+공깃밥 3위안',MIXC[0],MIXC[1]),
       item('2026-12-31','13:30',QD_NAIL_TITLE,'etc',QD_NAIL_MEMO,36.064307,120.371474),
       item('2026-12-31','15:30','호텔 체크인 & 휴식','stay','피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분',HOTEL[0],HOTEL[1]),
+      item('2026-12-31','16:00',QD_MAKEUP_TITLE,'etc',QD_MAKEUP_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
       item('2026-12-31','18:00','선가어수교 저녁','food','船歌鱼水饺 5·4광장점 (东海西路37号) · 새우·삼치 물만두 1인분 · 혼자 식사 가능',36.06185,120.38310),
       item('2026-12-31','19:30','5·4광장 레이저쇼','sight','五月的风 · 레이저쇼 19:30 시작 · 완전 롱패딩 타임',36.06123,120.38015),
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
@@ -756,6 +778,8 @@ function qingdaoTrip(){
     others: [
       {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:30', ref:'',
        memo:QD_NAIL_OTHER_MEMO},
+      {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'',
+       memo:QD_MAKEUP_OTHER_MEMO},
       {id:uid(), name:QD_SPA_OTHER_NAME, date:'2026-12-31', time:'20:40', ref:'',
        memo:QD_SPA_OTHER_MEMO},
       {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
@@ -783,6 +807,7 @@ function qingdaoTrip(){
       ck('건강','립밤·핸드크림',false),
       ck('건강','마스크',false),
       ck('기타',QD_NAIL_CHECK,true),
+      ck('기타',QD_MAKEUP_CHECK,false),
       ck('기타',QD_SPA_CHECK,false),
       ck('기타',QD_SPA_OTHER_CHECK,false),
       ck('기타','번역 앱(파파고)·따종디엔핑 설치',false)
@@ -1087,6 +1112,118 @@ function patchQingdaoYingzutang(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 1일차에 리사메이크업 예약 확정(12/31 16:00) 일정·예약·준비물을 넣는다
+   (2026-12-18 위챗 예약 확정: 예약금 50위안 알리페이 결제 완료 · 새 주소 中铁中心大厦C座 1110室)
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 이미 같은 항목이 있으면 옛 값 그대로일 때만 새 내용으로 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoLisaMakeup(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var i, it, o, c;
+
+  if(Array.isArray(trip.items)){
+    var has = false;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2026-12-31' &&
+         ((it.title && (it.title.indexOf('리사') >= 0 || it.title.indexOf('메이크업') >= 0)) ||
+          (it.memo && (it.memo.indexOf('LISA MAKEUP') >= 0 || it.memo.indexOf('a610853564') >= 0)))){
+        has = true;
+        if(it.title === '리사메이크업' || it.title === '리사메이크업 메이크업' || it.title === 'LISA MAKEUP'){
+          it.title = QD_MAKEUP_TITLE; changed = true;
+        }
+        if(!it.memo){ it.memo = QD_MAKEUP_MEMO; changed = true; }
+        break;
+      }
+    }
+    if(!has){
+      var newItem = {id:uid(), date:'2026-12-31', time:'16:00', title:QD_MAKEUP_TITLE,
+                     category:'etc', memo:QD_MAKEUP_MEMO, lat:QD_MAKEUP_LAT, lng:QD_MAKEUP_LNG};
+      var insertAt = -1, lastOfDay = -1, checkInAt = -1;
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(!it || it.date !== '2026-12-31') continue;
+        lastOfDay = i;
+        if(it.title && it.title.indexOf('호텔 체크인') >= 0) checkInAt = i;
+      }
+      if(checkInAt >= 0){
+        insertAt = checkInAt + 1;
+      } else {
+        for(i = 0; i < trip.items.length; i++){
+          it = trip.items[i];
+          if(it && it.date === '2026-12-31' && it.time && it.time >= '16:00'){ insertAt = i; break; }
+        }
+        if(insertAt < 0) insertAt = lastOfDay >= 0 ? lastOfDay + 1 : trip.items.length;
+      }
+      trip.items.splice(insertAt, 0, newItem);
+      changed = true;
+    }
+  }
+
+  if(Array.isArray(trip.others)){
+    var hasOther = false;
+    for(i = 0; i < trip.others.length; i++){
+      o = trip.others[i];
+      if(o && o.name && (o.name.indexOf('리사') >= 0 || o.name.toUpperCase().indexOf('LISA') >= 0)){
+        hasOther = true;
+        if(!o.memo){ o.memo = QD_MAKEUP_OTHER_MEMO; changed = true; }
+        else if(o.memo.indexOf('예약 확정') < 0){
+          o.memo = QD_MAKEUP_OTHER_MEMO; changed = true;
+        }
+        break;
+      }
+    }
+    if(!hasOther){
+      var newOther = {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'', memo:QD_MAKEUP_OTHER_MEMO};
+      var otherAt = -1;
+      for(i = 0; i < trip.others.length; i++){
+        o = trip.others[i];
+        if(o && o.name && o.name.indexOf('영족당') >= 0){ otherAt = i; break; }
+      }
+      if(otherAt < 0) trip.others.push(newOther);
+      else trip.others.splice(otherAt, 0, newOther);
+      changed = true;
+    }
+  } else {
+    trip.others = [{id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'', memo:QD_MAKEUP_OTHER_MEMO}];
+    changed = true;
+  }
+
+  if(Array.isArray(trip.checklist)){
+    var hasCheck = false, checkIdx = -1;
+    for(i = 0; i < trip.checklist.length; i++){
+      c = trip.checklist[i];
+      if(!c || !c.label) continue;
+      if(c.label.indexOf('리사') >= 0 || c.label.indexOf('시안') >= 0 || c.label.indexOf('메이크업') >= 0){
+        checkIdx = i; hasCheck = true;
+      }
+    }
+    if(hasCheck){
+      if(trip.checklist[checkIdx].label !== QD_MAKEUP_CHECK){
+        trip.checklist[checkIdx].label = QD_MAKEUP_CHECK; changed = true;
+      }
+    } else {
+      var newCheck = {id:uid(), cat:'기타', label:QD_MAKEUP_CHECK, done:false};
+      var checkAt = -1;
+      for(i = 0; i < trip.checklist.length; i++){
+        c = trip.checklist[i];
+        if(c && c.label && c.label.indexOf('번역 앱') >= 0){ checkAt = i; break; }
+      }
+      if(checkAt < 0) trip.checklist.push(newCheck);
+      else trip.checklist.splice(checkAt, 0, newCheck);
+      changed = true;
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('리사메이크업 예약 확정(12/31 16:00·새 주소·예약금 50위안)을 반영했어요');
   }
   return changed;
 }
@@ -2461,13 +2598,17 @@ function handleAction(act, el){
         var qwuye = patchQingdaoWuyeshige(true);
         var qworkout = patchQingdaoMorningWorkout(true);
         var qnail = patchQingdaoNail(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); }catch(e){}
+        var qspa = patchQingdaoYingzutang(true);
+        var qmakeup = patchQingdaoLisaMakeup(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
               : (qworkout ? '2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!'
               : (qnail ? '일캐럿네일 예약 확정 정보를 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))));
+              : (qspa ? '영족당 예약 메모를 반영했어요!'
+              : (qmakeup ? '리사메이크업 예약 확정 정보를 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))));
       }
       break;
     }
@@ -2683,6 +2824,11 @@ try{
     if(patchQingdaoYingzutang(true)) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요');
     localStorage.setItem(QD_SPA_KEY, '1');
   }
+  /* 1일차 리사메이크업 예약 확정(12/31 16:00·새 주소·예약금 50위안)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_MAKEUP_KEY)){
+    if(patchQingdaoLisaMakeup(true)) toast('리사메이크업 예약 확정(12/31 16:00·새 주소·예약금 50위안)을 반영했어요');
+    localStorage.setItem(QD_MAKEUP_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -2717,12 +2863,14 @@ function clearPresetQuery(){
         var qworkout = patchQingdaoMorningWorkout(true);
         var qnail = patchQingdaoNail(true);
         var qspa = patchQingdaoYingzutang(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); }catch(e){}
+        var qmakeup = patchQingdaoLisaMakeup(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
         else if(qnail) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요!');
-        else if(qspa) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요!');
+        else if(qspa) toast('영족당 예약 메모를 반영했어요!');
+        else if(qmakeup) toast('리사메이크업 예약 확정 정보(16:00·새 주소·예약금 50위안)를 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
