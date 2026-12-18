@@ -651,6 +651,31 @@ var QD_NAIL_OTHER_MEMO = '예약 확정 · 2026-12-31 13:30 · 1인\n'+
 var QD_NAIL_OLD_CHECK = '일캐럿네일 위챗 예약';
 var QD_NAIL_CHECK = '일캐럿네일 예약 확정 (12/31 13:30)';
 
+/* 1일차 영족당(盈足堂·足疗·SPA 万象城店) 최신 확인(2026-12-18 따종디엔핑 在线咨询 답변) — 12/31 20:40 예약 예정
+   · 12/29(방문 2~3일 전) 재연락해 최종 예약 · 여자 관리사(女技师) 지정·매장 현장 결제 가능
+   (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다) */
+var QD_SPA_KEY = 'travel-planner-qingdao-yingzutang';
+var QD_SPA_OLD_TITLE = '영족당 발·전신 마사지';
+var QD_SPA_TITLE = '영족당 마사지 (예약 예정 · 12/29 재연락)';
+var QD_SPA_OLD_MEMO = '盈足堂 · 海门路57号 (샹그릴라 맞은편) · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청';
+var QD_SPA_MEMO = '盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편, 완샹청 도보 5분) · 11:00~익일 01:00 · 프라이빗 룸 13개\n'+
+  '12/31 20:40 · 1인 · 예약 예정 → 12/29(방문 2~3일 전) 따종디엔핑 在线咨询으로 최종 예약\n'+
+  '확인됨: 여자 관리사(女技师) 지정 가능 · 매장 현장 결제 가능 (사전 쿠폰 구매 불필요)\n'+
+  '후보 코스: ① 발+머리+등 90분 198위안 (약 3.8만 원 · 가성비) ② 아로마 오일 스파 60분(精油SPA) 268위안 (약 5.2만 원 · 부드러운 관리)\n'+
+  '압 조절: 아플 땐 "请轻一点(칭 칭 이디엔)" · 12/29 문의 예시: 您好！我想预约12月31日晚上8点40分，1位，可以指定女技师吗？请问可以到店直接支付吗？';
+var QD_SPA_OLD_OTHER_NAME = '영족당 (盈足堂)';
+var QD_SPA_OTHER_NAME = '영족당 (盈足堂·足疗·SPA 万象城店)';
+var QD_SPA_OLD_OTHER_MEMO = '海门路57号 · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청';
+var QD_SPA_OTHER_MEMO = '盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편) · 11:00~익일 01:00 · 프라이빗 룸 13개\n'+
+  '12/31 20:40 · 1인 · 예약 예정 → 12/29 따종디엔핑 在线咨询으로 최종 예약\n'+
+  '여자 관리사(女技师) 지정 가능 · 매장 현장 결제 가능 (사전 쿠폰 구매 불필요)\n'+
+  '발+머리+등 90분 198위안 (약 3.8만 원) / 아로마 오일 스파 60분 268위안 (약 5.2만 원)';
+var QD_SPA_OLD_CHECK = '영족당·무씨진공부 예약';
+var QD_SPA_CHECK = '12/29 영족당 예약 (따종디엔핑 在线咨询)';
+var QD_SPA_OTHER_CHECK = '무씨진공부 9호점 예약';
+var QD_SPA_OLD_D3_MEMO = '盈足堂 (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
+var QD_SPA_D3_MEMO = '盈足堂·足疗·SPA(万象城店) (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
+
 function qingdaoTrip(){
   function item(date, time, title, category, memo, lat, lng){
     return {id:uid(), date:date, time:time, title:title, category:category,
@@ -684,7 +709,7 @@ function qingdaoTrip(){
       item('2026-12-31','18:00','선가어수교 저녁','food','船歌鱼水饺 5·4광장점 (东海西路37号) · 새우·삼치 물만두 1인분 · 혼자 식사 가능',36.06185,120.38310),
       item('2026-12-31','19:30','5·4광장 레이저쇼','sight','五月的风 · 레이저쇼 19:30 시작 · 완전 롱패딩 타임',36.06123,120.38015),
       item('2026-12-31','20:00','올림픽 요트경기장 야경','sight','青岛奥林匹克帆船中心 · 요트·조명 야경 산책 (5·4광장에서 도보 20분)',36.0557,120.39114),
-      item('2026-12-31','20:40','영족당 발·전신 마사지','spa','盈足堂 · 海门路57号 (샹그릴라 맞은편) · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청',36.0650,120.3718),
+      item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
 
       /* Day 2 · 1/1(금) 새해 구시가지 · 야시장 (08:00 아침 → 09:00~11:00 운동+샤워 → 11:00 출발) */
       item('2027-01-01','08:00','아침 · 지엔빙 & 또우장','food','磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕',36.064361,120.376525),
@@ -705,7 +730,7 @@ function qingdaoTrip(){
       item('2027-01-02','13:00','샹이거 1인 북경오리','food','上逸阁老北京焖炉烤鸭 (漳州二路115号甲) · A세트 65위안 · 예약 불가(오픈런·웨이팅) · 11:00~21:30\n대안: 완샹청 5층 희가훠궈 1인 59.9위안 · 루위 옆 外婆家 마파두부 9.9위안+공깃밥 3위안',36.06650,120.39570),
       item('2027-01-02','15:00','완샹청 카페 & 아이쇼핑','food','茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디',MIXC[0],MIXC[1]),
       item('2027-01-02','17:30','카이하이 해산물 저녁','food','开海红岛海鲜虾水饺 (완샹청 4층 L422) · 새우만두·바지락 볶음 · 11:00~14:00 / 17:00~21:00 · 차 자리비 3위안',MIXC[0],MIXC[1]),
-      item('2027-01-02','19:30','마지막 전신+발 마사지 90분','spa','盈足堂 (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30',36.0650,120.3718),
+      item('2027-01-02','19:30','마지막 전신+발 마사지 90분','spa',QD_SPA_D3_MEMO,36.0650,120.3718),
       item('2027-01-02','21:00','짐 정리 & 취침','stay','내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에',HOTEL[0],HOTEL[1]),
 
       /* Day 4 · 1/3(일) 오전 귀국 */
@@ -731,8 +756,8 @@ function qingdaoTrip(){
     others: [
       {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:30', ref:'',
        memo:QD_NAIL_OTHER_MEMO},
-      {id:uid(), name:'영족당 (盈足堂)', date:'2026-12-31', time:'20:40', ref:'',
-       memo:'海门路57号 · 11:00~01:00 · 발 70분/전신 60분 158~198위안 · 1인 룸 요청'},
+      {id:uid(), name:QD_SPA_OTHER_NAME, date:'2026-12-31', time:'20:40', ref:'',
+       memo:QD_SPA_OTHER_MEMO},
       {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
        memo:'云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807'}
     ],
@@ -758,7 +783,8 @@ function qingdaoTrip(){
       ck('건강','립밤·핸드크림',false),
       ck('건강','마스크',false),
       ck('기타',QD_NAIL_CHECK,true),
-      ck('기타','영족당·무씨진공부 예약',false),
+      ck('기타',QD_SPA_CHECK,false),
+      ck('기타',QD_SPA_OTHER_CHECK,false),
       ck('기타','번역 앱(파파고)·따종디엔핑 설치',false)
     ]
   };
@@ -1001,6 +1027,64 @@ function patchQingdaoNail(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 1일차 영족당 일정·예약·준비물을 최신 확인 내용으로 바꾼다
+   (2026-12-18 따종디엔핑 在线咨询: 12/29 재연락·女技师 지정·현장 결제 가능·후보 코스 2개)
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoYingzutang(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var i, it, o, c;
+
+  if(Array.isArray(trip.items)){
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it) continue;
+      if(it.date === '2026-12-31' && it.title && it.title.indexOf('영족당') >= 0){
+        if(it.title === QD_SPA_OLD_TITLE){ it.title = QD_SPA_TITLE; changed = true; }
+        if(it.memo === QD_SPA_OLD_MEMO){ it.memo = QD_SPA_MEMO; changed = true; }
+      }
+      if(it.date === '2027-01-02' && it.memo === QD_SPA_OLD_D3_MEMO){ it.memo = QD_SPA_D3_MEMO; changed = true; }
+    }
+  }
+
+  if(Array.isArray(trip.others)){
+    for(i = 0; i < trip.others.length; i++){
+      o = trip.others[i];
+      if(o && o.name && o.name.indexOf('영족당') >= 0){
+        if(o.name === QD_SPA_OLD_OTHER_NAME){ o.name = QD_SPA_OTHER_NAME; changed = true; }
+        if(o.memo === QD_SPA_OLD_OTHER_MEMO){ o.memo = QD_SPA_OTHER_MEMO; changed = true; }
+        break;
+      }
+    }
+  }
+
+  if(Array.isArray(trip.checklist)){
+    var oldIdx = -1, hasWu = false;
+    for(i = 0; i < trip.checklist.length; i++){
+      c = trip.checklist[i];
+      if(!c || !c.label) continue;
+      if(c.label === QD_SPA_OLD_CHECK) oldIdx = i;
+      if(c.label.indexOf('무씨진공부') >= 0) hasWu = true;
+    }
+    if(oldIdx >= 0){
+      trip.checklist[oldIdx].label = QD_SPA_CHECK;
+      changed = true;
+      if(!hasWu){
+        trip.checklist.splice(oldIdx + 1, 0, {id:uid(), cat:trip.checklist[oldIdx].cat || '기타', label:QD_SPA_OTHER_CHECK, done:false});
+        changed = true;
+      }
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요');
   }
   return changed;
 }
@@ -2592,6 +2676,11 @@ try{
     if(patchQingdaoNail(true)) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요');
     localStorage.setItem(QD_NAIL_KEY, '1');
   }
+  /* 1일차 영족당 최신 확인(12/29 재연락·女技师·현장 결제·후보 코스)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_SPA_KEY)){
+    if(patchQingdaoYingzutang(true)) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요');
+    localStorage.setItem(QD_SPA_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -2625,11 +2714,13 @@ function clearPresetQuery(){
         var qwuye = patchQingdaoWuyeshige(true);
         var qworkout = patchQingdaoMorningWorkout(true);
         var qnail = patchQingdaoNail(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); }catch(e){}
+        var qspa = patchQingdaoYingzutang(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
         else if(qnail) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요!');
+        else if(qspa) toast('영족당 예약 메모(12/29 재연락·女技师·현장 결제·후보 코스)를 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
