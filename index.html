@@ -667,6 +667,29 @@ var QD_HAIDILAO_LNG = 120.385966;
 var QD_HAIDILAO_MEMO = '海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층\n'+
   '1인 Half(0.5인분) 주문 가능 · 토마토탕+마라/버섯탕 추천 · 주말 점심 웨이팅 있을 수 있어 따종디엔핑 원격 줄서기 권장 · 완샹청에서 디디 5분/도보 12분 · 식사 후 완샹청 복귀';
 
+/* v22: 3일차(1/2) 오후~저녁 동선 조정 — 하이디라오 점저(15:30) · 카이하이 제외 · 54광장 산책(18:00) · 마사지(20:00) · 가벼운 야식(21:40)
+   · 54광장(五月的风) 좌표 36.0604, 120.3812 · 호텔 도보 약 10분 · 인존몰에서 도보 약 15분 */
+var QD_D3_KEY = 'travel-planner-qingdao-day3-brunch-dinner';
+var QD_D3_MIXC_OLD_TITLE = '완샹청 쇼핑';
+var QD_D3_MIXC_TITLE = '완샹청 쇼핑·바오스푸·카페 아이쇼핑';
+var QD_D3_MIXC_OLD_MEMO = '완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트';
+var QD_D3_MIXC_MEMO = '완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트\n'+
+  '茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디\n'+
+  '11:00~15:00 여유 있게 쇼핑·카페·아이쇼핑 → 15:10쯤 완샹청 출발 · 디디 5분/도보 12분 → 15:30 하이디라오 (인존몰 6층)';
+var QD_D3_CAFE_OLD_TITLE = '완샹청 카페 & 아이쇼핑';
+var QD_D3_CAFE_OLD_MEMO = '茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디';
+var QD_D3_HAIDILAO_TITLE = '하이디라오 점저 (인존몰 6층)';
+var QD_D3_HAIDILAO_MEMO = '海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층\n'+
+  '브레이크타임 없는 24시간 매장 · 15~16시 점저로 웨이팅 없는 황금 시간대 · 1인 Half(0.5인분) 주문 가능 · 토마토탕+마라/버섯탕 추천 · 완샹청에서 디디 5분/도보 12분';
+var QD_D3_SQUARE_TITLE = '소화 겸 54광장 산책 · 숙소 휴식';
+var QD_D3_SQUARE_MEMO = '五月的风 · 하이디라오 점저 후 소화 겸 5·4광장 한 바퀴 산책 → 숙소 휴식\n'+
+  '인존몰에서 도보 약 15분 · 호텔 도보 약 10분\n'+
+  '20:00 마사지 전까지 여유 있게 쉬기 · 겨울 바닷바람 차가우니 목도리·장갑 챙기기';
+var QD_D3_NIGHT_TITLE = '가벼운 야식(선택) & 짐 정리';
+var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점 가볍게 야식 · 내일 06:30 체크아웃 준비(여권·보조배터리는 기내 가방에)';
+var QD_D3_NIGHT_OLD_TITLE = '짐 정리 & 취침';
+var QD_D3_NIGHT_OLD_MEMO = '내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에';
+
 /* 2일차 오전·오후 일정과 이동 메모 (v20: 11:00 미야 메이크업 → 13:00 구시가지 인생샷 투어) */
 var QD_D2_BREAKFAST_OLD_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n대안: 호텔 도보 3분 鱼汤馄饨(市政府店) 새우완탕';
 var QD_D2_BREAKFAST_MEMO = '磨子煎饼果子·拌粉 (颐和国际A座 花花食街) · 5·4광장역 바로 앞 · 닭고기 전병+또우장 20위안 · 매운장은 "不辣(부라)", 잘라달라 "切断"\n'+
@@ -820,15 +843,14 @@ function qingdaoTrip(){
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
-      /* Day 3 · 1/2(토) 쇼핑 · 로컬 맛집 · 마지막 힐링 */
+      /* Day 3 · 1/2(토) 완샹청 쇼핑·카페 → 하이디라오 점저 → 54광장 산책 → 마지막 힐링 (v22) */
       item('2027-01-02','08:00','아침 · 찬가팔보죽','food','赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)',36.06022,120.367741),
       item('2027-01-02','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
-      item('2027-01-02','11:00','완샹청 쇼핑','sight','완샹청 지하 Ole′ 마트 · 칭다오 땅콩·과자·차 · 바오스푸(鲍师傅 L2 N215) 에그타르트',MIXC[0],MIXC[1]),
-      item('2027-01-02','13:00',QD_HAIDILAO_TITLE,'food',QD_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
-      item('2027-01-02','15:00','완샹청 카페 & 아이쇼핑','food','茉酸奶·茉莉奶白 등 완샹청 카페 · 피스타치오/아보카도 스무디',MIXC[0],MIXC[1]),
-      item('2027-01-02','17:30','카이하이 해산물 저녁','food','开海红岛海鲜虾水饺 (완샹청 4층 L422) · 새우만두·바지락 볶음 · 11:00~14:00 / 17:00~21:00 · 차 자리비 3위안',MIXC[0],MIXC[1]),
-      item('2027-01-02','19:30','마지막 전신+발 마사지 90분','spa',QD_SPA_D3_MEMO,36.0650,120.3718),
-      item('2027-01-02','21:00','짐 정리 & 취침','stay','내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에',HOTEL[0],HOTEL[1]),
+      item('2027-01-02','11:00',QD_D3_MIXC_TITLE,'sight',QD_D3_MIXC_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-02','15:30',QD_D3_HAIDILAO_TITLE,'food',QD_D3_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
+      item('2027-01-02','18:00',QD_D3_SQUARE_TITLE,'sight',QD_D3_SQUARE_MEMO,36.0604,120.3812),
+      item('2027-01-02','20:00','마지막 전신+발 마사지 90분','spa',QD_SPA_D3_MEMO,36.0650,120.3718),
+      item('2027-01-02','21:40',QD_D3_NIGHT_TITLE,'stay',QD_D3_NIGHT_MEMO,HOTEL[0],HOTEL[1]),
 
       /* Day 4 · 1/3(일) 오전 귀국 */
       item('2027-01-03','06:30','체크아웃 · 공항 이동','move','디디추싱 45~50분 · 새벽이라 차 잡는 데 5분 여유',HOTEL[0],HOTEL[1]),
@@ -1594,6 +1616,132 @@ function patchQingdaoHaidilao(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 3일차(1/2) 오후~저녁 동선을 v22에 맞게 바꾼다
+   - 13:00 하이디라오 → 15:30 하이디라오 점저 (인존몰 6층)
+   - 17:30 카이하이 해산물 저녁 제거 (위장 부담 줄이기)
+   - 15:00 완샹청 카페 & 아이쇼핑 → 11:00 완샹청 쇼핑에 병합하고 항목 제거
+   - 18:00 소화 겸 54광장 산책 · 숙소 휴식 추가
+   - 19:30 마사지 → 20:00 · 21:00 짐 정리 → 21:40 가벼운 야식(선택) & 짐 정리
+   - 3일차 일정을 시간순으로 정렬
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoDay3BrunchDinner(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D3 = '2027-01-02';
+  var i, it, at, lastD3;
+
+  // 1) 11:00 완샹청 쇼핑에 15:00 완샹청 카페 & 아이쇼핑 메모를 합친다
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D3 || !it.title) continue;
+    if(it.title === QD_D3_MIXC_OLD_TITLE || it.title === QD_D3_MIXC_TITLE){
+      if(it.title === QD_D3_MIXC_OLD_TITLE){ it.title = QD_D3_MIXC_TITLE; changed = true; }
+      if(it.memo === QD_D3_MIXC_OLD_MEMO){ it.memo = QD_D3_MIXC_MEMO; changed = true; }
+      break;
+    }
+  }
+  // 병합한 15:00 완샹청 카페 & 아이쇼핑 항목은 지운다 (프리셋 그대로일 때만)
+  for(i = trip.items.length - 1; i >= 0; i--){
+    it = trip.items[i];
+    if(!it || it.date !== D3 || !it.title) continue;
+    if(it.title === QD_D3_CAFE_OLD_TITLE && (it.memo === QD_D3_CAFE_OLD_MEMO || !it.memo)){
+      trip.items.splice(i, 1);
+      changed = true;
+    }
+  }
+
+  // 2) 하이디라오: 13:00 점심 → 15:30 점저
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D3 || !it.title) continue;
+    if(it.title.indexOf('하이디라오') >= 0){
+      if(it.title === QD_HAIDILAO_TITLE){ it.title = QD_D3_HAIDILAO_TITLE; changed = true; }
+      if(it.time === '13:00'){ it.time = '15:30'; changed = true; }
+      if(it.memo === QD_HAIDILAO_MEMO){ it.memo = QD_D3_HAIDILAO_MEMO; changed = true; }
+      break;
+    }
+  }
+
+  // 3) 17:30 카이하이 해산물 저녁 제거
+  for(i = trip.items.length - 1; i >= 0; i--){
+    it = trip.items[i];
+    if(!it || it.date !== D3) continue;
+    if((it.title && it.title.indexOf('카이하이') >= 0) ||
+       (it.memo && it.memo.indexOf('开海红岛海鲜') >= 0)){
+      trip.items.splice(i, 1);
+      changed = true;
+    }
+  }
+
+  // 4) 18:00 소화 겸 54광장 산책 · 숙소 휴식 추가 (하이디라오 바로 뒤)
+  var hasSquare = false;
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it && it.date === D3 && it.title && it.title.indexOf('54광장') >= 0){ hasSquare = true; break; }
+  }
+  if(!hasSquare){
+    var square = {id:uid(), date:D3, time:'18:00', title:QD_D3_SQUARE_TITLE, category:'sight',
+                  memo:QD_D3_SQUARE_MEMO, lat:36.0604, lng:120.3812};
+    at = -1;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(it && it.date === D3 && it.title && it.title.indexOf('하이디라오') >= 0){ at = i + 1; break; }
+    }
+    if(at < 0){
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(it && it.date === D3 && it.title && it.title.indexOf('마사지') >= 0){ at = i; break; }
+      }
+    }
+    if(at < 0){
+      lastD3 = -1;
+      for(i = 0; i < trip.items.length; i++){ if(trip.items[i] && trip.items[i].date === D3) lastD3 = i; }
+      at = lastD3 >= 0 ? lastD3 + 1 : trip.items.length;
+    }
+    trip.items.splice(at, 0, square);
+    changed = true;
+  }
+
+  // 5) 마사지 19:30 → 20:00 · 6) 짐 정리 21:00 → 21:40 가벼운 야식(선택) & 짐 정리
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D3 || !it.title) continue;
+    if(it.title.indexOf('마사지') >= 0 && it.time === '19:30'){
+      it.time = '20:00'; changed = true;
+    }
+    if(it.title.indexOf('짐 정리') >= 0 || it.title.indexOf('야식') >= 0){
+      if(it.time === '21:00'){ it.time = '21:40'; changed = true; }
+      if(it.title === QD_D3_NIGHT_OLD_TITLE){ it.title = QD_D3_NIGHT_TITLE; changed = true; }
+      if(it.memo === QD_D3_NIGHT_OLD_MEMO){ it.memo = QD_D3_NIGHT_MEMO; changed = true; }
+    }
+  }
+
+  // 7) 3일차 일정을 시간순으로 정렬 (같은 시간은 원래 순서 유지)
+  var idxs = [], arr = [];
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it && it.date === D3){ idxs.push(i); arr.push(it); }
+  }
+  var beforeIds = arr.map(function(x){ return x.id; }).join(',');
+  arr.sort(function(a, b){
+    var ta = a.time || '99:99', tb = b.time || '99:99';
+    return ta < tb ? -1 : (ta > tb ? 1 : 0);
+  });
+  var afterIds = arr.map(function(x){ return x.id; }).join(',');
+  if(beforeIds !== afterIds){
+    for(i = 0; i < idxs.length; i++) trip.items[idxs[i]] = arr[i];
+    changed = true;
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요');
   }
   return changed;
 }
@@ -2973,7 +3121,8 @@ function handleAction(act, el){
         var qbus = patchQingdaoBus(true);
         var qmiya = patchQingdaoMiya(true);
         var qhaidilao = patchQingdaoHaidilao(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); }catch(e){}
+        var qd3 = patchQingdaoDay3BrunchDinner(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -2984,7 +3133,8 @@ function handleAction(act, el){
               : (qbus ? 'N6703 심야버스 예매 확정 정보를 반영했어요!'
               : (qmiya ? '2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!'
               : (qhaidilao ? '3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))));
+              : (qd3 ? '3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))));
       }
       break;
     }
@@ -3220,6 +3370,11 @@ try{
     if(patchQingdaoHaidilao(true)) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요');
     localStorage.setItem(QD_HAIDILAO_KEY, '1');
   }
+  /* 3일차 오후~저녁 동선(하이디라오 점저 15:30·카이하이 제외·54광장 산책·마사지 20:00·가벼운 야식 21:40)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_D3_KEY)){
+    if(patchQingdaoDay3BrunchDinner(true)) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요');
+    localStorage.setItem(QD_D3_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3258,7 +3413,8 @@ function clearPresetQuery(){
         var qbus = patchQingdaoBus(true);
         var qmiya = patchQingdaoMiya(true);
         var qhaidilao = patchQingdaoHaidilao(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); }catch(e){}
+        var qd3 = patchQingdaoDay3BrunchDinner(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3268,6 +3424,7 @@ function clearPresetQuery(){
         else if(qbus) toast('N6703 심야버스 예매 확정 정보(03:15·18,000원)를 반영했어요!');
         else if(qmiya) toast('2일차에 미야 메이크업(11:00) 예약 확정과 오후 동선을 반영했어요!');
         else if(qhaidilao) toast('3일차 점심을 하이디라오 (인존몰 6층)으로 바꿨어요!');
+        else if(qd3) toast('3일차 오후 일정을 하이디라오 점저·54광장 산책·마사지 20:00으로 바꿨어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
