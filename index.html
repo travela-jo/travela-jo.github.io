@@ -641,6 +641,18 @@ var QD_WORKOUT_D2_MEMO = '아침 식사 후 운동+샤워까지 2시간 (08:10~1
   '10:10 호텔 출발 → 미야 메이크업 도보 15분(1.1km) 또는 디디 5분 → 10:25~10:30 도착 · 11:00 예약';
 var QD_WORKOUT_D3_MEMO = '찬가팔보죽 조식 다녀와서 운동+샤워까지 2시간 (09:00~11:00) · 06:00~23:00 무료 · 실내수영장';
 var QD_WORKOUT_D3_OLD_MEMO = '찬가팔보죽 조식 다녀와서 가볍게 · 06:00~23:00 무료 · 실내수영장';
+
+/* v28: 3일차(1/2) 08:00 아침 찬가팔보죽 — 체인이라 지점을 裕源大厦店(香港西路85号 · 5·4광장 인근)으로 특정하고 요우티아오·도우장 추천 메모 보강
+   · 赞稼八宝粥(裕源大厦店) · 青岛市市南区香港西路85号 裕源大厦C区1层04、05户
+   · 좌표는 기존 OSM 赞稼八宝粥(新湛路) 노드 그대로 — 裕源大厦 앞 · WGS-84 (36.06022, 120.367741) */
+var QD_D3_BREAKFAST_KEY = 'travel-planner-qingdao-breakfast-yuyuan';
+var QD_D3_BREAKFAST_OLD_TITLE = '아침 · 찬가팔보죽';
+var QD_D3_BREAKFAST_TITLE = '아침 · 찬가팔보죽 (裕源大厦店)';
+var QD_D3_BREAKFAST_OLD_MEMO = '赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)';
+var QD_D3_BREAKFAST_MEMO = '赞稼八宝粥 (裕源大厦店) · 青岛市市南区香港西路85号 (5·4광장 인근)\n'+
+  '새벽 6시 오픈 · 뷔페식(원하는 만큼만 담아 3~5천 원대) · 갓 튀긴 요우티아오 + 따끈한 도우장 + 부추만두 추천!\n'+
+  '호텔에서 차 5분 · 같은 길 浮山所市集(徐州路37·39号) 로컬 아침 시장 구경\n'+
+  '대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)';
 var QD_SOYESHAN_OLD_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음';
 var QD_SOYESHAN_V15_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음\n여유 있으면 소어산에서 도보 15분 信号山公园(30분 코스) 선택 — 일정이 빠듯하면 생략하고 천주교당으로';
 var QD_SOYESHAN_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음 (약 40분)\n'+
@@ -936,8 +948,8 @@ function qingdaoTrip(){
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
       item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
 
-      /* Day 3 · 1/2(토) 완샹청 쇼핑 → 따룬파 RT마트 → 하이디라오 점저 → 허마선생 → 5·4광장 야경·레이저쇼 산책 → 마지막 힐링 (v22·v26·v27) */
-      item('2027-01-02','08:00','아침 · 찬가팔보죽','food','赞稼八宝粥 五四广场店 (新湛路·잔산) · 06:00 오픈 · 요우티아오+죽+샤오롱바오 뷔페식으로 담아 계산 · 호텔에서 차 5분\n대안: 구시가지 산책 시 칭다오 꿔티에+또우장, 방에서 메이투안 배달(永和王大 豆浆油条)',36.06022,120.367741),
+      /* Day 3 · 1/2(토) 아침 찬가팔보죽 → 완샹청 쇼핑 → 따룬파 RT마트 → 하이디라오 점저 → 허마선생 → 5·4광장 야경·레이저쇼 산책 → 마지막 힐링 (v22·v26·v27·v28) */
+      item('2027-01-02','08:00',QD_D3_BREAKFAST_TITLE,'food',QD_D3_BREAKFAST_MEMO,36.06022,120.367741),
       item('2027-01-02','09:00',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
       item('2027-01-02','11:00',QD_D3_MIXC_TITLE,'sight',QD_D3_MIXC_V26_MEMO,MIXC[0],MIXC[1]),
       item('2027-01-02','13:00',QD_D3_RTMART_TITLE,'sight',QD_D3_RTMART_MEMO,QD_D3_RTMART_LAT,QD_D3_RTMART_LNG),
@@ -2158,6 +2170,32 @@ function patchQingdaoWeather(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('일차 상단에 예상 날씨를 넣었어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행 3일차(1/2) 08:00 아침 찬가팔보죽을 v28에 맞게 바꾼다
+   - 제목 '아침 · 찬가팔보죽' → '아침 · 찬가팔보죽 (裕源大厦店)'
+   - 메모 → 지점 주소 香港西路85号 (裕源大厦店 · 5·4광장 인근) · 새벽 6시 오픈 · 뷔페식(원하는 만큼만 담아 3~5천 원대)
+     · 갓 튀긴 요우티아오 + 따끈한 도우장 + 부추만두 추천 · 浮山所市集(徐州路37·39号) 로컬 아침 시장 한 줄
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoBreakfastYuyuan(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D3 = '2027-01-02';
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(!it || it.date !== D3) continue;
+    var isBreakfast = (it.title && it.title.indexOf('찬가팔보죽') >= 0) || (it.memo && it.memo.indexOf('赞稼八宝粥') >= 0);
+    if(!isBreakfast) continue;
+    if(it.title === QD_D3_BREAKFAST_OLD_TITLE){ it.title = QD_D3_BREAKFAST_TITLE; changed = true; }
+    if(it.memo === QD_D3_BREAKFAST_OLD_MEMO){ it.memo = QD_D3_BREAKFAST_MEMO; changed = true; }
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요');
   }
   return changed;
 }
@@ -3546,7 +3584,8 @@ function handleAction(act, el){
         var qmart = patchQingdaoMart(true);
         var qlaser = patchQingdaoLaserShow(true);
         var qweather = patchQingdaoWeather(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); }catch(e){}
+        var qbreakfast = patchQingdaoBreakfastYuyuan(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3564,7 +3603,8 @@ function handleAction(act, el){
               : (qmart ? '1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!'
               : (qlaser ? '1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!'
               : (qweather ? '일차 상단에 예상 날씨를 넣었어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))));
+              : (qbreakfast ? '3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))));
       }
       break;
     }
@@ -3835,6 +3875,11 @@ try{
     patchQingdaoWeather(true);
     localStorage.setItem(QD_WEATHER_KEY, '1');
   }
+  /* 3일차 아침 찬가팔보죽 지점 주소(裕源大厦店·香港西路85号)와 요우티아오·도우장 메모도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_D3_BREAKFAST_KEY)){
+    if(patchQingdaoBreakfastYuyuan(true)) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요');
+    localStorage.setItem(QD_D3_BREAKFAST_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3880,7 +3925,8 @@ function clearPresetQuery(){
         var qmart = patchQingdaoMart(true);
         var qlaser = patchQingdaoLaserShow(true);
         var qweather = patchQingdaoWeather(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); }catch(e){}
+        var qbreakfast = patchQingdaoBreakfastYuyuan(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3897,6 +3943,7 @@ function clearPresetQuery(){
         else if(qmart) toast('1일차 밤 이온몰·3일차 따룬파 RT마트·헤마선생 일정을 넣었어요!');
         else if(qlaser) toast('1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!');
         else if(qweather) toast('일차 상단에 예상 날씨를 넣었어요!');
+        else if(qbreakfast) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
