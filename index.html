@@ -811,6 +811,25 @@ var QD_D2_ZHANQIAO_MEMO = '栈桥 · 바닷가 산책 · 겨울 갈매기\n'+
 var QD_D2_CHURCH_OLD_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기';
 var QD_D2_CHURCH_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기\n'+
   '잔교에서 도보 12분(0.85km) → 35분 → 디디 8분(1.7km) 또는 도보 25분 소어산';
+
+/* v29: 1일차(12/31) 22:20 영족당(20:40 · 90분 → 22:10 종료) 후 택시로 호텔 직행 → 1층 편의점 간식 & 호텔 콕 2027 새해맞이
+   · 드론쇼(진마오 란슈청 · 청양구 외곽 · 12/31 23:40)는 패스 — 거리가 멀고 밤에 타지 혼자 이동은 위험
+   · 2일차(1/1) 팔대관 패스(겨울바람·동선 핑퐁) → 천주교당 옆 은어항(银鱼巷) 소품샵 산책 추가
+     · 上街里·银鱼巷 · 青岛市市南区宁阳路3号 (寿康路 교차 · 1/3호선 青岛站 G出口 도보 5분)
+     · 좌표는 OSM/OpenFreeMap 银鱼巷(way) 36.0670095, 120.3093943 — 천주교당(36.06801, 120.31565)에서 도보 8분(0.55km) */
+var QD_V29_KEY = 'travel-planner-qingdao-v29';
+var QD_D1_NEWYEAR_TITLE = '택시로 호텔 직행 · 1층 편의점 간식 & 호텔 콕 2027 새해맞이';
+var QD_D1_NEWYEAR_MEMO = '영족당 마사지(20:40 · 발+머리+등 90분) 22:10 종료 → 밤 10시 넘으니 걷지 말고 디디/택시 타고 호텔 직행 (海门路57号 → 徐州路1号 · 약 5분)\n'+
+  '호텔 1층 편의점에서 간식 하나 사서 방으로 → 2027 새해맞이 카운트다운 · 호텔 콕!\n'+
+  '드론쇼(진마오 란슈청 · 청양구 외곽 · 12/31 23:40)는 패스 — 거리가 멀고 밤에 타지 혼자 이동은 위험';
+var QD_D2_CHURCH_V29_TITLE = '천주교당·은어항 소품샵';
+var QD_D2_CHURCH_V29_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기\n'+
+  '바로 근처 上街里·银鱼巷 소품샵 산책 (市南区宁阳路3号 · 寿康路 골목 · 百年里院 건물 사이 아기자기한 소품샵·엽서·키링·로컬 카페 · 全天)\n'+
+  '잔교에서 도보 12분(0.85km) → 45분 → 디디 8분(1.7km) 또는 도보 25분 소어산 (은어항은 천주교당에서 도보 8분 · 0.55km)\n'+
+  '팔대관 풍경구는 겨울바람·동선 핑퐁으로 패스';
+var QD_SOYESHAN_V29_MEMO = '小鱼山公园 · 붉은 지붕+바다 뷰 · 입장 15위안 · 계단 짧음 (약 40분)\n'+
+  '천주교당에서 디디 8분(1.7km) → 40분 인생샷 후 도보 8분(0.55km) 大学路 카페거리\n'+
+  '여유 있으면 신호산 공원은 생략 · 팔대관 풍경구는 겨울바람·동선 핑퐁으로 패스';
 var QD_D2_DAXUELU_MEMO = '大学路 카페거리 · 老舍故居(骆驼祥子博物馆) 골목 · 大学路·鱼山路 교차로 붉은 벽(网红墙)\n'+
   '소어산에서 도보 8분(0.55km) → 25분 산책 · 16:50 일몰\n'+
   '16:50 디디 출발 (약 4km · 13~15분) → 17:15 무예슬거 양꼬치';
@@ -921,7 +940,7 @@ function qingdaoTrip(){
     defaultCurrency: 'CNY',
     dayWeather: Object.assign({}, QD_WEATHER),
     items: [
-      /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 영족당 마사지 (v27 — 레이저쇼·요트 야경은 3일차로) */
+      /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 영족당 마사지 → 호텔 콕 새해맞이 (v27·v29 — 레이저쇼·요트 야경은 3일차로, 드론쇼는 패스) */
       item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
       item('2026-12-31','05:00','인천공항 T2 도착','move','체크인 카운터·면세점 · 아침 식사',ICN2[0],ICN2[1]),
       item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
@@ -934,15 +953,16 @@ function qingdaoTrip(){
       item('2026-12-31','18:00',QD_D1_DINNER_TITLE,'food',QD_D1_DINNER_MEMO,MIXC[0],MIXC[1]),
       item('2026-12-31','19:15',QD_D1_AEON_TITLE,'sight',QD_D1_AEON_MEMO,QD_D1_AEON_LAT,QD_D1_AEON_LNG),
       item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
+      item('2026-12-31','22:20',QD_D1_NEWYEAR_TITLE,'stay',QD_D1_NEWYEAR_MEMO,HOTEL[0],HOTEL[1]),
 
-      /* Day 2 · 1/1(금) 새해 구시가지 인생샷 · 야시장 (07:30 아침 → 08:10~10:10 운동+샤워 → 11:00 미야 메이크업 → 13:00 구시가지) */
+      /* Day 2 · 1/1(금) 새해 구시가지 인생샷 · 야시장 (07:30 아침 → 08:10~10:10 운동+샤워 → 11:00 미야 메이크업 → 13:00 구시가지 → 14:50 천주교당·은어항 → 15:35 소어산 → 16:25 대학로 · v29 팔대관 패스) */
       item('2027-01-01','07:30','아침 · 지엔빙 & 또우장','food',QD_D2_BREAKFAST_MEMO,36.064361,120.376525),
       item('2027-01-01','08:10',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
       item('2027-01-01','11:00',QD_MIYA_TITLE,'etc',QD_MIYA_MEMO,QD_MIYA_LAT,QD_MIYA_LNG),
       item('2027-01-01','13:00',QD_D2_LUNCH_V25_TITLE,'food',QD_D2_LUNCH_V25_MEMO,QD_D2_LUNCH_V25_LAT,QD_D2_LUNCH_V25_LNG),
       item('2027-01-01','14:05','잔교','sight',QD_D2_ZHANQIAO_MEMO,36.06064,120.31461),
-      item('2027-01-01','14:50','천주교당 & 중산로','sight',QD_D2_CHURCH_MEMO,36.06801,120.31565),
-      item('2027-01-01','15:35','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_MEMO,36.05867,120.33128),
+      item('2027-01-01','14:50',QD_D2_CHURCH_V29_TITLE,'sight',QD_D2_CHURCH_V29_MEMO,36.06801,120.31565),
+      item('2027-01-01','15:35','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_V29_MEMO,36.05867,120.33128),
       item('2027-01-01','16:25','대학로 카페거리 · 인생샷 산책','sight',QD_D2_DAXUELU_MEMO,36.0624,120.3272),
       item('2027-01-01','17:15','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
       item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
@@ -2196,6 +2216,76 @@ function patchQingdaoBreakfastYuyuan(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행에 v29 변경을 반영한다
+   1) 1일차(12/31) 22:20 — 영족당 마사지(20:40 · 90분 → 22:10 종료) 후
+      '택시로 호텔 직행 · 1층 편의점 간식 & 호텔 콕 2027 새해맞이' 항목 추가 (드론쇼는 패스 명시)
+   2) 2일차(1/1) — 팔대관 항목 제거(겨울바람·동선 핑퐁으로 패스),
+      14:50 천주교당 → '천주교당·은어항 소품샵' (제목·메모), 소어산 메모의 팔대관 안내를 패스 안내로 교체
+   - 여러 번 실행해도 중복으로 들어가지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoV29(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31', D2 = '2027-01-01';
+  var HOTEL = [36.067289, 120.383439];
+  var i, it;
+
+  // 1) 1일차 22:20 호텔 직행 & 호텔 콕 새해맞이 — 영족당(20:40) 바로 뒤에, 없을 때만 넣는다
+  var hasNewYear = false;
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it && it.date === D1 && ((it.title && it.title.indexOf('새해맞이') >= 0) || (it.memo && it.memo.indexOf('호텔 콕') >= 0))){ hasNewYear = true; break; }
+  }
+  if(!hasNewYear){
+    var nyAt = -1, lastD1 = -1;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== D1) continue;
+      lastD1 = i;
+      if(it.title && it.title.indexOf('영족당') >= 0) nyAt = i + 1;
+    }
+    if(nyAt < 0) nyAt = lastD1 >= 0 ? lastD1 + 1 : trip.items.length;
+    trip.items.splice(nyAt, 0, {id:uid(), date:D1, time:'22:20', title:QD_D1_NEWYEAR_TITLE,
+      category:'stay', memo:QD_D1_NEWYEAR_MEMO, lat:HOTEL[0], lng:HOTEL[1]});
+    changed = true;
+  }
+
+  // 2) 2일차 팔대관 항목 제거 (겨울바람·동선 핑퐁으로 패스 확정)
+  for(i = trip.items.length - 1; i >= 0; i--){
+    it = trip.items[i];
+    if(!it || it.date !== D2 || !it.title) continue;
+    if(it.title.indexOf('팔대관') >= 0 || it.title.indexOf('八大关') >= 0){
+      trip.items.splice(i, 1);
+      changed = true;
+    }
+  }
+
+  // 3) 2일차 14:50 천주교당 → 천주교당·은어항 소품샵
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D2 || !it.title) continue;
+    if(it.title.indexOf('천주교당') >= 0){
+      if(it.title === '천주교당 & 중산로' || it.title === '천주교당'){ it.title = QD_D2_CHURCH_V29_TITLE; changed = true; }
+      if(it.memo === QD_D2_CHURCH_OLD_MEMO || it.memo === QD_D2_CHURCH_MEMO){ it.memo = QD_D2_CHURCH_V29_MEMO; changed = true; }
+      break;
+    }
+  }
+
+  // 4) 소어산 메모의 '팔대관까지 넣으려면…' 안내 → 팔대관 패스 안내
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D2 || !it.title) continue;
+    if(it.title.indexOf('소어산') >= 0 && it.memo === QD_SOYESHAN_MEMO){ it.memo = QD_SOYESHAN_V29_MEMO; changed = true; break; }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요');
   }
   return changed;
 }
@@ -3585,7 +3675,8 @@ function handleAction(act, el){
         var qlaser = patchQingdaoLaserShow(true);
         var qweather = patchQingdaoWeather(true);
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); }catch(e){}
+        var qv29 = patchQingdaoV29(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3604,7 +3695,8 @@ function handleAction(act, el){
               : (qlaser ? '1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!'
               : (qweather ? '일차 상단에 예상 날씨를 넣었어요!'
               : (qbreakfast ? '3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))));
+              : (qv29 ? '1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))));
       }
       break;
     }
@@ -3880,6 +3972,11 @@ try{
     if(patchQingdaoBreakfastYuyuan(true)) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요');
     localStorage.setItem(QD_D3_BREAKFAST_KEY, '1');
   }
+  /* v29: 1일차 호텔 콕 새해맞이(드론쇼 패스)·2일차 은어항 소품샵(팔대관 패스)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V29_KEY)){
+    if(patchQingdaoV29(true)) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요');
+    localStorage.setItem(QD_V29_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -3926,7 +4023,8 @@ function clearPresetQuery(){
         var qlaser = patchQingdaoLaserShow(true);
         var qweather = patchQingdaoWeather(true);
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); }catch(e){}
+        var qv29 = patchQingdaoV29(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -3944,6 +4042,7 @@ function clearPresetQuery(){
         else if(qlaser) toast('1일차 레이저쇼·요트 야경을 빼고 3일차 5·4광장 야경·레이저쇼 산책으로 합쳤어요!');
         else if(qweather) toast('일차 상단에 예상 날씨를 넣었어요!');
         else if(qbreakfast) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!');
+        else if(qv29) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
