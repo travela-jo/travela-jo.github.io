@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SOLINA. | 혼여행 TIP 리포트 공식 링크</title>
+<meta name="description" content="솔리나 매거진의 공식 무료 입국신고서 링크와 채널 바로가기를 한곳에 모았습니다.">
+<meta name="theme-color" content="#FAFAF7">
+<meta property="og:title" content="SOLINA. | 혼여행 TIP 리포트 공식 링크">
+<meta property="og:description" content="출국 전 공식 무료 입국신고서 · 솔리나 매거진 공식 링크 모음">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAFAF7'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%231A1A1A'%3ES%3C/text%3E%3Ccircle cx='49' cy='43' r='5' fill='%23E85D4A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FAFAF7;
+    --paper:#FFFFFF;
+    --coral:#E85D4A;
+    --coral-soft:#FFF1ED;
+    --coral-line:#F3C7BD;
+    --ink:#1A1A1A;
+    --muted:#6E6A62;
+    --line:#E7E2D8;
+    --shadow:0 1px 2px rgba(26,26,26,.04), 0 10px 28px -14px rgba(26,26,26,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--ivory);scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 520px at 50% -180px, rgba(232,93,74,.10), transparent 62%),
+      var(--ivory);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{width:100%;max-width:460px}
+
+  /* ── 헤더 ── */
+  .masthead{padding:18px 6px 22px;text-align:center}
+  .eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);
+    text-transform:uppercase;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;flex:0 0 34px;background:var(--line)}
+  .logo{
+    margin-top:14px;
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:800;font-size:56px;line-height:1;letter-spacing:.035em;color:var(--ink);
+  }
+  .logo .dot{color:var(--coral)}
+  .tagline{
+    margin-top:14px;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.01em;
+  }
+  .tagline-sub{margin-top:3px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .rule{display:flex;align-items:center;gap:8px;margin:22px auto 26px;max-width:200px}
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:var(--line)}
+  .rule span{width:5px;height:5px;border-radius:50%;background:var(--coral)}
+
+  /* ── 섹션 공통 ── */
+  .section{margin-bottom:26px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;padding:0 4px 10px;border-bottom:1px solid var(--ink)}
+  .sec-num{font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--coral);font-weight:700}
+  .sec-title{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .sec-rule{margin-left:auto;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700}
+  .sec-desc{margin:10px 4px 14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* ── 강조(입국신고서) 블록 ── */
+  .urgent{
+    background:linear-gradient(180deg,#FFF6F3 0%,#FFF1ED 100%);
+    border:1px solid var(--coral-line);
+    border-radius:20px;
+    padding:16px 14px 14px;
+    box-shadow:var(--shadow);
+  }
+  .urgent .sec-head{border-bottom-color:var(--coral);padding:0 4px 10px}
+  .urgent .sec-num{color:var(--coral)}
+  .urgent .sec-rule{color:var(--coral);background:var(--coral);color:#fff;padding:3px 8px;border-radius:999px;letter-spacing:.02em;font-size:10.5px}
+
+  /* ── 카드 ── */
+  .cards{display:flex;flex-direction:column;gap:10px}
+  .card{
+    position:relative;display:flex;align-items:center;gap:13px;
+    padding:15px 14px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    text-decoration:none;color:inherit;
+    box-shadow:0 1px 2px rgba(26,26,26,.03);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    overflow:hidden;
+  }
+  .urgent .card{border-color:#F0D5CD}
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--coral);opacity:0;transition:opacity .16s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 10px 24px -12px rgba(232,93,74,.38)}
+  .card:hover::before,.card:focus-visible::before{opacity:1}
+  .card:active{transform:scale(.985)}
+  .card:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+  .ico{
+    flex:0 0 46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:23px;line-height:1;
+    background:var(--coral-soft);border:1px solid var(--coral-line);
+  }
+  .ico.yt{background:#1A1A1A;border-color:#1A1A1A;color:#fff}
+  .ico.blog{background:#F1F5EE;border-color:#D9E4D2}
+  .card-body{flex:1;min-width:0}
+  .card-title{font-size:14.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1.35}
+  .card-meta{margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .card-meta .dom{
+    display:inline-block;margin-top:3px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10.5px;font-weight:600;color:#C24A39;
+    background:#FFF6F3;border:1px solid var(--coral-line);
+    padding:1px 6px;border-radius:5px;letter-spacing:.01em;
+  }
+  .arrow{
+    flex:0 0 28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);color:var(--muted);
+    font-size:13px;line-height:1;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .card:hover .arrow,.card:focus-visible .arrow{background:var(--coral);border-color:var(--coral);color:#fff}
+  .free-tag{
+    display:inline-block;margin-left:5px;vertical-align:1px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+    color:#fff;background:var(--coral);padding:1px 6px;border-radius:5px;
+  }
+
+  /* ── 경고 박스 ── */
+  .warn{
+    margin-top:11px;
+    display:flex;gap:8px;align-items:flex-start;
+    background:#FFFFFF;
+    border:1px dashed var(--coral);
+    border-radius:12px;
+    padding:10px 11px;
+    font-size:11.5px;line-height:1.55;color:#3A3631;font-weight:500;
+    word-break:keep-all;
+  }
+  .warn .w-ico{flex:0 0 auto;font-size:13px;line-height:1.4}
+
+  /* ── 채널 섹션 ── */
+  .channel-card{padding:16px 14px}
+  .channel-card .card-title{font-size:15px}
+  .handle{font-size:11px;color:var(--coral);font-weight:700;letter-spacing:.01em}
+
+  /* ── 하단 ── */
+  .foot{
+    margin-top:30px;padding:18px 10px 6px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .foot p{font-size:11px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .foot .foot-logo{
+    margin-bottom:10px;
+    font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--ink);
+  }
+  .foot .foot-logo .dot{color:var(--coral)}
+  .foot .copy{margin-top:10px;font-size:9.5px;letter-spacing:.18em;color:#A8A296;text-transform:uppercase}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+  @media (max-width:359px){
+    .logo{font-size:46px}
+    .ico{flex-basis:40px;height:40px;font-size:20px;border-radius:12px}
+    .card-title{font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ 마스트헤드 ══════════ -->
+  <header class="masthead">
+    <div class="eyebrow">Official Links · 2026.12</div>
+    <h1 class="logo">SOLINA<span class="dot">.</span></h1>
+    <p class="tagline">혼여행 TIP 리포트 · 공식 무료 링크 모음</p>
+    <p class="tagline-sub">여행 전 꼭 확인해야 할 링크만 모았어요</p>
+    <div class="rule" aria-hidden="true"><span></span></div>
+  </header>
+
+  <!-- ══════════ 01 · 출국 전 공식 무료 입국신고서 ══════════ -->
+  <main>
+    <section class="section urgent" aria-labelledby="sec-arrival">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" id="sec-arrival">출국 전 공식 무료 입국신고서</h2>
+        <span class="sec-rule">사기 사이트 주의</span>
+      </div>
+      <p class="sec-desc" style="color:#7A5147;margin-bottom:12px">출국 전 미리 작성하면 공항에서 훨씬 빨라요. 아래 두 곳 모두 <strong style="color:#C24A39">공식·100% 무료</strong>예요.</p>
+
+      <div class="cards">
+
+        <a class="card" href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener noreferrer" aria-label="중국 전자 입국신고서 공식 무료 사이트 열기 (새 창)">
+          <span class="ico" aria-hidden="true">🇨🇳</span>
+          <span class="card-body">
+            <span class="card-title">중국 전자 입국신고서<span class="free-tag">무료</span></span>
+            <span class="card-meta">국가이민관리국 · 개인 무비자도 작성 대상 · 0원
+              <br><span class="dom">s.nia.gov.cn/ArrivalCardFillingPC</span>
+            </span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card" href="https://prearrival.immigration.gov.vn" target="_blank" rel="noopener noreferrer" aria-label="베트남 사전입국신고 PAI 공식 무료 사이트 열기 (새 창)">
+          <span class="ico" aria-hidden="true">🇻🇳</span>
+          <span class="card-body">
+            <span class="card-title">베트남 사전입국신고 PAI<span class="free-tag">무료</span></span>
+            <span class="card-meta">도착일 기준 3일 전부터 · 0원
+              <br><span class="dom">prearrival.immigration.gov.vn</span>
+            </span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <div class="warn" role="note">
+        <span class="w-ico" aria-hidden="true">⚠️</span>
+        <span>카드 결제를 요구하는 비슷한 주소는 가짜(유료 대행)입니다. 위 공식 사이트는 모두 100% 무료예요.</span>
+      </div>
+    </section>
+
+    <!-- ══════════ 02 · 채널 바로가기 ══════════ -->
+    <section class="section" aria-labelledby="sec-channel">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="sec-channel">채널 바로가기</h2>
+        <span class="sec-rule">Follow</span>
+      </div>
+
+      <div class="cards" style="margin-top:14px">
+
+        <a class="card channel-card" href="https://www.youtube.com/@solina.magazine" target="_blank" rel="noopener noreferrer" aria-label="솔리나 매거진 유튜브 채널 열기 (새 창)">
+          <span class="ico yt" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#fff"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-title">솔리나 매거진 YouTube</span>
+            <span class="card-meta"><span class="handle">@solina.magazine</span> · 혼여행 TIP 리포트</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card channel-card" href="https://blog.naver.com/ahrajjo" target="_blank" rel="noopener noreferrer" aria-label="솔리나 네이버 블로그 열기 (새 창)">
+          <span class="ico blog" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5 4h10a4 4 0 0 1 4 4v0a4 4 0 0 1-4 4H5V4z" stroke="#3E7B36" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 12h11a4 4 0 0 1 0 8H5v-8z" stroke="#3E7B36" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 7.5h6M8 15.5h7" stroke="#3E7B36" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-title">솔리나 네이버 블로그</span>
+            <span class="card-meta"><span class="handle">blog.naver.com/ahrajjo</span> · 혼자 여행 기록</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ 푸터 ══════════ -->
+  <footer class="foot">
+    <div class="foot-logo">SOLINA<span class="dot">.</span></div>
+    <p>정보는 2026년 12월 공식 공지 기준이며, 제도와 화면은 바뀔 수 있으니 출발 전 공식 사이트에서 다시 확인하세요.</p>
+    <p class="copy">© 2026 Solina Magazine</p>
+  </footer>
+
+</div>
+</body>
+</html>
