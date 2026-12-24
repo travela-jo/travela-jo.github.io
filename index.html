@@ -768,10 +768,21 @@ var QD_D2_LUNCH_V25_MEMO = '万和春排骨米饭 (兰山路17号 · 10:30~20:30
      - 大润发 宁夏路店 36.081301, 120.387585 · 宁夏路162号 (08:00~22:00 · 공식 홈페이지)
      - 盒马鲜生(银座商城店) 36.065924, 120.386351 · 香港中路29号 银座商城 = 하이디라오와 같은 건물(INZONE) */
 var QD_MART_KEY = 'travel-planner-qingdao-mart';
-var QD_D1_AEON_TITLE = '이온몰 / 자스커 동부점 (永旺东部购物中心 · 佳世客)';
+/* v30: 1일차(12/31) 19:15 이온몰/자스커 동부점 안에 薛记炒货（东部佳世客店）(쉐지차오훠 · 구운 고구마 스틱) 추가
+   · 山东省青岛市市南区香港中路72号永旺商场1层124区 (이온몰 동부점 1층 124구 · 같은 건물 안)
+   · 구운 고구마 스틱 1인분 약 20위안(겉바속촉) · 밤·건망고·요거트큐브도 유명
+   · 20:40 영족당 거쳐 호텔 가면 식을 수 있으니 바로 한두 개 맛보기 추천 */
+var QD_V30_KEY = 'travel-planner-qingdao-v30';
+var QD_D1_AEON_OLD_TITLE = '이온몰 / 자스커 동부점 (永旺东部购物中心 · 佳世客)';
+var QD_D1_AEON_TITLE = '이온몰 / 자스커 동부점 · 薛记炒货 (永旺东部购物中心 · 佳世客)';
 var QD_D1_AEON_LAT = 36.063024;
 var QD_D1_AEON_LNG = 120.391718;
+var QD_D1_AEON_OLD_MEMO = '永旺东部购物中心(佳世客) · 青岛市市南区香港中路72号 (1층 식품 슈퍼)\n'+
+  '08:30~22:00 영업 · 깔끔한 홈플러스급 대형마트! 첫날 밤 먹을 생수·과일·요거트·간식 장보고, 차·미니어처 백주 구경 후 디디 타고 영족당(20:40) 이동\n'+
+  '완샹청에서 디디 5~7분 · 영족당(海门路57号)까지 디디 8분';
 var QD_D1_AEON_MEMO = '永旺东部购物中心(佳世客) · 青岛市市南区香港中路72号 (1층 식품 슈퍼)\n'+
+  '薛记炒货（东部佳世客店）· 쉐지차오훠 · 山东省青岛市市南区香港中路72号永旺商场1层124区 (이온몰 동부점 1층 124구) · 구운 고구마 스틱 1인분 약 20위안(겉바속촉) · 밤·건망고·요거트큐브도 유명\n'+
+  '20:40 영족당 거쳐 호텔 가면 식을 수 있으니 바로 한두 개 맛보기 추천\n'+
   '08:30~22:00 영업 · 깔끔한 홈플러스급 대형마트! 첫날 밤 먹을 생수·과일·요거트·간식 장보고, 차·미니어처 백주 구경 후 디디 타고 영족당(20:40) 이동\n'+
   '완샹청에서 디디 5~7분 · 영족당(海门路57号)까지 디디 8분';
 var QD_D3_RTMART_TITLE = '따룬파 RT마트 (大润发 宁夏路店)';
@@ -2290,6 +2301,33 @@ function patchQingdaoV29(quiet){
   return changed;
 }
 
+/* 이미 저장된 칭다오 여행 1일차(12/31) 19:15 이온몰/자스커 항목에 v30 薛记炒货（东部佳世客店）를 넣는다
+   - 제목 '이온몰 / 자스커 동부점 (永旺东部购物中心 · 佳世客)' → '이온몰 / 자스커 동부점 · 薛记炒货 (…)'
+   - 메모에 薛记炒货 위치(永旺商场1层124区)·구운 고구마 스틱 1인분 약 20위안·밤·건망고·요거트큐브·바로 맛보기 추천 줄 추가
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 제목·메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoV30(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31';
+  for(var i = 0; i < trip.items.length; i++){
+    var it = trip.items[i];
+    if(!it || it.date !== D1) continue;
+    var isAeon = (it.title && (it.title.indexOf('이온몰') >= 0 || it.title.indexOf('자스커') >= 0 || it.title.indexOf('永旺') >= 0)) ||
+                 (it.memo && it.memo.indexOf('永旺东部购物中心') >= 0);
+    if(!isAeon) continue;
+    if(it.title === QD_D1_AEON_OLD_TITLE){ it.title = QD_D1_AEON_TITLE; changed = true; }
+    if(it.memo === QD_D1_AEON_OLD_MEMO){ it.memo = QD_D1_AEON_MEMO; changed = true; }
+    break;
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요');
+  }
+  return changed;
+}
+
 /* =======================================================================
    공통 헬퍼
    ======================================================================= */
@@ -3676,7 +3714,8 @@ function handleAction(act, el){
         var qweather = patchQingdaoWeather(true);
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
         var qv29 = patchQingdaoV29(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); }catch(e){}
+        var qv30 = patchQingdaoV30(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3696,7 +3735,8 @@ function handleAction(act, el){
               : (qweather ? '일차 상단에 예상 날씨를 넣었어요!'
               : (qbreakfast ? '3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!'
               : (qv29 ? '1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))));
+              : (qv30 ? '1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))));
       }
       break;
     }
@@ -3977,6 +4017,11 @@ try{
     if(patchQingdaoV29(true)) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요');
     localStorage.setItem(QD_V29_KEY, '1');
   }
+  /* v30: 1일차 19:15 이온몰/자스커 항목에 薛记炒货 구운 고구마 스틱 안내도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V30_KEY)){
+    if(patchQingdaoV30(true)) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요');
+    localStorage.setItem(QD_V30_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4024,7 +4069,8 @@ function clearPresetQuery(){
         var qweather = patchQingdaoWeather(true);
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
         var qv29 = patchQingdaoV29(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); }catch(e){}
+        var qv30 = patchQingdaoV30(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -4043,6 +4089,7 @@ function clearPresetQuery(){
         else if(qweather) toast('일차 상단에 예상 날씨를 넣었어요!');
         else if(qbreakfast) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!');
         else if(qv29) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!');
+        else if(qv30) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
