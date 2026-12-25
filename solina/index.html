@@ -156,6 +156,12 @@
   .channel-card .card-title{font-size:15px}
   .handle{font-size:11px;color:var(--coral);font-weight:700;letter-spacing:.01em}
 
+  /* ── 솔리나 매거진 블로그 바로가기(상단) ── */
+  .blog-entry{
+    margin-bottom:26px;border-color:var(--coral-line);
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFF8F5 100%);
+  }
+
   /* ── 하단 ── */
   .foot{
     margin-top:30px;padding:18px 10px 6px;
@@ -280,6 +286,16 @@
   </header>
 
   <main>
+    <!-- ══════════ 솔리나 매거진 블로그 바로가기 ══════════ -->
+    <a class="card channel-card blog-entry" href="./blog/" aria-label="솔리나 매거진 블로그 바로가기">
+      <span class="ico" aria-hidden="true">📝</span>
+      <span class="card-body">
+        <span class="card-title">솔리나 매거진 블로그 바로가기</span>
+        <span class="card-meta">칭다오 3박 4일 준비·예산·입국신고 QR 실전 팁 · <span class="handle">SOLiNA. Blog</span></span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
     <!-- ══════════ 01 · 도시별 무료 가이드·체크리스트 (18호) ══════════ -->
     <section class="section" aria-labelledby="sec-guide">
       <div class="sec-head guide-head">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://travela-jo.github.io/sitemap.xml
