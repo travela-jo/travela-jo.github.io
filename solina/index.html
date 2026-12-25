@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SOLINA. | 혼여행 TIP 리포트 공식 링크 · 지도 · 가이드 모음</title>
-<meta name="description" content="솔리나 매거진의 도시별 무료 가이드·체크리스트, 공식 무료 입국신고서 링크, 영상에 나온 나트랑 스파·맛집·카페 구글 지도 링크, 채널 바로가기를 한곳에 모았습니다.">
+<meta name="description" content="솔리나 매거진의 도시별 무료 가이드·체크리스트, 공식 무료 입국신고서 링크, 영상에 나온 나트랑 스파·맛집·카페·호텔 구글 지도·예약 링크, 채널 바로가기를 한곳에 모았습니다.">
 <meta name="theme-color" content="#FAFAF7">
 <meta property="og:title" content="SOLINA. | 혼여행 TIP 리포트 공식 링크">
 <meta property="og:description" content="도시별 무료 가이드·체크리스트 · 출국 전 공식 무료 입국신고서 · 영상 속 장소 구글 지도 링크 · 솔리나 매거진 공식 링크 모음">
@@ -260,9 +260,20 @@
   }
   .chk-reset:hover,.chk-reset:focus-visible{border-color:var(--coral);color:#C24A39}
 
-  /* ── 최신 영상 카드 (17·18·19호) ── */
+  /* ── 최신 영상 카드 (17·18·19·20호) ── */
   .vcard .card-title,.vcard .card-meta{display:block}
   .vbadge{display:inline-block;margin-left:5px;vertical-align:1px;font-size:10px;font-weight:800;color:#fff;background:var(--coral);padding:1px 7px;border-radius:999px;letter-spacing:.01em}
+
+  /* ── 실사 내돈내산 카드 (20·21호) ── */
+  .honest{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.01em;color:#8A3A2D;background:var(--coral-soft);border:1px solid var(--coral-line);padding:1px 7px;border-radius:999px}
+  .spot-more{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;
+    padding:9px 12px;border:1px solid var(--coral-line);border-radius:12px;
+    background:var(--coral-soft);color:#C24A39;font-size:12px;font-weight:800;
+    text-decoration:none;letter-spacing:-.005em;
+  }
+  .spot-more:hover,.spot-more:focus-visible{background:#FFE6DE;border-color:var(--coral)}
+  .spot-more .spot-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:600;color:#C24A39;opacity:.85;letter-spacing:.01em}
 
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -449,7 +460,7 @@
         <h2 class="sec-title" id="sec-videos">최신 영상 · 피해야 할 시기</h2>
         <span class="sec-rule">SHORTS</span>
       </div>
-      <p class="sec-desc">17·18·19호 쇼츠와 <strong style="color:var(--ink)">계절별 혼여행</strong> 재생목록이에요. 카드를 누르면 유튜브에서 바로 열려요.</p>
+      <p class="sec-desc">17·18·19·20호 쇼츠와 <strong style="color:var(--ink)">계절별 혼여행</strong> 재생목록이에요. 카드를 누르면 유튜브에서 바로 열려요.</p>
 
       <div class="cards">
 
@@ -480,6 +491,15 @@
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
 
+        <a class="card vcard" href="https://www.youtube.com/shorts/m5xN7ZdNZKE" target="_blank" rel="noopener noreferrer" aria-label="20호 하바나 나트랑 호텔 쇼츠 보기 (새 창)">
+          <span class="ico yt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#fff"/></svg></span>
+          <span class="card-body">
+            <span class="card-title">1박 6.8만? 나트랑 5성급 오션뷰 하바나 호텔<span class="vbadge">20호</span></span>
+            <span class="card-meta">광고·협찬 X · 100% 내돈내산 — 오션뷰 헬스장 · 조식 쌀국수·김밥 · 24시간 프런트<br><span class="dom">youtube.com/shorts</span></span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
         <a class="card vcard" href="https://www.youtube.com/playlist?list=PLN2XZDyHPKMk" target="_blank" rel="noopener noreferrer" aria-label="계절별 혼여행 유튜브 재생목록 열기 (새 창)">
           <span class="ico" aria-hidden="true">🗓️</span>
           <span class="card-body">
@@ -492,14 +512,55 @@
       </div>
     </section>
 
-    <!-- ══════════ 03 · 영상에 나온 지도 링크 (12·13호) ══════════ -->
+    <!-- ══════════ 03 · 영상에 나온 지도 링크 (12·13·20·21호) ══════════ -->
     <section class="section" aria-labelledby="sec-maps">
       <div class="sec-head">
         <span class="sec-num">03</span>
         <h2 class="sec-title" id="sec-maps">바로 눌리는 지도 링크</h2>
         <span class="sec-rule">MAP</span>
       </div>
-      <p class="sec-desc">영상에서 소개한 <strong style="color:var(--ink)">나트랑 스파·마사지 4곳</strong>(12호)과 <strong style="color:var(--ink)">혼밥 맛집·카페 6곳</strong>(13호)이에요. 카드를 누르면 <strong style="color:var(--ink)">구글 지도</strong>로 바로 열려요.</p>
+      <p class="sec-desc">영상에서 소개한 <strong style="color:var(--ink)">나트랑 스파·마사지 4곳</strong>(12호), <strong style="color:var(--ink)">혼밥 맛집·카페 6곳</strong>(13호), 그리고 <strong style="color:var(--ink)">실사 내돈내산 2곳</strong> — 하바나 나트랑 호텔(20호)·피자 포피스 나트랑(21호)이에요. 카드를 누르면 <strong style="color:var(--ink)">구글 지도</strong>로, 아래 버튼으로 공식 홈페이지·공식 예약으로 바로 열려요.</p>
+
+      <div class="ep">
+        <div class="ep-head">
+          <span class="ep-badge">20호</span>
+          <span class="ep-title">하바나 나트랑 호텔 · 1박 6.8만?</span>
+          <a class="ep-link" href="https://www.youtube.com/shorts/m5xN7ZdNZKE" target="_blank" rel="noopener noreferrer" aria-label="20호 하바나 나트랑 호텔 쇼츠 영상 보기 (새 창)">영상 보기 ↗</a>
+        </div>
+        <div class="cards">
+          <div class="spot">
+            <a class="card mapcard" href="https://maps.google.com/?cid=15259114391653941605&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer" aria-label="하바나 나트랑 호텔 구글 지도에서 열기 (새 창)">
+              <span class="ico" aria-hidden="true">🏨</span>
+              <span class="card-body">
+                <span class="card-title">하바나 나트랑 호텔 Havana Nha Trang Hotel</span>
+                <span class="card-meta">5성급 · 구글 4.5★ (리뷰 5,449 · 2026.12) · 체크인 15:00 / 체크아웃 12:00 / 24시간 프런트<br>1박 약 68,000원 (조식 포함 · 요금 변동 가능)<br>38 Trần Phú, Nha Trang, Khánh Hòa 650000 · 쩐푸 해변 1열<br><span class="honest">광고·협찬 X · 100% 내돈내산</span><br><span class="dom">google.com/maps</span></span>
+              </span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="spot-more" href="https://havanahotel.vn/" target="_blank" rel="noopener noreferrer" aria-label="하바나 나트랑 호텔 공식 홈페이지 열기 (새 창)"><span>공식 홈페이지 바로가기 ↗</span><span class="spot-url">havanahotel.vn</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep-head">
+          <span class="ep-badge">21호</span>
+          <span class="ep-title">피자 포피스 나트랑 · 혼밥 2.1만?</span>
+        </div>
+        <div class="cards">
+          <div class="spot">
+            <a class="card mapcard" href="https://maps.google.com/?cid=17618803296027710125&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer" aria-label="피자 포피스 나트랑 구글 지도에서 열기 (새 창)">
+              <span class="ico" aria-hidden="true">🍕</span>
+              <span class="card-body">
+                <span class="card-title">피자 포피스 나트랑 Pizza 4P's Sheraton Nha Trang</span>
+                <span class="card-meta">구글 4.9★ (리뷰 17,755 · 2026.12) · 매일 11:00~22:30<br>부라타+갈릭쉬림프 반반+음료 383,400동 (약 2.1만 원 · 환율 변동 가능) · 혼밥 1인 예약 OK<br>26-28 Trần Phú, Nha Trang, Khánh Hòa 57000 · 쉐라톤 호텔 1층<br><span class="honest">광고·협찬 X · 100% 내돈내산</span><br><span class="dom">google.com/maps</span></span>
+              </span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="spot-more" href="https://booking.pizza4ps.com" target="_blank" rel="noopener noreferrer" aria-label="피자 포피스 공식 예약 사이트 열기 (새 창)"><span>공식 예약 바로가기 ↗</span><span class="spot-url">booking.pizza4ps.com</span></a>
+          </div>
+        </div>
+      </div>
 
       <div class="ep">
         <div class="ep-head">
