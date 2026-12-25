@@ -239,7 +239,13 @@
   .chk-t{display:block;font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
   .chk-s{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
   .chk input:checked ~ .chk-body .chk-t{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9C2B4}
-  .chk-link{color:#C24A39;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .check-jump{
+    display:flex;align-items:center;justify-content:center;margin:2px 3px 0;
+    padding:9px 10px;border:1px solid var(--coral-line);border-radius:11px;
+    background:var(--coral-soft);color:#C24A39;font-size:12px;font-weight:800;
+    text-decoration:none;letter-spacing:-.005em;
+  }
+  .check-jump:hover,.check-jump:focus-visible{background:#FFE6DE;border-color:var(--coral)}
   .check-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 3px 2px;font-size:10.5px;color:var(--muted)}
   .chk-reset{
     margin-left:auto;flex:0 0 auto;appearance:none;background:#fff;border:1px solid var(--line);
@@ -375,7 +381,7 @@
             <span class="box" aria-hidden="true">✓</span>
             <span class="chk-body">
               <span class="chk-t">공식 무료 입국신고서</span>
-              <span class="chk-s">중국 전자 입국신고서 · 베트남 PAI · 태국 TDAC — 입국 3일 전부터 작성 · <a class="chk-link" href="#sec-arrival">공식 사이트 보기 ↓</a></span>
+              <span class="chk-s">중국 전자 입국신고서 · 베트남 PAI · 태국 TDAC — 입국 3일 전부터 작성해요. 카드 결제를 요구하는 사이트는 가짜예요.</span>
             </span>
           </label>
           <label class="chk">
@@ -411,6 +417,7 @@
             </span>
           </label>
         </div>
+        <a class="check-jump" href="#sec-arrival">공식 무료 입국신고서 3곳 바로가기 ↓</a>
         <div class="check-foot">
           <span>체크한 내용은 이 기기에만 저장돼요.</span>
           <button type="button" class="chk-reset" id="chk-reset">초기화</button>
