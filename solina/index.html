@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SOLINA. | 혼여행 TIP 리포트 공식 링크 · 지도 모음</title>
-<meta name="description" content="솔리나 매거진의 공식 무료 입국신고서 링크, 영상에 나온 나트랑 스파·맛집·카페 구글 지도 링크, 채널 바로가기를 한곳에 모았습니다.">
+<title>SOLINA. | 혼여행 TIP 리포트 공식 링크 · 지도 · 가이드 모음</title>
+<meta name="description" content="솔리나 매거진의 도시별 무료 가이드·체크리스트, 공식 무료 입국신고서 링크, 영상에 나온 나트랑 스파·맛집·카페 구글 지도 링크, 채널 바로가기를 한곳에 모았습니다.">
 <meta name="theme-color" content="#FAFAF7">
 <meta property="og:title" content="SOLINA. | 혼여행 TIP 리포트 공식 링크">
-<meta property="og:description" content="출국 전 공식 무료 입국신고서 · 영상 속 장소 구글 지도 링크 · 솔리나 매거진 공식 링크 모음">
+<meta property="og:description" content="도시별 무료 가이드·체크리스트 · 출국 전 공식 무료 입국신고서 · 영상 속 장소 구글 지도 링크 · 솔리나 매거진 공식 링크 모음">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAFAF7'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%231A1A1A'%3ES%3C/text%3E%3Ccircle cx='49' cy='43' r='5' fill='%23E85D4A'/%3E%3C/svg%3E">
 <style>
@@ -181,6 +181,76 @@
   .map-note{margin:14px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
   .mapcard .card-title,.mapcard .card-meta{display:block}
 
+  /* ── 도시별 무료 가이드·체크리스트 (18호) ── */
+  .guide-head .sec-title{font-size:15.5px;line-height:1.32;min-width:0;word-break:keep-all}
+  .guide-head .sec-rule{flex:0 0 auto;white-space:nowrap}
+  .gcards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .gcard{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 13px;box-shadow:0 1px 2px rgba(26,26,26,.03);
+  }
+  .gcard-top{display:flex;align-items:center;gap:12px}
+  .gcard .ico{flex:0 0 42px;height:42px;border-radius:13px;font-size:21px}
+  .gcity{font-size:14.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+  .gcountry{
+    display:inline-block;margin-left:5px;vertical-align:1px;
+    font-size:10px;font-weight:700;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:1px 6px;background:#FBF9F4;
+  }
+  .gwhen{margin-top:3px;font-size:11.5px;font-weight:600;color:#8A3A2D;line-height:1.45;word-break:keep-all}
+  .glist{list-style:none;margin:10px 0 0;padding:0}
+  .glist li{position:relative;padding-left:11px;margin-top:5px;font-size:12.5px;line-height:1.55;color:#3A3631;font-weight:500;word-break:keep-all}
+  .glist li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--coral)}
+  .gpack{
+    margin-top:10px;background:var(--coral-soft);border:1px solid var(--coral-line);border-radius:11px;
+    padding:7px 9px;font-size:11px;font-weight:700;color:#8A3A2D;line-height:1.5;word-break:keep-all;
+  }
+
+  /* ── 공통 출국 체크리스트 (localStorage 저장) ── */
+  .check{
+    margin-top:12px;background:var(--paper);border:1px solid var(--coral-line);border-radius:18px;
+    padding:14px 11px 9px;box-shadow:var(--shadow);
+  }
+  .check-head{display:flex;align-items:center;gap:8px;padding:0 3px}
+  .check-title{font-size:14.5px;font-weight:800;letter-spacing:-.015em}
+  .check-count{
+    margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:var(--coral);
+    border-radius:999px;padding:2px 9px;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  }
+  .check-bar{height:4px;margin:10px 3px 0;border-radius:999px;background:#F1ECE2;overflow:hidden}
+  .check-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--coral);transition:width .25s ease}
+  .chk-list{margin-top:8px}
+  .chk{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 3px 10px;
+    border-top:1px solid var(--line);cursor:pointer;
+  }
+  .chk:first-child{border-top:0}
+  .chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .chk .box{
+    flex:0 0 22px;height:22px;margin-top:1px;border-radius:7px;
+    border:1.5px solid #CBC4B6;background:#fff;color:transparent;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;line-height:1;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .chk input:checked + .box{background:var(--coral);border-color:var(--coral);color:#fff}
+  .chk input:focus-visible + .box{outline:2px solid var(--coral);outline-offset:2px}
+  .chk-body{flex:1;min-width:0;display:block}
+  .chk-t{display:block;font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+  .chk-s{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
+  .chk input:checked ~ .chk-body .chk-t{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9C2B4}
+  .chk-link{color:#C24A39;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .check-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 3px 2px;font-size:10.5px;color:var(--muted)}
+  .chk-reset{
+    margin-left:auto;flex:0 0 auto;appearance:none;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;font:inherit;font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer;
+  }
+  .chk-reset:hover,.chk-reset:focus-visible{border-color:var(--coral);color:#C24A39}
+
+  /* ── 최신 영상 카드 (17·18·19호) ── */
+  .vcard .card-title,.vcard .card-meta{display:block}
+  .vbadge{display:inline-block;margin-left:5px;vertical-align:1px;font-size:10px;font-weight:800;color:#fff;background:var(--coral);padding:1px 7px;border-radius:999px;letter-spacing:.01em}
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -204,10 +274,204 @@
   </header>
 
   <main>
-    <!-- ══════════ 01 · 영상에 나온 지도 링크 (12·13호) ══════════ -->
+    <!-- ══════════ 01 · 도시별 무료 가이드·체크리스트 (18호) ══════════ -->
+    <section class="section" aria-labelledby="sec-guide">
+      <div class="sec-head guide-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" id="sec-guide">1~2월 혼여행<br>도시별 무료 가이드 · 체크리스트</h2>
+        <span class="sec-rule">GUIDE</span>
+      </div>
+      <p class="sec-desc">18호 쇼츠에서 약속한 <strong style="color:var(--ink)">도시별 무료 가이드·체크리스트</strong>예요. 1~2월 혼여행 4곳의 날씨·비 오는 날·준비물을 한눈에 보고, 아래 체크리스트는 눌러서 체크해 두세요.</p>
+
+      <div class="ep" style="margin-top:0">
+        <div class="ep-head">
+          <span class="ep-badge">18호</span>
+          <span class="ep-title">1~2월 혼여행 베스트 4곳</span>
+          <a class="ep-link" href="https://www.youtube.com/shorts/_tKn_56ZYBA" target="_blank" rel="noopener noreferrer" aria-label="18호 쇼츠 영상 보기 (새 창)">영상 보기 ↗</a>
+        </div>
+        <div class="gcards">
+
+          <div class="gcard">
+            <div class="gcard-top">
+              <span class="ico" aria-hidden="true">🌤️</span>
+              <div>
+                <div class="gcity">나트랑<span class="gcountry">베트남</span></div>
+                <div class="gwhen">1~2월 건기 시작 · 낮 27~28℃ · 바다 24~25℃</div>
+              </div>
+            </div>
+            <ul class="glist">
+              <li>비 오는 날 1월 9일 → 2월 4일 · 2월 강수 13~16mm — 1월이 건기로 접어들고 2월은 사실상 건조한 달</li>
+              <li>마사지·해산물 가성비가 좋은 도시</li>
+            </ul>
+            <div class="gpack">🎒 반팔 + 얇은 겉옷 · 선크림 · 샤워기 필터</div>
+          </div>
+
+          <div class="gcard">
+            <div class="gcard-top">
+              <span class="ico" aria-hidden="true">🏖️</span>
+              <div>
+                <div class="gcity">다낭<span class="gcountry">베트남</span></div>
+                <div class="gwhen">2월 쾌적한 건기 · 낮 26℃ / 밤 20℃</div>
+              </div>
+            </div>
+            <ul class="glist">
+              <li>2월이 1년 중 가장 건조 — 비 오는 날 1월 14일 → 2월 7일</li>
+              <li>호이안 근교 차로 약 40분(약 30km) · 혼밥·스파 편한 도시</li>
+            </ul>
+            <div class="gpack">🎒 접이식 우산 · 얇은 긴팔 (1월 우기 잔여 대비)</div>
+          </div>
+
+          <div class="gcard">
+            <div class="gcard-top">
+              <span class="ico" aria-hidden="true">🌿</span>
+              <div>
+                <div class="gcity">방콕 · 치앙마이<span class="gcountry">태국</span></div>
+                <div class="gwhen">1~2월 연중 최고 건기 · 습도 낮음</div>
+              </div>
+            </div>
+            <ul class="glist">
+              <li>방콕 낮 31~33℃ / 치앙마이 낮 30~34℃ · 밤 16~17℃ — 야시장·카페 투어 최적</li>
+              <li>⚠️ 치앙마이는 2월 중순부터 연무(PM2.5)가 시작될 수 있어 1월~2월 초가 더 깨끗해요</li>
+            </ul>
+            <div class="gpack">🎒 마스크(연무 대비) · 얇은 긴팔 · TDAC 입국 3일 전 필수</div>
+          </div>
+
+          <div class="gcard">
+            <div class="gcard-top">
+              <span class="ico" aria-hidden="true">❄️</span>
+              <div>
+                <div class="gcity">칭다오<span class="gcountry">중국</span></div>
+                <div class="gwhen">-3~5℃ · 인천 직항 1시간 30분 · 겨울 비수기 가성비</div>
+              </div>
+            </div>
+            <ul class="glist">
+              <li>최저 -3~-2℃ / 낮 3~5℃ 안팎 · 건조(월 강수 12~14mm), 비·눈 드묾</li>
+              <li>인천 직항 약 1시간 30분 · 매일 운항</li>
+              <li>출국 전 중국 필수앱 6종 세팅 + 전자입국신고서 미리 작성</li>
+            </ul>
+            <div class="gpack">🎒 패딩 · 핫팩</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="check" aria-labelledby="chk-title">
+        <div class="check-head">
+          <h3 class="check-title" id="chk-title">공통 출국 체크리스트</h3>
+          <span class="check-count" id="chk-count" aria-live="polite">0 / 6</span>
+        </div>
+        <div class="check-bar" aria-hidden="true"><i id="chk-bar"></i></div>
+        <div class="chk-list">
+          <label class="chk">
+            <input type="checkbox" data-chk="passport">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">여권 유효기간 6개월 이상</span>
+              <span class="chk-s">출국일 기준 여권 만료까지 6개월 이상 남았는지 확인해요.</span>
+            </span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" data-chk="arrival">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">공식 무료 입국신고서</span>
+              <span class="chk-s">중국 전자 입국신고서 · 베트남 PAI · 태국 TDAC — 입국 3일 전부터 작성 · <a class="chk-link" href="#sec-arrival">공식 사이트 보기 ↓</a></span>
+            </span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" data-chk="esim">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">eSIM·유심 변경 전에 한국 번호(+82) 앱 인증</span>
+              <span class="chk-s">알리페이·위챗페이·TDAC 등 가입·인증 문자는 한국 번호(+82)로 먼저 끝내요. 데이터 전용 eSIM은 문자를 못 받아요.</span>
+            </span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" data-chk="card">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">해외결제 카드 · 트래블카드</span>
+              <span class="chk-s">사용할 카드의 해외결제를 열고, 결제할 때 DCC(원화결제)는 거절로 설정해요.</span>
+            </span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" data-chk="powerbank">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">기내 보조배터리</span>
+              <span class="chk-s">보조배터리는 위탁 수하물이 아닌 기내 반입 — 항공사별 용량·개수 규정을 확인해요.</span>
+            </span>
+          </label>
+          <label class="chk">
+            <input type="checkbox" data-chk="holiday">
+            <span class="box" aria-hidden="true">✓</span>
+            <span class="chk-body">
+              <span class="chk-t">2027년 2월 초 연휴 겹침 (2/4~10) 영업 확인</span>
+              <span class="chk-s">설 연휴(2/6~9) · 베트남 뗏(공식 휴무 2/4~10) · 중국 춘절(2/6)이 겹쳐요. 항공·숙소 요금과 현지 가게 휴무를 미리 확인해요.</span>
+            </span>
+          </label>
+        </div>
+        <div class="check-foot">
+          <span>체크한 내용은 이 기기에만 저장돼요.</span>
+          <button type="button" class="chk-reset" id="chk-reset">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 02 · 최신 영상 · 피해야 할 시기 (17·18·19호) ══════════ -->
+    <section class="section" aria-labelledby="sec-videos">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="sec-videos">최신 영상 · 피해야 할 시기</h2>
+        <span class="sec-rule">SHORTS</span>
+      </div>
+      <p class="sec-desc">17·18·19호 쇼츠와 <strong style="color:var(--ink)">계절별 혼여행</strong> 재생목록이에요. 카드를 누르면 유튜브에서 바로 열려요.</p>
+
+      <div class="cards">
+
+        <a class="card vcard" href="https://www.youtube.com/shorts/QrqadMwSnZY" target="_blank" rel="noopener noreferrer" aria-label="17호 중국 필수앱 6종 쇼츠 보기 (새 창)">
+          <span class="ico yt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#fff"/></svg></span>
+          <span class="card-body">
+            <span class="card-title">중국 필수앱 6종<span class="vbadge">17호</span></span>
+            <span class="card-meta">알리페이·위챗페이·고덕지도·디디·따종디엔핑·파파고 — 가입·인증은 한국 번호(+82)로 먼저!<br><span class="dom">youtube.com/shorts</span></span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card vcard" href="https://www.youtube.com/shorts/_tKn_56ZYBA" target="_blank" rel="noopener noreferrer" aria-label="18호 1~2월 혼여행 베스트 4곳 쇼츠 보기 (새 창)">
+          <span class="ico yt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#fff"/></svg></span>
+          <span class="card-body">
+            <span class="card-title">1~2월 혼여행 베스트 4곳<span class="vbadge">18호</span></span>
+            <span class="card-meta">나트랑·다낭·방콕·치앙마이·칭다오 — 날씨·가성비로 고르는 1~2월 혼여행<br><span class="dom">youtube.com/shorts</span></span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card vcard" href="https://www.youtube.com/shorts/2pK3WzDkDq4" target="_blank" rel="noopener noreferrer" aria-label="19호 2027 피해야 할 성수기 쇼츠 보기 (새 창)">
+          <span class="ico yt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#fff"/></svg></span>
+          <span class="card-body">
+            <span class="card-title">2027 피해야 할 성수기<span class="vbadge">19호</span></span>
+            <span class="card-meta">베트남 뗏 2/4~10 · 태국 송끄란 4/13~15 · 일본 골든위크 4/29~5/5 · 오봉 8/13~16<br><span class="dom">youtube.com/shorts</span></span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card vcard" href="https://www.youtube.com/playlist?list=PLN2XZDyHPKMk" target="_blank" rel="noopener noreferrer" aria-label="계절별 혼여행 유튜브 재생목록 열기 (새 창)">
+          <span class="ico" aria-hidden="true">🗓️</span>
+          <span class="card-body">
+            <span class="card-title">재생목록 · 계절별 혼여행</span>
+            <span class="card-meta">1~2월 혼여행 · 피해야 할 시기 등 계절별 영상 모아보기<br><span class="dom">youtube.com/playlist</span></span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ══════════ 03 · 영상에 나온 지도 링크 (12·13호) ══════════ -->
     <section class="section" aria-labelledby="sec-maps">
       <div class="sec-head">
-        <span class="sec-num">01</span>
+        <span class="sec-num">03</span>
         <h2 class="sec-title" id="sec-maps">바로 눌리는 지도 링크</h2>
         <span class="sec-rule">MAP</span>
       </div>
@@ -327,7 +591,7 @@
     <!-- ══════════ 02 · 출국 전 공식 무료 입국신고서 ══════════ -->
     <section class="section urgent" aria-labelledby="sec-arrival">
       <div class="sec-head">
-        <span class="sec-num">02</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title" id="sec-arrival">출국 전 공식 무료 입국신고서</h2>
         <span class="sec-rule">사기 사이트 주의</span>
       </div>
@@ -379,7 +643,7 @@
     <!-- ══════════ 03 · 채널 바로가기 ══════════ -->
     <section class="section" aria-labelledby="sec-channel">
       <div class="sec-head">
-        <span class="sec-num">03</span>
+        <span class="sec-num">05</span>
         <h2 class="sec-title" id="sec-channel">채널 바로가기</h2>
         <span class="sec-rule">Follow</span>
       </div>
@@ -420,5 +684,46 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var KEY='solina.checklist.v1';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.chk input[data-chk]'));
+  if(!boxes.length) return;
+  var countEl=document.getElementById('chk-count');
+  var barEl=document.getElementById('chk-bar');
+  var resetBtn=document.getElementById('chk-reset');
+  function read(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; }
+  }
+  function save(state){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  }
+  function render(){
+    var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    if(countEl) countEl.textContent=done+' / '+boxes.length;
+    if(barEl) barEl.style.width=(done/boxes.length*100)+'%';
+  }
+  var saved=read();
+  boxes.forEach(function(b){
+    var id=b.getAttribute('data-chk');
+    if(saved[id]) b.checked=true;
+    b.addEventListener('change',function(){
+      var s=read();
+      if(b.checked) s[id]=true; else delete s[id];
+      save(s);
+      render();
+    });
+  });
+  if(resetBtn){
+    resetBtn.addEventListener('click',function(){
+      boxes.forEach(function(b){ b.checked=false; });
+      save({});
+      render();
+    });
+  }
+  render();
+})();
+</script>
 </body>
 </html>
