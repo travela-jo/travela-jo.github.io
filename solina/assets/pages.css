@@ -1,0 +1,85 @@
+/* SOLiNA. 안내 페이지 공통 스타일 (소개 · 개인정보처리방침 · 문의 · 면책조항) */
+:root{
+  --ivory:#FAFAF7;
+  --paper:#FFFFFF;
+  --coral:#E85D4A;
+  --coral-deep:#C24A39;
+  --coral-soft:#FFF1ED;
+  --coral-line:#F3C7BD;
+  --ink:#1A1A1A;
+  --muted:#6E6A62;
+  --soft:#A39D90;
+  --line:#E7E2D8;
+  --shadow:0 1px 2px rgba(26,26,26,.04), 0 12px 32px -18px rgba(26,26,26,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--ivory);-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1000px 480px at 50% -160px, rgba(232,93,74,.09), transparent 62%),
+    var(--ivory);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  padding:0 16px max(28px, env(safe-area-inset-bottom));
+}
+a{color:var(--coral-deep)}
+.page{width:100%;max-width:720px;margin:0 auto}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(16px, env(safe-area-inset-top)) 2px 14px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:25px;letter-spacing:.02em;line-height:1;color:var(--ink);text-decoration:none}
+.brand .dot{color:var(--coral)}
+.brand .brand-sub{font-family:inherit;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--muted);transform:translateY(-2px)}
+.topnav{display:flex;align-items:center;gap:6px}
+.topnav a{font-size:12px;font-weight:700;color:var(--ink);padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);white-space:nowrap;text-decoration:none}
+.topnav a:hover,.topnav a:focus-visible{border-color:var(--coral);color:var(--coral-deep);outline:none}
+
+.head{padding:30px 2px 18px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--coral);text-transform:uppercase}
+h1{margin-top:10px;font-size:28px;line-height:1.3;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+.head p{margin-top:10px;font-size:14px;color:var(--muted);word-break:keep-all}
+.updated{margin-top:8px;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+h2{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:17.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.card > h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h3{margin-top:14px;font-size:15px;font-weight:800;word-break:keep-all}
+.card p{margin-top:8px;font-size:14.5px;line-height:1.8;color:#2E2B27;word-break:keep-all}
+.card ul,.card ol{margin-top:8px;padding-left:18px}
+.card li{margin-top:5px;font-size:14.5px;line-height:1.75;color:#2E2B27;word-break:keep-all}
+.card li::marker{color:var(--coral)}
+.card .note{margin-top:12px;padding:10px 12px;background:var(--coral-soft);border:1px solid var(--coral-line);border-radius:12px;font-size:13.5px;color:#7A3A2E}
+.card strong{font-weight:800;color:var(--ink)}
+.small{font-size:12.5px;color:var(--muted)}
+.mail-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid var(--coral-line);border-radius:14px;background:var(--coral-soft);color:var(--coral-deep);font-size:15px;font-weight:800;text-decoration:none;word-break:break-all}
+.mail-btn:hover,.mail-btn:focus-visible{background:#FFE6DE;border-color:var(--coral)}
+.mail-btn small{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:#8A3A2D}
+
+.links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.link-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);color:var(--ink);text-decoration:none}
+.link-card:hover,.link-card:focus-visible{border-color:var(--coral);background:var(--coral-soft)}
+.link-card b{display:block;font-size:14.5px;font-weight:800}
+.link-card span{font-size:12.5px;color:var(--muted);word-break:break-all}
+.link-card .arw{flex:0 0 auto;color:var(--muted);font-size:14px}
+
+.foot{margin-top:34px;padding:20px 2px 6px;border-top:1px solid var(--line);text-align:center}
+.foot-logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:21px;color:var(--ink)}
+.foot-logo .dot{color:var(--coral)}
+.foot p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:13px}
+.foot-links a{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;text-decoration:none}
+.foot-links a:hover,.foot-links a:focus-visible{border-color:var(--coral);color:var(--coral-deep)}
+.foot-links a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.foot .copy{margin-top:14px;font-size:12px;letter-spacing:.14em;color:#A8A296;text-transform:uppercase}
+
+@media (min-width:640px){
+  h1{font-size:34px}
+  .card{padding:26px 26px 28px}
+}
+@media (max-width:359px){
+  .brand{font-size:22px}
+  .topnav a{padding:6px 9px}
+}

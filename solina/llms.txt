@@ -1,0 +1,57 @@
+# SOLiNA. (솔리나 매거진)
+
+> 혼자 떠나는 여행의 준비·예산·현지 기록을 직접 예약하고 결제하고 다녀온 100% 내돈내산 경험으로만 정리하는 1인 여행 매거진입니다. 광고·협찬 없이 쓴 도시별 가이드, 공식 무료 입국신고서 링크, 실제 영수증 금액, 영상 속 장소의 구글 지도 링크를 제공합니다. 운영자는 닉네임 '솔리나(SOLiNA)'로만 활동하며 본명·얼굴은 공개하지 않습니다. 문의: ahrajjo0301@gmail.com
+
+핵심 원칙: 100% 내돈내산(광고·협찬 X) · 공식 기관·업체 공식 출처 우선 · 가격·환율·운영시간은 확인 시점 표기 및 변동 가능 · 정정·제보 환영.
+
+## 주요 페이지 (GitHub Pages · 한국어)
+
+- [SOLiNA. 링크 허브](https://travela-jo.github.io/solina/): 도시별 무료 가이드·출국 체크리스트, 공식 무료 입국신고서 3곳(중국 전자 입국신고서, 베트남 PAI, 태국 TDAC), 나트랑 스파·맛집·카페·호텔·피자 포피스 구글 지도 링크, 채널 바로가기
+- [SOLiNA. Blog](https://travela-jo.github.io/solina/blog/): 혼자 여행 준비·예산·현지 기록 블로그 목록
+- [칭다오 혼자 3박 4일 여행 준비](https://travela-jo.github.io/solina/blog/qingdao-2026-prep/): 총예산 약 97만 원, 진에어 인천 T2, 숙소 고른 기준, 중국 전자 입국신고서 QR, 알리페이 교통카드, eSIM·고덕지도·메이투안 세팅
+
+## 여행 가이드 — 한국어 (Blogger KR)
+
+- [방콕 짜뚜짝 주말시장, 몇 번 출구?](https://solina-magazine.blogspot.com/2026/12/3-x-100-202612.html): 가는 역 3곳·출구(깜팽펫 2번 출구 우선), 운영 시간(토·일 09:00~18:00), 믹스짜뚜짝, 현금 결제 (26호)
+- [방콕 벨럭(Bellugg) 캐리어 공항 배송 후기](https://solina-magazine.blogspot.com/2026/12/bellugg-x-100-4f-gate-7380-thb-202612.html): 수완나품공항 4F Gate 7, 380 THB(약 1.5만 원), 픽업 시간 (24호)
+- [나트랑 뚝배기 쌀국수 포한푹 후기](https://solina-magazine.blogspot.com/2026/12/pho-tho-75000-90000-202612.html): PHỞ THỐ ĐÁ 75,000동, 실제 결제 90,000동, 샤브샤브처럼 먹는 방식 (22호)
+- [나트랑 피자 포피스 쉐라톤점 혼밥 후기](https://solina-magazine.blogspot.com/2026/12/383400-202612.html): 하프앤하프·라즈베리 소다 383,400동 실제 영수증 (21호)
+- [나트랑 하바나 호텔 실제 숙박 후기](https://solina-magazine.blogspot.com/2026/12/1-68-5-202612.html): 1박 6.8만 원 5성급 오션뷰·조식 포함 (20호)
+- [2027 여행 피해야 할 성수기 4곳](https://solina-magazine.blogspot.com/2026/12/2027-4-2410-41315-42955.html): 베트남 뗏 2/4~10, 태국 송끄란 4/13~15, 일본 골든위크 4/29~5/5, 오봉 8/13~16 (19호)
+- [1~2월 혼여행 베스트 4곳](https://solina-magazine.blogspot.com/2026/12/12-4-2027.html): 나트랑·다낭·방콕·치앙마이·칭다오 날씨와 가성비 비교 (18호)
+- [중국 여행 필수앱 6종 비교](https://solina-magazine.blogspot.com/2026/12/6-202612.html): 알리페이·위챗페이·고덕지도·디디·따종디엔핑·파파고 (17호)
+
+## Solo travel guides — English (SOLiNA. Global)
+
+- [Chatuchak Weekend Market in Bangkok: Which Exit?](https://solina-global.blogspot.com/2026/12/chatuchak-weekend-market-in-bangkok.html): stations, exits, hours and Mixt Chatuchak (Ep. 26)
+- [Bellugg Luggage Delivery in Bangkok](https://solina-global.blogspot.com/2026/12/bellugg-luggage-delivery-in-bangkok.html): Suvarnabhumi counters, 380 THB fares and pickup times (Ep. 24)
+- [Pho Hanh Phuc in Nha Trang: A Marble-Bowl Pho](https://solina-global.blogspot.com/2026/12/pho-hanh-phuc-in-nha-trang-marble-bowl.html): a pho you eat like shabu-shabu (Ep. 22)
+- [Pizza 4P's Sheraton Nha Trang: A Solo Half-and-Half Pizza](https://solina-global.blogspot.com/2026/12/pizza-4ps-sheraton-nha-trang-solo-half.html): half-and-half pizza and raspberry soda for 383,400 VND (Ep. 21)
+- [Havana Nha Trang Hotel Review](https://solina-global.blogspot.com/2026/12/havana-nha-trang-hotel-review-5-star.html): a 5-star ocean view for about KRW 68,000 (Ep. 20)
+
+## YouTube · 솔리나 매거진 (혼여행 TIP 리포트)
+
+- [채널 @solina.magazine](https://www.youtube.com/@solina.magazine)
+- [재생목록 · 계절별 혼여행](https://www.youtube.com/playlist?list=PLN2XZDyHPKMk)
+- [재생목록 · 🇻🇳 베트남 여행 리포트](https://www.youtube.com/playlist?list=PLQBbFZGURVqk)
+- [재생목록 · 🇹🇭 태국 여행 리포트](https://www.youtube.com/playlist?list=PLbi3oF3RDeYo)
+- 20호 하바나 나트랑 호텔: https://www.youtube.com/shorts/m5xN7ZdNZKE
+- 21호 피자 포피스 나트랑: https://www.youtube.com/shorts/cXR-acgMgaw
+- 22호 포한푹 뚝배기 쌀국수: https://www.youtube.com/shorts/3GDkFCWHADM
+- 23호 달랏 크레이지하우스: https://www.youtube.com/shorts/MXIvoSJEt3I
+- 24호 벨럭 방콕 짐 배송: https://www.youtube.com/shorts/5FIvLSIpt8Q
+- 25호 방콕 실롬 타이 쿠킹스쿨: https://www.youtube.com/shorts/yE_t8Li9tts
+- 26호 방콕 짜뚜짝 주말시장: https://www.youtube.com/shorts/w-GFE5QPg20
+
+## 다른 채널
+
+- [네이버 블로그](https://blog.naver.com/ahrajjo): 혼자 여행 기록
+- [Blogger KR · 솔리나 매거진](https://solina-magazine.blogspot.com/): 한국어 장문 가이드
+- [Blogger EN · SOLiNA. Global](https://solina-global.blogspot.com/): English solo travel guides
+
+## 안내
+
+- [소개](https://travela-jo.github.io/solina/about.html): 무엇을 다루고 어떤 원칙으로 쓰는지
+- [개인정보처리방침](https://travela-jo.github.io/solina/privacy.html)
+- [문의](https://travela-jo.github.io/solina/contact.html): ahrajjo0301@gmail.com (정정·제보, 인용·협업)
+- [면책조항](https://travela-jo.github.io/solina/disclaimer.html): 정보 변동 가능성, 광고·제휴 고지, 저작권

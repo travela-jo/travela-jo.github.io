@@ -53,15 +53,15 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(16px, env(safe-area-inset-top)) 2px 14px;border-bottom:1px solid var(--line)}
   .brand{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:25px;letter-spacing:.02em;line-height:1}
   .brand .dot{color:var(--coral)}
-  .brand .brand-sub{font-family:var(--sans);font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--muted);transform:translateY(-2px)}
+  .brand .brand-sub{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--muted);transform:translateY(-2px)}
   .topnav{display:flex;align-items:center;gap:6px}
-  .topnav a{font-size:11.5px;font-weight:700;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65);white-space:nowrap;transition:border-color .16s ease,color .16s ease}
+  .topnav a{font-size:12.5px;font-weight:700;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65);white-space:nowrap;transition:border-color .16s ease,color .16s ease}
   .topnav a:hover,.topnav a:focus-visible{border-color:var(--coral);color:var(--coral-deep);outline:none}
 
   /* ── 히어로 ── */
   .hero{position:relative;overflow:hidden;padding:36px 2px 28px}
   .hero-deco{position:absolute;right:-26px;top:-2px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:112px;line-height:1;color:#EFEADE;pointer-events:none;user-select:none;letter-spacing:-.01em}
-  .eyebrow{position:relative;font-size:10px;font-weight:800;letter-spacing:.24em;color:var(--coral);text-transform:uppercase}
+  .eyebrow{position:relative;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--coral);text-transform:uppercase}
   .hero h1{position:relative;margin-top:14px;font-family:var(--body);font-weight:400;font-size:34px;line-height:1.32;letter-spacing:-.025em;color:var(--ink);word-break:keep-all}
   .hero-lead{position:relative;margin-top:12px;font-family:var(--body);font-size:14.5px;line-height:1.75;color:var(--muted);word-break:keep-all}
   .hero-rule{position:relative;display:flex;align-items:center;gap:8px;margin-top:20px;max-width:210px}
@@ -69,10 +69,9 @@
   .hero-rule span{width:5px;height:5px;border-radius:50%;background:var(--coral)}
 
   /* ── 카테고리 탭 ── */
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 16px}
   .tab{flex:0 0 auto;appearance:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;letter-spacing:-.01em;transition:background .16s ease,border-color .16s ease,color .16s ease}
-  .tab .cnt{font-size:10px;font-weight:800;color:var(--muted);background:#F4F0E6;border-radius:999px;padding:1px 6px;min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+  .tab .cnt{font-size:12px;font-weight:800;color:var(--muted);background:#F4F0E6;border-radius:999px;padding:1px 6px;min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
   .tab:hover{border-color:var(--coral)}
   .tab:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
   .tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -87,21 +86,21 @@
 
   /* 표지 — 중국 v2 레이아웃(딥레드 책등 + 크림 브로드시트) */
   .cover{position:relative;display:flex;min-height:148px;background:#F6F1E8;border-bottom:1px solid var(--line);overflow:hidden}
-  .cover-spine{flex:0 0 42px;background:#A02626;color:#F6E7C8;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.3em}
+  .cover-spine{flex:0 0 42px;background:#A02626;color:#F6E7C8;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.22em}
   .cover-spine span{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg)}
   .cover-main{flex:1;min-width:0;padding:20px 18px;display:flex;flex-direction:column;justify-content:center;gap:3px;background:linear-gradient(135deg,#F6F1E8 0%,#FBF7EF 58%,#FFF1ED 100%)}
-  .cover-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:#B0843E}
+  .cover-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;color:#B0843E}
   .cover-big{font-family:var(--serif);font-style:italic;font-weight:700;font-size:36px;line-height:1.05;color:var(--ink)}
-  .cover-meta{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--muted)}
+  .cover-meta{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
   .cover-no{position:absolute;right:16px;top:14px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:15px;color:#B0843E}
 
   .post-body{padding:18px 16px 18px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--coral-deep);background:var(--coral-soft);border:1px solid var(--coral-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--coral-deep);background:var(--coral-soft);border:1px solid var(--coral-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
   .post-title{margin-top:11px;font-family:var(--body);font-weight:400;font-size:19.5px;line-height:1.48;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
   .post-excerpt{margin-top:8px;font-family:var(--body);font-size:13.5px;line-height:1.75;color:#4A463F;word-break:keep-all}
   .post-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .post-meta{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+  .post-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--soft);letter-spacing:.02em}
   .post-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--coral-line)}
   .post-more{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--coral-deep);white-space:nowrap}
 
@@ -109,22 +108,22 @@
 
   /* ── 다음 편 예고 ── */
   .sec-label{margin:34px 2px 12px;padding-bottom:10px;display:flex;align-items:baseline;gap:9px;border-bottom:1px solid var(--ink);font-family:var(--body);font-weight:400;font-size:17.5px;letter-spacing:-.01em}
-  .sec-label span{font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--coral)}
+  .sec-label span{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--coral)}
   .soon-list{list-style:none;display:flex;flex-direction:column;gap:8px}
   .soon-list li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);border:1px dashed var(--line);border-radius:14px;padding:12px 13px}
   .soon-list .chip{flex:0 0 auto;color:var(--muted);background:#F7F4EC;border-color:var(--line)}
-  .soon-t{flex:1;min-width:0;font-family:var(--body);font-size:13px;line-height:1.5;color:#4A463F;word-break:keep-all}
-  .soon-tag{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--soft);white-space:nowrap}
+  .soon-t{flex:1;min-width:0;font-family:var(--body);font-size:13.5px;line-height:1.5;color:#4A463F;word-break:keep-all}
+  .soon-tag{flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--soft);white-space:nowrap}
 
   /* ── 푸터 ── */
   .foot{margin-top:42px;padding:22px 2px 6px;border-top:1px solid var(--line);text-align:center}
   .foot-logo{font-family:var(--serif);font-style:italic;font-weight:700;font-size:21px;color:var(--ink)}
   .foot-logo .dot{color:var(--coral);font-style:normal}
-  .foot p{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .foot p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
   .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:13px}
-  .foot-links a{font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff}
+  .foot-links a{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff}
   .foot-links a:hover,.foot-links a:focus-visible{border-color:var(--coral);color:var(--coral-deep)}
-  .foot .copy{margin-top:14px;font-size:9.5px;letter-spacing:.18em;color:#A8A296;text-transform:uppercase}
+  .foot .copy{margin-top:14px;font-size:12px;letter-spacing:.14em;color:#A8A296;text-transform:uppercase}
 
   @media (min-width:640px){
     .hero h1{font-size:42px}
@@ -137,7 +136,7 @@
   @media (max-width:359px){
     .brand{font-size:22px}
     .hero h1{font-size:29px}
-    .topnav a{padding:5px 8px;font-size:11px}
+    .topnav a{padding:5px 8px;font-size:12px}
   }
 </style>
 <script type="application/ld+json">
@@ -159,7 +158,14 @@
       "author": {"@type": "Person", "name": "솔리나"},
       "image": "https://travela-jo.github.io/solina/blog/assets/qingdao-prep-og.png"
     }
-  ]
+  ],
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "SOLiNA. 링크 허브", "item": "https://travela-jo.github.io/solina/"},
+      {"@type": "ListItem", "position": 2, "name": "SOLiNA. Blog", "item": "https://travela-jo.github.io/solina/blog/"}
+    ]
+  }
 }
 </script>
 </head>
@@ -237,6 +243,12 @@
       <a href="../">솔리나 링크 허브</a>
       <a href="https://www.youtube.com/@solina.magazine" target="_blank" rel="noopener noreferrer">유튜브 @solina.magazine</a>
       <a href="https://blog.naver.com/ahrajjo" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+    </div>
+    <div class="foot-links">
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+      <a href="../disclaimer.html">면책조항</a>
     </div>
     <p class="copy">© 2026 꿀주먹 미디어 (주) · SOLiNA.</p>
   </footer>
