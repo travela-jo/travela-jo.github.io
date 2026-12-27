@@ -723,7 +723,15 @@ var QD_WEATHER = {
   '2027-01-03': '⛅ 맑음~구름 1~5°C (중기예보)'
 };
 var QD_D3_NIGHT_TITLE = '가벼운 야식(선택) & 짐 정리';
-var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점 가볍게 야식 · 내일 06:30 체크아웃 준비(여권·보조배터리는 기내 가방에)';
+/* v31: 메이투안(美团) 과일 배달 맛집 觅果记 — 숙소(홀리데이 인 칭다오 시티 센터)에서 메이투안 배달 검색
+   · 추천: 망고 · 양즈깐루(杨枝甘露) · 10가지 과일요거트 / 하미과는 쏘쏘
+   · 출처: 12/27 아라님이 보낸 유튜브 댓글 캡처(@TONMI_ 답변) — "觅果记 이거 메이투안에 검색해보세요!!" */
+var QD_V31_KEY = 'travel-planner-qingdao-v31';
+var QD_V31_CHECK = '메이투안 도착 후 숙소 주소 등록 (과일 배달 觅果记)';
+var QD_D3_NIGHT_MEMO_V22 = '마사지 후 출출하면 메이투안 배달/편의점 가볍게 야식 · 내일 06:30 체크아웃 준비(여권·보조배터리는 기내 가방에)';
+var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점 가볍게 야식\n'+
+  '메이투안(美团) 과일 배달 觅果记 — 숙소에서 메이투안 배달 검색 · 망고 · 양즈깐루(杨枝甘露) · 10가지 과일요거트 추천 (하미과는 쏘쏘) · 비대면 수령 문구 放前台\n'+
+  '내일 06:30 체크아웃 준비(여권·보조배터리는 기내 가방에)';
 var QD_D3_NIGHT_OLD_TITLE = '짐 정리 & 취침';
 var QD_D3_NIGHT_OLD_MEMO = '내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에';
 
@@ -830,8 +838,12 @@ var QD_D2_CHURCH_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 
      · 좌표는 OSM/OpenFreeMap 银鱼巷(way) 36.0670095, 120.3093943 — 천주교당(36.06801, 120.31565)에서 도보 8분(0.55km) */
 var QD_V29_KEY = 'travel-planner-qingdao-v29';
 var QD_D1_NEWYEAR_TITLE = '택시로 호텔 직행 · 1층 편의점 간식 & 호텔 콕 2027 새해맞이';
+var QD_D1_NEWYEAR_MEMO_V29 = '영족당 마사지(20:40 · 발+머리+등 90분) 22:10 종료 → 밤 10시 넘으니 걷지 말고 디디/택시 타고 호텔 직행 (海门路57号 → 徐州路1号 · 약 5분)\n'+
+  '호텔 1층 편의점에서 간식 하나 사서 방으로 → 2027 새해맞이 카운트다운 · 호텔 콕!\n'+
+  '드론쇼(진마오 란슈청 · 청양구 외곽 · 12/31 23:40)는 패스 — 거리가 멀고 밤에 타지 혼자 이동은 위험';
 var QD_D1_NEWYEAR_MEMO = '영족당 마사지(20:40 · 발+머리+등 90분) 22:10 종료 → 밤 10시 넘으니 걷지 말고 디디/택시 타고 호텔 직행 (海门路57号 → 徐州路1号 · 약 5분)\n'+
   '호텔 1층 편의점에서 간식 하나 사서 방으로 → 2027 새해맞이 카운트다운 · 호텔 콕!\n'+
+  '방에서 메이투안(美团) 배달 — 숙소에서 검색하는 과일 맛집 觅果记 · 망고 · 양즈깐루(杨枝甘露) · 10가지 과일요거트 추천 (하미과는 쏘쏘) · 비대면 수령 문구 放前台\n'+
   '드론쇼(진마오 란슈청 · 청양구 외곽 · 12/31 23:40)는 패스 — 거리가 멀고 밤에 타지 혼자 이동은 위험';
 var QD_D2_CHURCH_V29_TITLE = '천주교당·은어항 소품샵';
 var QD_D2_CHURCH_V29_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기\n'+
@@ -1049,7 +1061,8 @@ function qingdaoTrip(){
       ck('기타',QD_MAKEUP_CHECK,false),
       ck('기타',QD_SPA_CHECK,false),
       ck('기타',QD_SPA_OTHER_CHECK,false),
-      ck('기타','번역 앱(파파고)·따종디엔핑 설치',false)
+      ck('기타','번역 앱(파파고)·따종디엔핑 설치',false),
+      ck('기타',QD_V31_CHECK,false)
     ]
   };
 }
@@ -2324,6 +2337,46 @@ function patchQingdaoV30(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행에 v31 觅果记(메이투안 과일 배달) 메모를 반영한다
+   - 3일차(1/2) 21:40 '가벼운 야식(선택) & 짐 정리' 메모: '메이투안 과일 배달 觅果记' 줄 추가
+   - 1일차(12/31) 22:20 '택시로 호텔 직행 … 호텔 콕 2027 새해맞이' 메모: '방에서 메이투안 배달 觅果记' 줄 추가
+   - 준비물 '기타'에 '메이투안 도착 후 숙소 주소 등록' 항목이 없으면 넣는다
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 메모는 옛 값 그대로일 때만 바꿔서 덮어쓰지 않는다 */
+function patchQingdaoV31(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31', D3 = '2027-01-02';
+  var i, it;
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || !it.title) continue;
+    if(it.date === D3 && (it.title.indexOf('야식') >= 0 || it.title.indexOf('짐 정리') >= 0)){
+      if(it.memo === QD_D3_NIGHT_MEMO_V22 || it.memo === QD_D3_NIGHT_OLD_MEMO){ it.memo = QD_D3_NIGHT_MEMO; changed = true; }
+    }
+    if(it.date === D1 && (it.title.indexOf('새해맞이') >= 0 || (it.memo && it.memo.indexOf('호텔 콕') >= 0))){
+      if(it.memo === QD_D1_NEWYEAR_MEMO_V29){ it.memo = QD_D1_NEWYEAR_MEMO; changed = true; }
+    }
+  }
+  if(Array.isArray(trip.checklist)){
+    var hasCheck = false;
+    for(i = 0; i < trip.checklist.length; i++){
+      it = trip.checklist[i];
+      if(it && it.label && (it.label.indexOf('觅果记') >= 0 || it.label.indexOf('메이투안') >= 0)){ hasCheck = true; break; }
+    }
+    if(!hasCheck){
+      trip.checklist.push({id:uid(), cat:'기타', label:QD_V31_CHECK, done:false});
+      changed = true;
+    }
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요');
   }
   return changed;
 }
@@ -3715,7 +3768,8 @@ function handleAction(act, el){
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
         var qv29 = patchQingdaoV29(true);
         var qv30 = patchQingdaoV30(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); }catch(e){}
+        var qv31 = patchQingdaoV31(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3736,7 +3790,8 @@ function handleAction(act, el){
               : (qbreakfast ? '3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!'
               : (qv29 ? '1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!'
               : (qv30 ? '1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))));
+              : (qv31 ? '과일 배달 觅果记(메이투안) 메모를 넣었어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))))));
       }
       break;
     }
@@ -4022,6 +4077,11 @@ try{
     if(patchQingdaoV30(true)) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요');
     localStorage.setItem(QD_V30_KEY, '1');
   }
+  /* v31: 메이투안 과일 배달 觅果记 안내(야식·호텔 배달 메모·준비물)도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V31_KEY)){
+    if(patchQingdaoV31(true)) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요');
+    localStorage.setItem(QD_V31_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4070,7 +4130,8 @@ function clearPresetQuery(){
         var qbreakfast = patchQingdaoBreakfastYuyuan(true);
         var qv29 = patchQingdaoV29(true);
         var qv30 = patchQingdaoV30(true);
-        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); }catch(e){}
+        var qv31 = patchQingdaoV31(true);
+        try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -4090,6 +4151,7 @@ function clearPresetQuery(){
         else if(qbreakfast) toast('3일차 아침 찬가팔보죽에 裕源大厦店 주소·요우티아오 메모를 넣었어요!');
         else if(qv29) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!');
         else if(qv30) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!');
+        else if(qv31) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
