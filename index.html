@@ -735,6 +735,25 @@ var QD_D3_NIGHT_MEMO = '마사지 후 출출하면 메이투안 배달/편의점
 var QD_D3_NIGHT_OLD_TITLE = '짐 정리 & 취침';
 var QD_D3_NIGHT_OLD_MEMO = '내일 06:30 체크아웃 · 여권·보조배터리는 기내 가방에';
 
+/* v32: 2026-12-27 환전·충전 완료 — 우리은행 현금 CNY 200 + 트래블월렛 CNY 1,500 = 총 1,700위안
+   - 우리은행: 41,090원 · 적용환율 205.45원 · 우대 1,002원(50% 우대) · 수령예정일 2026-12-31
+     · 인천공항 제2여객터미널(T2) 1층 도착층 7번 출입구 인근 우리은행 환전소(24시간 운영 · 비대면 수령 가능)
+     · 출국 심사 전 1층에서 여권 제시 후 수령 · 3층 환전소는 06:00 오픈 · 면세구역(250번 게이트)은 비대면 수령 불가
+   - 트래블월렛: 초기 1,000 + 추가 500 = CNY 1,500 · 앱 안에서 위챗페이(Weixin Pay) 수수료 무료 QR 결제 바로 활성화 가능
+   - 확정 예약 4건 현장 잔금 합계 623위안(일캐럿 138 + 리사 잔금 149 + 영족당 198 + 미야 잔금 138) → 잔여 1,077위안 여유
+   · 출처: 12/27 아라님이 보낸 캡처(우리은행 환전 완료 2장, 트래블월렛 충전·위챗페이 3장) — 계좌번호는 공개 저장소라 넣지 않는다 */
+var QD_V32_KEY = 'travel-planner-qingdao-v32';
+var QD_V32_EXCHANGE_CHECK = 'CNY 200 우리은행 환전 완료 · T2 1층 7번 수령';
+var QD_V32_WALLET_CHECK = '트래블월렛 CNY 1,500 충전 완료 · 위챗페이 QR 지원';
+var QD_V32_OLD_EXCHANGE_CHECK = '위안화 환전·트래블로그 충전';
+var QD_D1_AIRPORT_OLD_MEMO = '체크인 카운터·면세점 · 아침 식사';
+var QD_D1_AIRPORT_MEMO = '체크인 카운터·면세점 · 아침 식사\n'+
+  '우리은행 환전 200위안 수령 — T2(제2여객터미널) 1층 도착층 7번 출입구 인근 우리은행 환전소(24시간·비대면 수령 가능) · 출국 심사 전 여권 제시 (3층 환전소는 06:00 오픈 · 면세구역 250번 게이트는 비대면 수령 불가)\n'+
+  '환전·충전 완료 — 현금 200위안(우리은행 · 41,090원 · 적용환율 205.45원 · 50% 우대) + 트래블월렛 1,500위안 = 총 1,700위안 · 트래블월렛 앱에서 위챗페이(Weixin Pay) QR 결제 활성화(수수료 무료)\n'+
+  '현장 잔금 4건 623위안(일캐럿 138 · 리사 잔금 149 · 영족당 198 · 미야 잔금 138) 빼면 잔여 1,077위안 여유';
+var QD_TRIP_NOTE_OLD = '혼자 힐링 · 진에어 LJ0841/LJ0842 · 홀리데이 인 칭다오 시티 센터 3박';
+var QD_TRIP_NOTE = QD_TRIP_NOTE_OLD + '\n환전: 현금 200위안 + 트래블월렛 1,500위안 = 총 1,700위안';
+
 /* v23: 1일차(12/31) 점심 루위 확정 메모 정리 · 저녁 선가어수교 → 와이포지아(外婆家 완샹청점)
    · 炉鱼(LUYU) · 外婆家(万象城店): 완샹청 5층 · 좌표는 MIXC(36.0668, 120.3724) */
 var QD_D1_MEALS_KEY = 'travel-planner-qingdao-day1-meals';
@@ -959,13 +978,13 @@ function qingdaoTrip(){
     title: '칭다오 3박 4일 힐링',
     startDate: '2026-12-31',
     endDate: '2027-01-03',
-    note: '혼자 힐링 · 진에어 LJ0841/LJ0842 · 홀리데이 인 칭다오 시티 센터 3박',
+    note: QD_TRIP_NOTE,
     defaultCurrency: 'CNY',
     dayWeather: Object.assign({}, QD_WEATHER),
     items: [
       /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 영족당 마사지 → 호텔 콕 새해맞이 (v27·v29 — 레이저쇼·요트 야경은 3일차로, 드론쇼는 패스) */
       item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
-      item('2026-12-31','05:00','인천공항 T2 도착','move','체크인 카운터·면세점 · 아침 식사',ICN2[0],ICN2[1]),
+      item('2026-12-31','05:00','인천공항 T2 도착','move',QD_D1_AIRPORT_MEMO,ICN2[0],ICN2[1]),
       item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
       item('2026-12-31','08:15','칭다오 교동공항(T1) 도착','flight','입국수속 후 디디추싱으로 호텔 이동 (약 45~50분 · 100~130위안)',TAO1[0],TAO1[1]),
       item('2026-12-31','09:30','호텔 짐 보관','stay','홀리데이 인 칭다오 시티 센터 · 체크인은 14:00부터, 프런트에 짐 맡기고 출발',HOTEL[0],HOTEL[1]),
@@ -1043,7 +1062,8 @@ function qingdaoTrip(){
       ck('서류','여행자보험',false),
       ck('결제·금융','알리페이 카드 연동',false),
       ck('결제·금융','위챗페이 카드 연동',false),
-      ck('결제·금융','위안화 환전·트래블로그 충전',false),
+      ck('결제·금융',QD_V32_EXCHANGE_CHECK,true),
+      ck('결제·금융',QD_V32_WALLET_CHECK,true),
       ck('결제·금융',QD_BUS_CHECK,false),
       ck('전자기기','중국 eSIM',false),
       ck('전자기기','보조배터리 (기내 반입)',false),
@@ -2377,6 +2397,78 @@ function patchQingdaoV31(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요');
+  }
+  return changed;
+}
+
+/* 이미 저장된 칭다오 여행에 v32 환전·충전 완료(2026-12-27)를 반영한다
+   - 1일차(12/31) 05:00 '인천공항 T2 도착' 메모에 우리은행 200위안 환전 수령 안내(T2 1층 도착층 7번 출입구 인근·24시간·출국 심사 전 여권 제시)와 환전 요약 줄 추가
+   - 준비물 '결제·금융'의 옛 '위안화 환전·트래블로그 충전' 항목 → 'CNY 200 우리은행 환전 완료 · T2 1층 7번 수령'(완료 체크)
+   - '트래블월렛 CNY 1,500 충전 완료 · 위챗페이 QR 지원' 항목이 없으면 '결제·금융'에 추가(완료 체크)
+   - 여행 메모(trip.note)에 '환전: 현금 200위안 + 트래블월렛 1,500위안 = 총 1,700위안' 한 줄 추가
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등)
+   - 사용자가 직접 고친 메모·다른 준비물 체크 상태는 건드리지 않는다 */
+function patchQingdaoV32(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var D1 = '2026-12-31';
+  var i, it;
+  if(Array.isArray(trip.items)){
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== D1 || !it.title) continue;
+      if(it.time === '05:00' && it.title.indexOf('인천공항 T2') >= 0){
+        if(it.memo === QD_D1_AIRPORT_OLD_MEMO){ it.memo = QD_D1_AIRPORT_MEMO; changed = true; }
+        break;
+      }
+    }
+  }
+  if(Array.isArray(trip.checklist)){
+    var oldExchange = null, hasOur = false, hasWallet = false;
+    for(i = 0; i < trip.checklist.length; i++){
+      it = trip.checklist[i];
+      if(!it || !it.label) continue;
+      if(it.label === QD_V32_OLD_EXCHANGE_CHECK) oldExchange = it;
+      if(it.label.indexOf('우리은행') >= 0) hasOur = true;
+      if(it.label.indexOf('트래블월렛') >= 0) hasWallet = true;
+    }
+    if(oldExchange){
+      oldExchange.label = QD_V32_EXCHANGE_CHECK;
+      if(!oldExchange.done){ oldExchange.done = true; }
+      hasOur = true;
+      changed = true;
+    }
+    if(!hasOur){
+      var hasExchangeKey = false;
+      for(i = 0; i < trip.checklist.length; i++){
+        it = trip.checklist[i];
+        if(it && it.label && it.label.indexOf('환전') >= 0){ hasExchangeKey = true; break; }
+      }
+      if(!hasExchangeKey){
+        trip.checklist.push({id:uid(), cat:'결제·금융', label:QD_V32_EXCHANGE_CHECK, done:true});
+        changed = true;
+      }
+    }
+    if(!hasWallet){
+      var hasWalletKey = false;
+      for(i = 0; i < trip.checklist.length; i++){
+        it = trip.checklist[i];
+        if(it && it.label && (it.label.indexOf('트래블월렛') >= 0 || it.label.indexOf('1,500') >= 0)){ hasWalletKey = true; break; }
+      }
+      if(!hasWalletKey){
+        trip.checklist.push({id:uid(), cat:'결제·금융', label:QD_V32_WALLET_CHECK, done:true});
+        changed = true;
+      }
+    }
+  }
+  if(typeof trip.note === 'string' && trip.note.indexOf('1,700위안') < 0 && trip.note === QD_TRIP_NOTE_OLD){
+    trip.note = QD_TRIP_NOTE;
+    changed = true;
+  }
+  if(changed){
+    saveState();
+    if(!quiet) toast('환전 200위안 수령·트래블월렛 1,500위안 충전 완료를 반영했어요');
   }
   return changed;
 }
@@ -3770,6 +3862,8 @@ function handleAction(act, el){
         var qv30 = patchQingdaoV30(true);
         var qv31 = patchQingdaoV31(true);
         try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
+        var qv32 = patchQingdaoV32(true);
+        try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3791,7 +3885,8 @@ function handleAction(act, el){
               : (qv29 ? '1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!'
               : (qv30 ? '1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!'
               : (qv31 ? '과일 배달 觅果记(메이투안) 메모를 넣었어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))))));
+              : (qv32 ? '환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))))));
       }
       break;
     }
@@ -4082,6 +4177,11 @@ try{
     if(patchQingdaoV31(true)) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요');
     localStorage.setItem(QD_V31_KEY, '1');
   }
+  /* v32: 환전·충전 완료(우리은행 200위안 + 트래블월렛 1,500위안) 안내도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V32_KEY)){
+    if(patchQingdaoV32(true)) toast('환전 200위안 수령·트래블월렛 1,500위안 충전 완료를 반영했어요');
+    localStorage.setItem(QD_V32_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4132,6 +4232,8 @@ function clearPresetQuery(){
         var qv30 = patchQingdaoV30(true);
         var qv31 = patchQingdaoV31(true);
         try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
+        var qv32 = patchQingdaoV32(true);
+        try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -4152,6 +4254,7 @@ function clearPresetQuery(){
         else if(qv29) toast('1일차 호텔 콕 새해맞이와 2일차 은어항 소품샵(팔대관 패스)을 반영했어요!');
         else if(qv30) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!');
         else if(qv31) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요!');
+        else if(qv32) toast('환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
