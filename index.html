@@ -923,6 +923,22 @@ var QD_SPA_OTHER_CHECK = '무씨진공부 9호점 예약';
 var QD_SPA_OLD_D3_MEMO = '盈足堂 (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
 var QD_SPA_D3_MEMO = '盈足堂·足疗·SPA(万象城店) (海门路57号)\n대안: 구적족도(鸥迪足道 闽江路店) 90분 179위안 · 11:00~23:30';
 
+/* v33: 1일차 영족당 예약 확정 — 2026-12-29 19:44~19:45 따종디엔핑 채팅('好的'·'可以'·'好的') 답장 완료
+   · 12/31 20:40 · 1인 · 발+머리+등 90분 198위안 · 여자 관리사(女技师) 지정 · 현장 결제 (사전 결제 없음)
+   · 2일차(1/1) localStorage에 남은 '14:30 칭다오 맥주박물관' 잔재 제거 + 확정 동선 복구
+   (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다) */
+var QD_V33_KEY = 'travel-planner-qingdao-v33';
+var QD_SPA_V33_TITLE = '영족당 마사지 (예약 확정)';
+var QD_SPA_V33_MEMO = '盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편, 완샹청 도보 5분) · 11:00~익일 01:00 · 프라이빗 룸 13개\n'+
+  '예약 확정 (12/29 따종디엔핑 채팅) — 12/31 20:40 · 1인 · 발+머리+등 90분 198위안 (약 3.8만 원)\n'+
+  '여자 관리사(女技师) 지정 · 현장 결제 (사전 결제 없음 · 쿠폰 구매 불필요)\n'+
+  '압 조절: 아플 땐 "请轻一点(칭 칭 이디엔)" · 90분 후 22:10 종료 → 택시로 호텔 직행';
+var QD_SPA_V33_OTHER_MEMO = '예약 확정 (12/29 따종디엔핑 채팅) · 2026-12-31 20:40 · 1인\n'+
+  '발+머리+등 90분 198위안 (약 3.8만 원) · 여자 관리사(女技师) 지정 · 현장 결제 (사전 결제 없음)\n'+
+  '盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편) · 11:00~익일 01:00 · 프라이빗 룸 13개\n'+
+  '압 조절: 아플 땐 "请轻一点(칭 칭 이디엔)"';
+var QD_SPA_V33_CHECK = '영족당 예약 확정 (12/31 20:40 · 여자 관리사 · 현장 결제)';
+
 /* 1일차 리사메이크업(LISA MAKEUP 青岛店) 예약 확정(2026-12-18 위챗 답변) — 12/31 16:00 · 1인
    · 예약금 50위안 알리페이 결제 완료 · 잔금 현장 결제 · 새 주소 中铁中心大厦C座 1110室
    (공개 저장소이므로 예약자 이름·연락처는 넣지 않는다)
@@ -994,7 +1010,7 @@ function qingdaoTrip(){
       item('2026-12-31','16:00',QD_MAKEUP_TITLE,'etc',QD_MAKEUP_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
       item('2026-12-31','18:00',QD_D1_DINNER_TITLE,'food',QD_D1_DINNER_MEMO,MIXC[0],MIXC[1]),
       item('2026-12-31','19:15',QD_D1_AEON_TITLE,'sight',QD_D1_AEON_MEMO,QD_D1_AEON_LAT,QD_D1_AEON_LNG),
-      item('2026-12-31','20:40',QD_SPA_TITLE,'spa',QD_SPA_MEMO,36.0650,120.3718),
+      item('2026-12-31','20:40',QD_SPA_V33_TITLE,'spa',QD_SPA_V33_MEMO,36.0650,120.3718),
       item('2026-12-31','22:20',QD_D1_NEWYEAR_TITLE,'stay',QD_D1_NEWYEAR_MEMO,HOTEL[0],HOTEL[1]),
 
       /* Day 2 · 1/1(금) 새해 구시가지 인생샷 · 야시장 (07:30 아침 → 08:10~10:10 운동+샤워 → 11:00 미야 메이크업 → 13:00 구시가지 → 14:50 천주교당·은어항 → 15:35 소어산 → 16:25 대학로 · v29 팔대관 패스) */
@@ -1049,7 +1065,7 @@ function qingdaoTrip(){
       {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'',
        memo:QD_MAKEUP_OTHER_MEMO},
       {id:uid(), name:QD_SPA_OTHER_NAME, date:'2026-12-31', time:'20:40', ref:'',
-       memo:QD_SPA_OTHER_MEMO},
+       memo:QD_SPA_V33_OTHER_MEMO},
       {id:uid(), name:QD_MIYA_OTHER_NAME, date:'2027-01-01', time:'11:00', ref:'',
        memo:QD_MIYA_OTHER_MEMO},
       {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
@@ -1079,7 +1095,7 @@ function qingdaoTrip(){
       ck('건강','마스크',false),
       ck('기타',QD_NAIL_CHECK,true),
       ck('기타',QD_MAKEUP_CHECK,false),
-      ck('기타',QD_SPA_CHECK,false),
+      ck('기타',QD_SPA_V33_CHECK,true),
       ck('기타',QD_SPA_OTHER_CHECK,false),
       ck('기타','번역 앱(파파고)·따종디엔핑 설치',false),
       ck('기타',QD_V31_CHECK,false)
@@ -2469,6 +2485,135 @@ function patchQingdaoV32(quiet){
   if(changed){
     saveState();
     if(!quiet) toast('환전 200위안 수령·트래블월렛 1,500위안 충전 완료를 반영했어요');
+  }
+  return changed;
+}
+
+/* v33 (2026-12-29): 1일차 영족당 예약 확정 + 2일차 맥주박물관 잔재 정리
+   ① 1일차 20:40 영족당 일정·예약 카드·준비물 → 예약 확정(12/29) · 발+머리+등 90분 198위안 · 여자 관리사(女技师) 지정 · 현장 결제
+   ② 왜 옛 기기에 '14:30 칭다오 맥주박물관'이 남았나:
+      · v13 patchQingdaoBeerMuseum()은 confirm() 확인창을 눌러야만 바꾸고, 앱 시작(boot) 자동 패치 블록이 아닌
+        '칭다오 일정 추가'·프리셋 링크 재진입 경로에서만 호출됐다 → 홈 화면 아이콘으로 앱만 열면 실행되지 않음
+      · v20·v29 패치는 제목 '팔대관'이나 '八大关'만 지워서, 제목이 '칭다오 맥주박물관'인 원래 항목은 조건에 걸리지 않음
+        (v20 재정렬 QD_ORDER에도 '맥주박물관'이 없어 16:25 대학로와 17:15 무예슬거 사이 제자리에 남았음)
+      → 2일차에서 맥주박물관(맥주박물관/啤酒博物馆/青岛啤酒博物馆) 항목을 지우고,
+        확정 동선(07:30 아침 → 14:05 잔교 → 14:50 천주교당·은어항 소품샵 → 15:35 소어산 → 16:25 대학로 → 17:15 무예슬거)을
+        빠짐없이 맞춘 뒤 시간순으로 다시 늘어놓는다
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등) */
+function patchQingdaoV33(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false;
+  var D1 = '2026-12-31', D2 = '2027-01-01';
+  var i, it, o, c;
+
+  // ① 1일차 영족당 예약 확정
+  if(Array.isArray(trip.items)){
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== D1) continue;
+      if((it.title && it.title.indexOf('영족당') >= 0) || (it.memo && it.memo.indexOf('盈足堂') >= 0)){
+        if(it.title === QD_SPA_OLD_TITLE || it.title === QD_SPA_TITLE || (it.title && it.title.indexOf('예약 예정') >= 0)){
+          it.title = QD_SPA_V33_TITLE;
+          changed = true;
+        }
+        if(!it.memo || it.memo === QD_SPA_OLD_MEMO || it.memo === QD_SPA_MEMO){
+          it.memo = QD_SPA_V33_MEMO;
+          changed = true;
+        }
+        break;
+      }
+    }
+  }
+  if(Array.isArray(trip.others)){
+    for(i = 0; i < trip.others.length; i++){
+      o = trip.others[i];
+      if(o && o.name && o.name.indexOf('영족당') >= 0){
+        if(!o.memo || o.memo === QD_SPA_OLD_OTHER_MEMO || o.memo === QD_SPA_OTHER_MEMO){
+          o.memo = QD_SPA_V33_OTHER_MEMO;
+          changed = true;
+        }
+        break;
+      }
+    }
+  }
+  if(Array.isArray(trip.checklist)){
+    for(i = 0; i < trip.checklist.length; i++){
+      c = trip.checklist[i];
+      if(c && c.label && (c.label === QD_SPA_OLD_CHECK || c.label === QD_SPA_CHECK || c.label === QD_SPA_V33_CHECK)){
+        if(c.label !== QD_SPA_V33_CHECK){ c.label = QD_SPA_V33_CHECK; changed = true; }
+        if(!c.done){ c.done = true; changed = true; }
+        break;
+      }
+    }
+  }
+
+  // ② 2일차 맥주박물관 잔재 제거 + 확정 동선 보강
+  if(Array.isArray(trip.items)){
+    for(i = trip.items.length - 1; i >= 0; i--){
+      it = trip.items[i];
+      if(!it) continue;
+      var tt = it.title || '', mm = it.memo || '';
+      if(tt.indexOf('맥주박물관') >= 0 || tt.indexOf('啤酒博物馆') >= 0 || mm.indexOf('青岛啤酒博物馆') >= 0){
+        trip.items.splice(i, 1);
+        changed = true;
+      }
+    }
+
+    // 확정 동선 앵커 — 없으면 채워 넣고, 있으면 확정 시간·제목·메모·좌표로 맞춘다
+    var anchors = [
+      {key:'지엔빙', time:'07:30', title:'아침 · 지엔빙 & 또우장', category:'food', memo:QD_D2_BREAKFAST_MEMO, lat:36.064361, lng:120.376525},
+      {key:'잔교', time:'14:05', title:'잔교', category:'sight', memo:QD_D2_ZHANQIAO_MEMO, lat:36.06064, lng:120.31461},
+      {key:'천주교당', time:'14:50', title:QD_D2_CHURCH_V29_TITLE, category:'sight', memo:QD_D2_CHURCH_V29_MEMO, lat:36.06801, lng:120.31565},
+      {key:'소어산', time:'15:35', title:'소어산 공원 · 란차오거 전망대', category:'sight', memo:QD_SOYESHAN_V29_MEMO, lat:36.05867, lng:120.33128},
+      {key:'대학로', time:'16:25', title:'대학로 카페거리 · 인생샷 산책', category:'sight', memo:QD_D2_DAXUELU_MEMO, lat:36.0624, lng:120.3272},
+      {key:'무예슬거', time:'17:15', title:'무예슬거 양꼬치 저녁', category:'food', memo:QD_WUYE_MEMO, lat:36.08479, lng:120.35695}
+    ];
+    for(var a = 0; a < anchors.length; a++){
+      var sp = anchors[a], found = null;
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(it && it.date === D2 && it.title && it.title.indexOf(sp.key) >= 0){ found = it; break; }
+      }
+      if(found){
+        if(found.time !== sp.time){ found.time = sp.time; changed = true; }
+        if(found.title !== sp.title){ found.title = sp.title; changed = true; }
+        if(found.memo !== sp.memo){ found.memo = sp.memo; changed = true; }
+        if(found.lat !== sp.lat || found.lng !== sp.lng){ found.lat = sp.lat; found.lng = sp.lng; changed = true; }
+        if(found.category !== sp.category){ found.category = sp.category; changed = true; }
+      } else {
+        trip.items.push({id:uid(), date:D2, time:sp.time, title:sp.title, category:sp.category,
+                         memo:sp.memo, lat:sp.lat, lng:sp.lng});
+        changed = true;
+      }
+    }
+
+    // 2일차 프리셋 항목을 시간순으로 다시 늘어놓는다 (사용자가 따로 넣은 일정은 있던 자리 그대로)
+    var QD_ORDER33 = ['지엔빙','피트니스','미야','완허춘','민국해해선교자루','춘허러우','잔교','천주교당','소어산','대학로','무예슬거','타이동','무씨진공부'];
+    function qdRank33(title){
+      if(!title) return -1;
+      for(var r = 0; r < QD_ORDER33.length; r++){ if(title.indexOf(QD_ORDER33[r]) >= 0) return r; }
+      return -1;
+    }
+    var slots = [], matched = [];
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(it && it.date === D2 && qdRank33(it.title) >= 0){ slots.push(i); matched.push(it); }
+    }
+    matched.sort(function(a, b){ return qdRank33(a.title) - qdRank33(b.title); });
+    var orderChanged = false;
+    for(i = 0; i < slots.length; i++){
+      if(trip.items[slots[i]] !== matched[i]){ orderChanged = true; break; }
+    }
+    if(orderChanged){
+      for(i = 0; i < slots.length; i++) trip.items[slots[i]] = matched[i];
+      changed = true;
+    }
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요');
   }
   return changed;
 }
@@ -3864,6 +4009,8 @@ function handleAction(act, el){
         try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
         var qv32 = patchQingdaoV32(true);
         try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
+        var qv33 = patchQingdaoV33(true);
+        try{ localStorage.setItem(QD_V33_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -3886,7 +4033,8 @@ function handleAction(act, el){
               : (qv30 ? '1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!'
               : (qv31 ? '과일 배달 觅果记(메이투안) 메모를 넣었어요!'
               : (qv32 ? '환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))))));
+              : (qv33 ? '영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))))))));
       }
       break;
     }
@@ -4182,6 +4330,11 @@ try{
     if(patchQingdaoV32(true)) toast('환전 200위안 수령·트래블월렛 1,500위안 충전 완료를 반영했어요');
     localStorage.setItem(QD_V32_KEY, '1');
   }
+  /* v33: 영족당 예약 확정(12/29)·2일차 맥주박물관 잔재 정리도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V33_KEY)){
+    if(patchQingdaoV33(true)) toast('영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요');
+    localStorage.setItem(QD_V33_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4234,6 +4387,8 @@ function clearPresetQuery(){
         try{ localStorage.setItem(QD_WORKOUT_KEY, '1'); localStorage.setItem(QD_NAIL_KEY, '1'); localStorage.setItem(QD_SPA_KEY, '1'); localStorage.setItem(QD_MAKEUP_KEY, '1'); localStorage.setItem(QD_BUS_KEY, '1'); localStorage.setItem(QD_MIYA_KEY, '1'); localStorage.setItem(QD_HAIDILAO_KEY, '1'); localStorage.setItem(QD_D3_KEY, '1'); localStorage.setItem(QD_D1_MEALS_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V24_KEY, '1'); localStorage.setItem(QD_D2_LUNCH_V25_KEY, '1'); localStorage.setItem(QD_MART_KEY, '1'); localStorage.setItem(QD_LASER_KEY, '1'); localStorage.setItem(QD_WEATHER_KEY, '1'); localStorage.setItem(QD_D3_BREAKFAST_KEY, '1'); localStorage.setItem(QD_V29_KEY, '1'); localStorage.setItem(QD_V30_KEY, '1'); localStorage.setItem(QD_V31_KEY, '1'); }catch(e){}
         var qv32 = patchQingdaoV32(true);
         try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
+        var qv33 = patchQingdaoV33(true);
+        try{ localStorage.setItem(QD_V33_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -4255,6 +4410,7 @@ function clearPresetQuery(){
         else if(qv30) toast('1일차 이온몰에 薛记炒货 구운 고구마 스틱을 넣었어요!');
         else if(qv31) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요!');
         else if(qv32) toast('환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!');
+        else if(qv33) toast('영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
