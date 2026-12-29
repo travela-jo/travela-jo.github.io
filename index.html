@@ -2618,6 +2618,133 @@ function patchQingdaoV33(quiet){
   return changed;
 }
 
+/* v34 (2026-12-29): 구버전 localStorage 잔여 3건 정리 — v33 라이브 검증 뒤 발견
+   ① 3일차(1/2) 08:00 '아침 · 찬가팔보죽 (裕源大厦店)'
+      · v12 프리셋 추가분이 기기 localStorage에 반영된 적이 없어 항목 자체가 없음
+      → 없으면 현재 프리셋(qingdaoTrip())의 08:00 항목을 시간순 제자리에 넣고,
+        있으면 프리셋의 시간·제목·메모·좌표·카테고리로 맞춘다
+   ② 3일차(1/2) 09:00 옛 제목 '호텔 피트니스 & 아침'
+      · v15 patchQingdaoMorningWorkout()의 3일차 조건이 '호텔 피트니스' 또는 '호텔 피트니스 & 샤워 (2시간)'만 매칭해 놓침
+      → 현재 프리셋의 09:00 제목·메모로 맞춘다
+   ③ 1일차(12/31) 10:30 루위 점심 메모
+      · v23 patchQingdaoDay1Meals()가 外婆家 줄이 있는 메모만 바꿔 v11·v12 원문 메모가 그대로 남음
+      → 구버전 메모(v11·v12)면 현재 프리셋 메모로 맞춘다
+   - 다른 일정·영족당 v33 확정 정보·2일차 확정 동선·날씨·가계부·준비물은 건드리지 않는다
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등) */
+var QD_V34_KEY = 'travel-planner-qingdao-v34';
+var QD_D1_LUNCH_OLD_MEMO_V11 = '炉鱼(LUYU) 마늘 농어찜 소자 약 2.8만 원 · 헤이티(HEYTEA) 망고/포도 티 · 완샹청 5층';
+var QD_D1_LUNCH_OLD_MEMO_V12 = QD_D1_LUNCH_OLD_MEMO_V11 + '\n바로 옆 外婆家(와이포지아) 완샹청점: 마파두부 9.9위안+공깃밥 3위안';
+function patchQingdaoV34(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip || !Array.isArray(trip.items)) return false;
+  var changed = false;
+  var D1 = '2026-12-31', D3 = '2027-01-02';
+  var i, it;
+  var preset = qingdaoTrip();
+  var presetItems = (preset && Array.isArray(preset.items)) ? preset.items : [];
+
+  // ① 3일차 08:00 아침 찬가팔보죽 — 없으면 프리셋 항목을 넣고, 있으면 프리셋 값으로 정규화
+  var presetBreakfast = null, presetWorkout = null;
+  for(i = 0; i < presetItems.length; i++){
+    it = presetItems[i];
+    if(!it || it.date !== D3) continue;
+    if(!presetBreakfast && it.time === '08:00' && it.title && it.title.indexOf('찬가팔보죽') >= 0) presetBreakfast = it;
+    if(!presetWorkout && it.time === '09:00' && it.title && it.title.indexOf('피트니스') >= 0) presetWorkout = it;
+  }
+  if(presetBreakfast){
+    var foundB = null;
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== D3) continue;
+      if((it.title && it.title.indexOf('찬가팔보죽') >= 0) || (it.memo && it.memo.indexOf('赞稼八宝粥') >= 0)){ foundB = it; break; }
+    }
+    if(foundB){
+      if(foundB.time !== presetBreakfast.time){ foundB.time = presetBreakfast.time; changed = true; }
+      if(foundB.title !== presetBreakfast.title){ foundB.title = presetBreakfast.title; changed = true; }
+      if(foundB.memo !== presetBreakfast.memo){ foundB.memo = presetBreakfast.memo; changed = true; }
+      if(foundB.lat !== presetBreakfast.lat){ foundB.lat = presetBreakfast.lat; changed = true; }
+      if(foundB.lng !== presetBreakfast.lng){ foundB.lng = presetBreakfast.lng; changed = true; }
+      if(foundB.category !== presetBreakfast.category){ foundB.category = presetBreakfast.category; changed = true; }
+    } else {
+      // 시간순 제자리: 3일차에서 08:00보다 늦은 첫 일정 앞에 넣는다(없으면 3일차 마지막 뒤)
+      var insAt = -1;
+      for(i = 0; i < trip.items.length; i++){
+        it = trip.items[i];
+        if(it && it.date === D3 && it.time && it.time > presetBreakfast.time){ insAt = i; break; }
+      }
+      if(insAt < 0){
+        for(i = 0; i < trip.items.length; i++){
+          it = trip.items[i];
+          if(it && it.date === D3) insAt = i + 1;
+        }
+      }
+      if(insAt < 0) insAt = trip.items.length;
+      trip.items.splice(insAt, 0, {id:uid(), date:presetBreakfast.date, time:presetBreakfast.time,
+        title:presetBreakfast.title, category:presetBreakfast.category, memo:presetBreakfast.memo,
+        lat:presetBreakfast.lat, lng:presetBreakfast.lng});
+      changed = true;
+    }
+  }
+
+  // ② 3일차 09:00 옛 제목 '호텔 피트니스 & 아침' → 프리셋 제목·메모로 정규화
+  if(presetWorkout){
+    for(i = 0; i < trip.items.length; i++){
+      it = trip.items[i];
+      if(!it || it.date !== D3) continue;
+      if(it.time === '09:00' && it.title && it.title.indexOf('피트니스') >= 0){
+        if(it.title !== presetWorkout.title){ it.title = presetWorkout.title; changed = true; }
+        if(it.memo !== presetWorkout.memo){ it.memo = presetWorkout.memo; changed = true; }
+        break;
+      }
+    }
+  }
+
+  // ③ 1일차 10:30 루위 점심 — 구버전 메모(v11·v12)면 현재 프리셋 메모로 정규화
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || it.date !== D1) continue;
+    if(it.time === '10:30' && it.title && it.title.indexOf('루위') >= 0){
+      if(it.memo === QD_D1_LUNCH_OLD_MEMO_V11 || it.memo === QD_D1_LUNCH_OLD_MEMO_V12){
+        it.memo = QD_D1_LUNCH_MEMO;
+        changed = true;
+      }
+      break;
+    }
+  }
+
+  // 3일차 프리셋 항목은 시간순 정렬 유지 (사용자가 따로 넣은 일정은 있던 자리 그대로)
+  var D3_ORDER = ['찬가팔보죽','피트니스','완샹청','따룬파','하이디라오','허마선생','5·4광장','마지막 전신','가벼운 야식'];
+  function qdRank34(title){
+    if(!title) return -1;
+    for(var r = 0; r < D3_ORDER.length; r++){ if(title.indexOf(D3_ORDER[r]) >= 0) return r; }
+    return -1;
+  }
+  var slots = [], matched = [];
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it && it.date === D3 && qdRank34(it.title) >= 0){ slots.push(i); matched.push(it); }
+  }
+  matched.sort(function(a, b){
+    var ta = a.time || '', tb = b.time || '';
+    if(ta !== tb) return ta < tb ? -1 : 1;
+    return qdRank34(a.title) - qdRank34(b.title);
+  });
+  var orderChanged = false;
+  for(i = 0; i < slots.length; i++){
+    if(trip.items[slots[i]] !== matched[i]){ orderChanged = true; break; }
+  }
+  if(orderChanged){
+    for(i = 0; i < slots.length; i++) trip.items[slots[i]] = matched[i];
+    changed = true;
+  }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('3일차 아침 찬가팔보죽·호텔 피트니스·1일차 루위 점심 메모를 최신으로 정리했어요');
+  }
+  return changed;
+}
+
 /* =======================================================================
    공통 헬퍼
    ======================================================================= */
@@ -4011,6 +4138,8 @@ function handleAction(act, el){
         try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
         var qv33 = patchQingdaoV33(true);
         try{ localStorage.setItem(QD_V33_KEY, '1'); }catch(e){}
+        var qv34 = patchQingdaoV34(true);
+        try{ localStorage.setItem(QD_V34_KEY, '1'); }catch(e){}
         closeModal(); render();
         toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
@@ -4034,7 +4163,8 @@ function handleAction(act, el){
               : (qv31 ? '과일 배달 觅果记(메이투안) 메모를 넣었어요!'
               : (qv32 ? '환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!'
               : (qv33 ? '영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))))))));
+              : (qv34 ? '3일차 아침 찬가팔보죽·호텔 피트니스·1일차 루위 점심 메모를 최신으로 정리했어요!'
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))))))));
       }
       break;
     }
@@ -4335,6 +4465,11 @@ try{
     if(patchQingdaoV33(true)) toast('영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요');
     localStorage.setItem(QD_V33_KEY, '1');
   }
+  /* v34: 3일차 아침 찬가팔보죽 누락·09:00 옛 피트니스 제목·1일차 루위 점심 구버전 메모 정리도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V34_KEY)){
+    if(patchQingdaoV34(true)) toast('3일차 아침 찬가팔보죽·호텔 피트니스·1일차 루위 점심 메모를 최신으로 정리했어요');
+    localStorage.setItem(QD_V34_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4389,6 +4524,8 @@ function clearPresetQuery(){
         try{ localStorage.setItem(QD_V32_KEY, '1'); }catch(e){}
         var qv33 = patchQingdaoV33(true);
         try{ localStorage.setItem(QD_V33_KEY, '1'); }catch(e){}
+        var qv34 = patchQingdaoV34(true);
+        try{ localStorage.setItem(QD_V34_KEY, '1'); }catch(e){}
         if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
@@ -4411,6 +4548,7 @@ function clearPresetQuery(){
         else if(qv31) toast('과일 배달 觅果记(메이투안) 메모를 넣었어요!');
         else if(qv32) toast('환전 200위안·트래블월렛 1,500위안 충전 완료를 반영했어요!');
         else if(qv33) toast('영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요!');
+        else if(qv34) toast('3일차 아침 찬가팔보죽·호텔 피트니스·1일차 루위 점심 메모를 최신으로 정리했어요!');
         else toast('이미 추가된 칭다오 여행으로 이동했어요');
       }
       clearPresetQuery();
