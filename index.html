@@ -719,7 +719,7 @@ var QD_WEATHER_KEY = 'travel-planner-qingdao-weather';
 var QD_WEATHER = {
   '2026-12-31': '🌨 -4~6°C (오전 비·눈, 오후 강풍)',
   '2027-01-01': '☀️ -6~-1°C',
-  '2027-01-02': '☀️ -3~3°C',
+  '2027-01-02': '☀️ -2~2°C (저녁 바람 4km/h)',
   '2027-01-03': '☀️ -1~6°C'
 };
 var QD_D3_NIGHT_TITLE = '가벼운 야식(선택) & 짐 정리';
@@ -994,84 +994,97 @@ function qingdaoTrip(){
     title: '칭다오 3박 4일 힐링',
     startDate: '2026-12-31',
     endDate: '2027-01-03',
-    note: QD_TRIP_NOTE,
+    note: QD_V36_NOTE,
     defaultCurrency: 'CNY',
     dayWeather: Object.assign({}, QD_WEATHER),
     items: [
-      /* Day 1 · 12/31(목) 도착 · 네일 · 이온몰 장보기 · 영족당 마사지 → 호텔 콕 새해맞이 (v27·v29 — 레이저쇼·요트 야경은 3일차로, 드론쇼는 패스) */
-      item('2026-12-31','03:15',QD_BUS_TITLE,'move',QD_BUS_MEMO,37.544268,127.103221),
-      item('2026-12-31','05:00','인천공항 T2 도착','move',QD_D1_AIRPORT_MEMO,ICN2[0],ICN2[1]),
-      item('2026-12-31','07:20','LJ0841 인천 T2 출발','flight','진에어 · 위탁 15kg 포함 · 08:15 칭다오 교동공항 T1 도착',ICN2[0],ICN2[1]),
-      item('2026-12-31','08:15','칭다오 교동공항(T1) 도착','flight','입국수속 후 디디추싱으로 호텔 이동 (약 45~50분 · 100~130위안)',TAO1[0],TAO1[1]),
-      item('2026-12-31','09:30','호텔 짐 보관','stay','홀리데이 인 칭다오 시티 센터 · 체크인은 14:00부터, 프런트에 짐 맡기고 출발',HOTEL[0],HOTEL[1]),
-      item('2026-12-31','10:30',QD_D1_LUNCH_TITLE,'food',QD_D1_LUNCH_MEMO,MIXC[0],MIXC[1]),
-      item('2026-12-31','13:30',QD_NAIL_TITLE,'etc',QD_NAIL_MEMO,36.064307,120.371474),
-      item('2026-12-31','15:30','호텔 체크인 & 휴식','stay','피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분',HOTEL[0],HOTEL[1]),
-      item('2026-12-31','16:00',QD_MAKEUP_TITLE,'etc',QD_MAKEUP_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
-      item('2026-12-31','18:00',QD_D1_DINNER_TITLE,'food',QD_D1_DINNER_MEMO,MIXC[0],MIXC[1]),
-      item('2026-12-31','19:15',QD_D1_AEON_TITLE,'sight',QD_D1_AEON_MEMO,QD_D1_AEON_LAT,QD_D1_AEON_LNG),
-      item('2026-12-31','20:40',QD_SPA_V33_TITLE,'spa',QD_SPA_V33_MEMO,36.0650,120.3718),
-      item('2026-12-31','22:20',QD_D1_NEWYEAR_TITLE,'stay',QD_D1_NEWYEAR_MEMO,HOTEL[0],HOTEL[1]),
+      /* Day 1 · 12/31(목) 실제 완료 동선 (v36 실측 — 03:04 N6703 → 04:59 T2 → 06:15 마티나 골드 → 08:01 자오둥 → 디디 157.90 → 짐 보관 → 완샹청·바오스푸 → 外婆家 → 简舍足道 → 일캐럿네일 → 15:11 체크인 → 리사메이크업 → 완샹청 재방문 → 영족당 취소 → 연말 간식 파티) */
+      item('2026-12-31','03:04',QD_V36_D1_BUS_TITLE,'move',QD_V36_D1_BUS_MEMO,37.544268,127.103221),
+      item('2026-12-31','04:59',QD_V36_D1_AIRPORT_TITLE,'move',QD_V36_D1_AIRPORT_MEMO,ICN2[0],ICN2[1]),
+      item('2026-12-31','06:15',QD_V36_D1_LOUNGE_TITLE,'etc',QD_V36_D1_LOUNGE_MEMO,ICN2[0],ICN2[1]),
+      item('2026-12-31','07:20',QD_V36_D1_FLIGHT_TITLE,'flight',QD_V36_D1_FLIGHT_MEMO,ICN2[0],ICN2[1]),
+      item('2026-12-31','08:01',QD_V36_D1_ARRIVAL_TITLE,'flight',QD_V36_D1_ARRIVAL_MEMO,TAO1[0],TAO1[1]),
+      item('2026-12-31','08:45',QD_V36_D1_DIDI_TITLE,'move',QD_V36_D1_DIDI_MEMO,TAO1[0],TAO1[1]),
+      item('2026-12-31','09:58',QD_V36_D1_BAGS_TITLE,'stay',QD_V36_D1_BAGS_MEMO,HOTEL[0],HOTEL[1]),
+      item('2026-12-31','10:15',QD_V36_D1_MIXC1_TITLE,'food',QD_V36_D1_MIXC1_MEMO,MIXC[0],MIXC[1]),
+      item('2026-12-31','10:47',QD_V36_D1_WAIPOJIA_TITLE,'food',QD_V36_D1_WAIPOJIA_MEMO,MIXC[0],MIXC[1]),
+      item('2026-12-31','12:29',QD_V36_D1_FOOT_TITLE,'spa',QD_V36_D1_FOOT_MEMO,36.064307,120.371474),
+      item('2026-12-31','13:27',QD_V36_D1_NAIL_TITLE,'etc',QD_V36_D1_NAIL_MEMO,36.064307,120.371474),
+      item('2026-12-31','15:11',QD_V36_D1_CHECKIN_TITLE,'stay',QD_V36_D1_CHECKIN_MEMO,HOTEL[0],HOTEL[1]),
+      item('2026-12-31','15:53',QD_V36_D1_LISA_TITLE,'etc',QD_V36_D1_LISA_MEMO,QD_MAKEUP_LAT,QD_MAKEUP_LNG),
+      item('2026-12-31','16:56',QD_V36_D1_MIXC2_TITLE,'sight',QD_V36_D1_MIXC2_MEMO,MIXC[0],MIXC[1]),
+      item('2026-12-31','17:48',QD_V36_D1_SPA_TITLE,'etc',QD_V36_D1_SPA_MEMO,36.0650,120.3718),
+      item('2026-12-31','18:57',QD_V36_D1_NEWYEAR_TITLE,'stay',QD_V36_D1_NEWYEAR_MEMO,HOTEL[0],HOTEL[1]),
 
-      /* Day 2 · 1/1(금) 낮 실내 + 저녁 타이동 (v35 야간 반띵안 — 최고 -1°C: 07:30 아침 → 08:10~10:10 피트니스·샤워 → 11:00 미야 메이크업(고정) → 13:00 완샹청 쇼핑 → 15:00 따룬파 RT마트 → 17:15 무예슬거 → 18:15 타이동 야시장 → 20:00 무씨진공부 9호점) */
-      item('2027-01-01','07:30','아침 · 지엔빙 & 또우장','food',QD_D2_BREAKFAST_MEMO,36.064361,120.376525),
-      item('2027-01-01','08:10',QD_WORKOUT_TITLE,'stay',QD_WORKOUT_D2_MEMO,HOTEL[0],HOTEL[1]),
-      item('2027-01-01','11:00',QD_V35_MIYA_TITLE,'etc',QD_V35_MIYA_MEMO,QD_MIYA_LAT,QD_MIYA_LNG),
-      item('2027-01-01','13:00',QD_V35_MIXC_TITLE,'sight',QD_V35_MIXC_MEMO,MIXC[0],MIXC[1]),
-      item('2027-01-01','15:00',QD_V35_RTMART_TITLE,'sight',QD_V35_RTMART_MEMO,QD_D3_RTMART_LAT,QD_D3_RTMART_LNG),
-      item('2027-01-01','17:15','무예슬거 양꼬치 저녁','food',QD_WUYE_MEMO,36.08479,120.35695),
-      item('2027-01-01','18:15','타이동 야시장','food',QD_TAEDONG_MEMO,36.08349,120.35039),
-      item('2027-01-01','20:00','무씨진공부 9호점 전신 지압','spa','武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807',36.0697,120.3878),
+      /* Day 2 · 1/1(금) 실제 완료 동선 (v36 실측 — 08:28 美团买药 → 08:45 피트니스 아침 → 10:57 미야 → 12:13 바오스푸 군고구마 → 12:35 미니소 → 13:16 이온몰 → 14:35 숙소 휴식 → 16:12 루위 배달 → 18:52 영족당 → 21:00 쉐지차오훠 → 21:49 피트니스 저녁) */
+      item('2027-01-01','08:28',QD_V36_D2_MED_TITLE,'etc',QD_V36_D2_MED_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-01','08:45',QD_V36_D2_FIT1_TITLE,'stay',QD_V36_D2_FIT1_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-01','10:57',QD_V36_D2_MIYA_TITLE,'etc',QD_V36_D2_MIYA_MEMO,36.064307,120.371474),
+      item('2027-01-01','12:13',QD_V36_D2_SWEET_TITLE,'food',QD_V36_D2_SWEET_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-01','12:35',QD_V36_D2_MINISO_TITLE,'sight',QD_V36_D2_MINISO_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-01','13:16',QD_V36_D2_AEON_TITLE,'sight',QD_V36_D2_AEON_MEMO,36.063024,120.391718),
+      item('2027-01-01','14:35',QD_V36_D2_REST_TITLE,'stay',QD_V36_D2_REST_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-01','16:12',QD_V36_D2_LUYU_TITLE,'food',QD_V36_D2_LUYU_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-01','18:52',QD_V36_D2_SPA_TITLE,'spa',QD_V36_D2_SPA_MEMO,36.0650,120.3718),
+      item('2027-01-01','21:00',QD_V36_D2_XUEJI_TITLE,'food',QD_V36_D2_XUEJI_MEMO,MIXC[0],MIXC[1]),
+      item('2027-01-01','21:49',QD_V36_D2_FIT2_TITLE,'stay',QD_V36_D2_FIT2_MEMO,HOTEL[0],HOTEL[1]),
 
-      /* Day 3 · 1/2(토) 따뜻한 낮 서쪽 구시가지 + 저녁 인존몰·레이저쇼 (v35 야간 반띵안 — 최고 3°C: 08:00 찬가팔보죽 → 09:30 피트니스(or 여유 휴식) → 11:30 완허춘 → 12:40 잔교 → 13:30 천주교당·은어항 → 14:20 소어산 → 15:10 대학로 → 16:30 하이디라오 점저 → 18:00 허마선생 → 19:15 5·4광장 야경·레이저쇼 → 20:30 전신+발 마사지 90분 → 22:10 가벼운 야식) */
-      item('2027-01-02','08:00',QD_D3_BREAKFAST_TITLE,'food',QD_D3_BREAKFAST_MEMO,36.06022,120.367741),
-      item('2027-01-02','09:30',QD_V35_WORKOUT_D3_TITLE,'stay',QD_V35_WORKOUT_D3_MEMO,HOTEL[0],HOTEL[1]),
-      item('2027-01-02','11:30',QD_D2_LUNCH_V25_TITLE,'food',QD_V35_WANHECHUN_MEMO,QD_D2_LUNCH_V25_LAT,QD_D2_LUNCH_V25_LNG),
-      item('2027-01-02','12:40','잔교','sight',QD_V35_ZHANQIAO_MEMO,36.06064,120.31461),
-      item('2027-01-02','13:30',QD_D2_CHURCH_V29_TITLE,'sight',QD_V35_CHURCH_MEMO,36.06801,120.31565),
-      item('2027-01-02','14:20','소어산 공원 · 란차오거 전망대','sight',QD_SOYESHAN_V29_MEMO,36.05867,120.33128),
-      item('2027-01-02','15:10','대학로 카페거리 · 인생샷 산책','sight',QD_V35_DAXUELU_MEMO,36.0624,120.3272),
-      item('2027-01-02','16:30',QD_V35_HAIDILAO_TITLE,'food',QD_V35_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
-      item('2027-01-02','18:00',QD_D3_HEMA_TITLE,'sight',QD_V35_HEMA_MEMO,QD_D3_HEMA_LAT,QD_D3_HEMA_LNG),
-      item('2027-01-02','19:15',QD_V35_SQUARE_TITLE,'sight',QD_V35_SQUARE_MEMO,36.0604,120.3812),
-      item('2027-01-02','20:30','마지막 전신+발 마사지 90분','spa',QD_V35_SPA_MEMO,36.0650,120.3718),
-      item('2027-01-02','22:10',QD_D3_NIGHT_TITLE,'stay',QD_D3_NIGHT_MEMO,HOTEL[0],HOTEL[1]),
+      /* Day 3 · 1/2(토) B안 — 굿즈 정복 코스 (v36 확정: 08:00 아침 → 09:30 잔교 → 10:25 천주교당 → 11:10 은어항 → 12:20 대학로 → 13:30 타이동 MINISO LAND → 15:15 하이디라오 → 16:30 허마선생 → 17:30 숙소 짐 → 18:30 5·4광장 레이저쇼 → 19:30 宅舍 90분 → 21:15 숙소 복귀·짐 싸기) */
+      item('2027-01-02','08:00',QD_V36_D3_BREAKFAST_TITLE,'food',QD_V36_D3_BREAKFAST_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-02','09:30',QD_V36_D3_ZHANQIAO_TITLE,'sight',QD_V36_D3_ZHANQIAO_MEMO,36.06064,120.31461),
+      item('2027-01-02','10:25',QD_V36_D3_CHURCH_TITLE,'sight',QD_V36_D3_CHURCH_MEMO,36.06801,120.31565),
+      item('2027-01-02','11:10',QD_V36_D3_YINYU_TITLE,'sight',QD_V36_D3_YINYU_MEMO,36.06701,120.30939),
+      item('2027-01-02','12:20',QD_V36_D3_DAXUELU_TITLE,'sight',QD_V36_D3_DAXUELU_MEMO,36.0624,120.3272),
+      item('2027-01-02','13:30',QD_V36_D3_MINISO_TITLE,'sight',QD_V36_D3_MINISO_MEMO,36.0843,120.3469),
+      item('2027-01-02','15:15',QD_V36_D3_HAIDILAO_TITLE,'food',QD_V36_D3_HAIDILAO_MEMO,QD_HAIDILAO_LAT,QD_HAIDILAO_LNG),
+      item('2027-01-02','16:30',QD_V36_D3_HEMA_TITLE,'sight',QD_V36_D3_HEMA_MEMO,QD_D3_HEMA_LAT,QD_D3_HEMA_LNG),
+      item('2027-01-02','17:30',QD_V36_D3_DROP_TITLE,'stay',QD_V36_D3_DROP_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-02','18:30',QD_V36_D3_SQUARE_TITLE,'sight',QD_V36_D3_SQUARE_MEMO,36.0604,120.3812),
+      item('2027-01-02','19:30',QD_V36_D3_MASSAGE_TITLE,'spa',QD_V36_D3_MASSAGE_MEMO,36.0693,120.3940),
+      item('2027-01-02','21:15',QD_V36_D3_NIGHT_TITLE,'stay',QD_V36_D3_NIGHT_MEMO,HOTEL[0],HOTEL[1]),
 
-      /* Day 4 · 1/3(일) 오전 귀국 */
-      item('2027-01-03','06:30','체크아웃 · 공항 이동','move','디디추싱 45~50분 · 새벽이라 차 잡는 데 5분 여유',HOTEL[0],HOTEL[1]),
-      item('2027-01-03','07:25','교동공항(T1) 도착','move','국제선 출국수속 · 09:20 출발',TAO1[0],TAO1[1]),
-      item('2027-01-03','09:20','LJ0842 칭다오 출발','flight','진에어 · 위탁 15kg 포함 · 11:50 인천 T2 도착',TAO1[0],TAO1[1]),
-      item('2027-01-03','11:50','인천공항 T2 도착','flight','점심쯤 집 복귀',ICN2[0],ICN2[1])
+      /* Day 4 · 1/3(일) 귀국일 (v36 — 06:00~06:15 출발 → 공항 5층 푸드코트 용허또우장 아침 → LJ0842 09:20 · 기내식 없음) */
+      item('2027-01-03','06:00',QD_V36_D4_DEPART_TITLE,'move',QD_V36_D4_DEPART_MEMO,HOTEL[0],HOTEL[1]),
+      item('2027-01-03','07:05',QD_V36_D4_TAO_TITLE,'move',QD_V36_D4_TAO_MEMO,TAO1[0],TAO1[1]),
+      item('2027-01-03','07:15',QD_V36_D4_BREAKFAST_TITLE,'food',QD_V36_D4_BREAKFAST_MEMO,TAO1[0],TAO1[1]),
+      item('2027-01-03','09:20',QD_V36_D4_FLIGHT_TITLE,'flight',QD_V36_D4_FLIGHT_MEMO,TAO1[0],TAO1[1]),
+      item('2027-01-03','11:50',QD_V36_D4_ICN_TITLE,'flight',QD_V36_D4_ICN_MEMO,ICN2[0],ICN2[1])
     ],
     flights: [
       {id:uid(), leg:'out', airline:'진에어', flightNo:'LJ0841', date:'2026-12-31',
-       depAirport:'인천 (T2)', arrAirport:'칭다오 교동 (T1)', depTime:'07:20', arrTime:'08:15', arrNextDay:false,
-       bookingNo:'', seat:'', memo:QD_BUS_FLIGHT_MEMO},
+       depAirport:'인천 (T2)', arrAirport:'칭다오 교동 (T1)', depTime:'07:20', arrTime:'08:01', arrNextDay:false,
+       bookingNo:'', seat:'', memo:QD_V36_FLIGHT_OUT_MEMO},
       {id:uid(), leg:'back', airline:'진에어', flightNo:'LJ0842', date:'2027-01-03',
        depAirport:'칭다오 교동 (T1)', arrAirport:'인천 (T2)', depTime:'09:20', arrTime:'11:50', arrNextDay:false,
-       bookingNo:'', seat:'', memo:'위탁수하물 15kg 포함 · 06:30경 호텔 출발'}
+       bookingNo:'', seat:'', memo:QD_V36_FLIGHT_BACK_MEMO}
     ],
     stays: [
       {id:uid(), name:'홀리데이 인 칭다오 시티 센터', nameEn:'Holiday Inn Qingdao City Centre By IHG',
        checkIn:'2026-12-31T14:00', checkOut:'2027-01-03T12:00',
        roomType:'스탠다드 룸 (1인)', address:'1 Xuzhou Road, Shinan District, Qingdao',
-       lat:HOTEL[0], lng:HOTEL[1], memo:'피트니스 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분 · 완샹청 도보 15분'}
+       lat:HOTEL[0], lng:HOTEL[1], memo:QD_V36_STAY_MEMO}
     ],
     others: [
-      {id:uid(), name:QD_BUS_OTHER_NAME, date:'2026-12-31', time:'03:15', ref:'',
-       memo:QD_BUS_OTHER_MEMO},
-      {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:30', ref:'',
-       memo:QD_NAIL_OTHER_MEMO},
-      {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'16:00', ref:'',
-       memo:QD_MAKEUP_OTHER_MEMO},
-      {id:uid(), name:QD_SPA_OTHER_NAME, date:'2026-12-31', time:'20:40', ref:'',
-       memo:QD_SPA_V33_OTHER_MEMO},
+      {id:uid(), name:QD_BUS_OTHER_NAME, date:'2026-12-31', time:'03:04', ref:'',
+       memo:QD_V36_BUS_OTHER_MEMO},
+      {id:uid(), name:'简舍足道 (万象城店)', date:'2026-12-31', time:'12:29', ref:'',
+       memo:QD_V36_FOOT_OTHER_MEMO},
+      {id:uid(), name:'일캐럿네일 (一克拉美甲美睫)', date:'2026-12-31', time:'13:27', ref:'',
+       memo:QD_V36_NAIL_OTHER_MEMO},
+      {id:uid(), name:QD_MAKEUP_OTHER_NAME, date:'2026-12-31', time:'15:53', ref:'',
+       memo:QD_V36_LISA_OTHER_MEMO},
       {id:uid(), name:QD_MIYA_OTHER_NAME, date:'2027-01-01', time:'11:00', ref:'',
-       memo:QD_MIYA_OTHER_MEMO},
+       memo:QD_V36_MIYA_OTHER_MEMO},
+      {id:uid(), name:QD_SPA_OTHER_NAME, date:'2027-01-01', time:'19:00', ref:'',
+       memo:QD_V36_SPA_OTHER_MEMO},
       {id:uid(), name:'무씨진공부 9호점 (武氏真功夫)', date:'2027-01-01', time:'20:00', ref:'',
-       memo:'云霄路86号 · 10:00~23:00 · 65분 95위안 · 위챗 wszgf-053185716807'}
+       memo:QD_V36_WUSHI_OTHER_MEMO},
+      {id:uid(), name:'宅舍 | HOUSE 推拿院 (漳州一路店)', date:'2027-01-02', time:'19:30', ref:'',
+       memo:QD_V36_ZHAISHE_OTHER_MEMO}
     ],
-    expenses: [],
+    expenses: QD_V36_EXPENSES.map(function(x){
+      return {id:x.id, title:x.title, amount:x.amount, currency:'CNY', category:x.category, date:x.date};
+    }),
     checklist: [
       ck('서류','여권',false),
       ck('서류','진에어 모바일 체크인 (12/30)',false),
@@ -1081,6 +1094,7 @@ function qingdaoTrip(){
       ck('결제·금융',QD_V32_EXCHANGE_CHECK,true),
       ck('결제·금융',QD_V32_WALLET_CHECK,true),
       ck('결제·금융',QD_BUS_CHECK,false),
+      ck('결제·금융',QD_V36_PENDING_CHECK,false),
       ck('전자기기','중국 eSIM',false),
       ck('전자기기','보조배터리 (기내 반입)',false),
       ck('전자기기','충전기·케이블',false),
@@ -2915,6 +2929,384 @@ function patchQingdaoHalfSwapV35(quiet){
   return changed;
 }
 
+/* v36 (2027-01-02): 실측 동선·지출 반영 + 3일차 B안 확정 + 4일차 공항 아침 확정
+   · 1일차(12/31)·2일차(1/1)는 실제 이동·결제·운동량을 그대로 일정과 가계부에 남긴다
+   · 3일차(1/2) 기본값은 B안(굿즈 정복 코스) — 잔교·천주교당·은어항·대학로 → 13:30 타이동 MINISO LAND
+     → 15:15 하이디라오 → 16:30 허마선생 → 17:30 숙소 짐 → 18:30 5·4광장 레이저쇼 → 19:30 宅舍 90분 → 21:15 숙소 복귀·짐 싸기
+     (여유 코스로 바꾸려면 중산로 2층 미니소 容匯城 — 메모에 함께 둔다)
+   · 4일차(1/3) 귀국일 — 06:00~06:15 출발 → 공항 5층 푸드코트 용허또우장 아침 → LJ0842 09:20 (기내식 없음)
+   · 공개 저장소이므로 예약번호·객실 번호·연락처·차량 번호판·카드 뒤 4자리는 넣지 않는다 */
+var QD_V36_KEY = 'travel-planner-qingdao-v36';
+var QD_V36_DATES = ['2026-12-31','2027-01-01','2027-01-02','2027-01-03'];
+var QD_V36_WEATHER_D3 = '☀️ -2~2°C (저녁 바람 4km/h)';
+var QD_V36_PENDING = '미니소·쉐지차오훠·일부 디디·简舍足道·편의점/Olé 등은 영수증 미공유 → 귀국 후 알리페이 내역 정산 예정';
+var QD_V36_PENDING_CHECK = '귀국 후 알리페이 내역 정산 (미니소·쉐지차오훠·일부 디디·简舍足道·편의점/Olé)';
+var QD_V36_NOTE = QD_TRIP_NOTE + '\n실측 활동량: 1일차 19,096보 · 13.83km / 2일차 21,491보 · 15.47km (러닝머신 122분 44초 · 12.74km)\n' +
+  '확정 지출 13건 1,216.20 CNY 반영 · ' + QD_V36_PENDING;
+
+/* v36 항공·숙소·예약 탭 */
+var QD_V36_FLIGHT_OUT_MEMO = '위탁수하물 15kg 포함 · 03:04 광나루역 N6703 심야버스 실제 탑승 → 04:59 인천공항 T2 · 07:20 출발 → 실제 08:01 자오둥 공항(T1) 착륙 (입국심사 약 15분)';
+var QD_V36_FLIGHT_BACK_MEMO = '위탁수하물 15kg 포함 · 기내식 없음 · 06:00~06:15 호텔 출발 → 공항 5층 푸드코트 용허또우장 아침 → 09:20 출발';
+var QD_V36_STAY_MEMO = '체크인 12/31 15:11 · 1/3 06:00~06:15 출발 · 5층 피트니스룸 06:00~23:00 무료 · 실내수영장 · 5·4광장 도보 10분 · 완샹청 도보 15분\n'+
+  '콘센트: 일자 2구 + 사선 3구 + USB-A 5V 2.1A — 한국 돼지코 안 들어감 → 멀티 어댑터·USB-A 멀티케이블';
+var QD_V36_BUS_OTHER_MEMO = '예매 확정 · 2026-12-31 03:15 광나루역 → 인천공항 T2 · 18,000원 (우등)\n실제 03:04 탑승 (10분 조기 · T1 경유 → T2) · 광나루역·극동아파트 정류장(광나루지구대 앞) → 04:59 T2 도착';
+var QD_V36_NAIL_OTHER_MEMO = '이용 완료 · 2026-12-31 13:27~14:46 · 1인 · 핑크 자석젤 + 블랙 호피 · ¥138 현장 결제 (약 2.7만 원)\n一克拉美甲美睫(万象城店) · 海门路17号 海纳尊邸二单元 6층 601 (완샹청 9번 출입구 맞은편)\n1층 검은 철문 → 로비 왼쪽 엘리베이터 6층 → 601호';
+var QD_V36_LISA_OTHER_MEMO = '이용 완료 · 2026-12-31 15:53~16:45 · 잔금 ¥199 결제 (예약금 ¥50 별도 · 기존 6주년 특가 잔금 ¥149 대비 +¥50)\nLISA MAKEUP(青岛店) · 山东省青岛市市南区香港中路8号 中铁中心大厦C座 1110室 (칭다오센터 8호)\n찾아가는 길: 143 주차장 안내판 → ↑ 住宅入口 → → 青岛中心 8号 금색 문틀 → 11층 좌→좌→끝 1110室 · 디디 약 ¥11.70 (1.0km)';
+var QD_V36_SPA_OTHER_MEMO = '12/31 20:40 예약은 당일 17:48 취소 (수수료 0원 · 현금 200 CNY 미사용 유지) → 1/1(금) 19:00~20:30 재예약 후 이용\n발+머리+등 90분 ¥198 · 大众点评 전용가 인정 → 알리페이 선불 결제 (수수료 0) · 여자 관리사·1인실·목/어깨 살살 요청\n盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편) · 11:00~익일 01:00';
+var QD_V36_MIYA_OTHER_MEMO = '이용 완료 · 2027-01-01 10:57 도착 · 1인 · 上镜妆 ¥218 (예약금 ¥50 + 잔금 ¥168 알리페이 결제) · 청순 핑크 + 鸡毛丸子头\n米娅美学(万象城店) · 山东省青岛市市南区海门路17号 海纳尊邸 1단원 801室 (완샹청 9번 출입구 맞은편)';
+var QD_V36_WUSHI_OTHER_MEMO = '미이용 — 1/1 저녁은 영족당(19:00~20:30) 90분으로 진행\n武氏真功夫 第9店(云霄路店) · 云霄路86号 · 10:00~23:00 · 65분 95위안';
+var QD_V36_FOOT_OTHER_MEMO = '이용 완료 · 2026-12-31 12:29~13:19 · 발마사지 · 프라이빗 룸\n简舍足道(万象城店) · 山东省青岛市市南区海门路21号甲 海纳尊邸 (완샹청 도보 5분) · 실제 영업 11:00~24:00 (해외 사이트 10:30·구 블로그 10:00와 다름)\n금액은 영수증 미공유 (귀국 후 알리페이 내역 정산 예정)';
+var QD_V36_ZHAISHE_OTHER_MEMO = '大众点评 在线咨询 예약 문의 중 (답변 대기) · 2027-01-02 19:30 · 1인 · 90분 전신 추나\n宅舍 | HOUSE 推拿院(漳州一路店) · 市南区漳州一路40号 凯金花园 · 11:00~23:00 · 12개 프라이빗 룸 · 4.8★ (3,385건 · 칭다오 추나 랭킹 1위)\n【신규 특가】90분 전신 추나 ¥179 (정가 ¥328 · 06:00 기준 배너 ¥212 → 大众点评 할인가 확인) · 43号 여자 관리사·1인실 요청 · 随时退·过期退';
+
+/* v36 확정 지출 (CNY) — 영수증으로 금액이 확인된 13건만. 미공유분은 넣지 않는다 */
+var QD_V36_EXPENSES = [
+  {id:'qd36-exp-01', date:'2026-12-31', category:'move', amount:157.90, title:'디디 공항 → 호텔 (고속도로 통행료 포함)'},
+  {id:'qd36-exp-02', date:'2026-12-31', category:'food', amount:9, title:'바오스푸 에그타르트 2개'},
+  {id:'qd36-exp-03', date:'2026-12-31', category:'food', amount:66.90, title:'外婆家 점심 (蒜蓉粉丝虾·마파두부·밥·콜라)'},
+  {id:'qd36-exp-04', date:'2026-12-31', category:'move', amount:11.70, title:'디디 호텔 → 리사메이크업'},
+  {id:'qd36-exp-05', date:'2026-12-31', category:'etc', amount:138, title:'일캐럿네일 (핑크 자석젤+호피)'},
+  {id:'qd36-exp-06', date:'2026-12-31', category:'etc', amount:199, title:'리사메이크업 잔금 (예약금 ¥50 별도)'},
+  {id:'qd36-exp-07', date:'2026-12-31', category:'move', amount:15.50, title:'택시 복귀 (연말 서지 요금)'},
+  {id:'qd36-exp-08', date:'2027-01-01', category:'etc', amount:25.70, title:'美团买药 吗丁啉 소화제'},
+  {id:'qd36-exp-09', date:'2027-01-01', category:'etc', amount:168, title:'미야 메이크업 잔금 (예약금 ¥50 별도)'},
+  {id:'qd36-exp-10', date:'2027-01-01', category:'food', amount:12.90, title:'바오스푸 치즈 군고구마'},
+  {id:'qd36-exp-11', date:'2027-01-01', category:'shop', amount:188.40, title:'이온몰 장보기 (15건)'},
+  {id:'qd36-exp-12', date:'2027-01-01', category:'food', amount:25.20, title:'루위 배달 (마늘맛 1인 카오위)'},
+  {id:'qd36-exp-13', date:'2027-01-01', category:'spa', amount:198, title:'영족당 90분 (알리페이 선불)'}
+];
+
+/* v36 1일차(12/31) 실제 완료 동선 */
+var QD_V36_D1_BUS_TITLE = '광나루역 · N6703 심야버스 (실제 탑승 03:04)';
+var QD_V36_D1_BUS_MEMO = '실제 탑승 03:04 KST — 광나루역·극동아파트 정류장(광나루지구대 앞)에서 예정 03:15보다 10분 조기 탑승 (T1 경유 → T2) · 티머니GO 우등 18,000원\n이동 중 CU 광장파크빌점(24시간)에서 바닐라라떼 → 보안검색 전 빈속에 원샷 (명치 막힘 원인)\n04:59 KST 인천공항 T2 도착';
+var QD_V36_D1_AIRPORT_TITLE = '인천공항 T2 도착 · 우리은행 CNY 200 수령';
+var QD_V36_D1_AIRPORT_MEMO = '04:59 KST T2 도착 · 1층 7번 출입구 우리은행 비대면 환전 CNY 200 수령 (41,090원 · 환율 205.45원) · 편의점 소화제 복용\n05:15~05:55 진에어 T2 3층 J21~40 유인 카운터 수속 (중국 노선은 키오스크 불가 · 29F 지니스트레치) → 1B 보안검색 통과';
+var QD_V36_D1_LOUNGE_TITLE = '마티나 골드 라운지 (06:15~06:40)';
+var QD_V36_D1_LOUNGE_MEMO = 'T2 4층 249번 게이트 맞은편 · 대한항공카드 실물 제시 · 휴식 및 식사\n06:55 221번 게이트 도착 → LJ0841 탑승 준비 (07:15~07:20)';
+var QD_V36_D1_FLIGHT_TITLE = 'LJ0841 인천 T2 출발';
+var QD_V36_D1_FLIGHT_MEMO = '진에어 · 위탁 15kg 포함 · 29F 지니스트레치 · 정시 운항 표출 후 07:15~07:20 탑승 · 옆자리 공석';
+var QD_V36_D1_ARRIVAL_TITLE = '칭다오 자오둥 공항(T1) 도착 (08:01)';
+var QD_V36_D1_ARRIVAL_MEMO = '실제 08:01 CST 착륙 (예정 08:15) · 기내에서 중국 5G 4일 eSIM 즉시 개통 · 5°C / 체감 -3°C 이슬비\n08:19 입국심사 약 15분 컷 통과 → 08:35 노란 캐리어 수령 · 08:45 GTC 연결통로 (问讯 데스크 옆 ↑ 网约车 자동문)';
+var QD_V36_D1_DIDI_TITLE = 'GTC 연결통로 · 디디로 호텔 이동 (157.90 CNY)';
+var QD_V36_D1_DIDI_MEMO = '09:03~09:58 GTC 3층 동측 B4 승차 → 홀리데이 인(青岛中心假日酒店) 서문 하차 · 약 55분\n결제 157.90 CNY (기본 140.90 + 고속도로 통행료 17.00) · 세븐일레븐에서 물 구매';
+var QD_V36_D1_BAGS_TITLE = '호텔 짐 보관 (09:58)';
+var QD_V36_D1_BAGS_MEMO = '青岛中心假日酒店 서문 하차 → 프런트에 짐 보관 완료 · 체크인은 15:11\n짐 맡기고 완샹청(青岛万象城)으로 이동 (도보 약 15분)';
+var QD_V36_D1_MIXC1_TITLE = '완샹청 입장 · 鲍师傅 에그타르트 (¥9)';
+var QD_V36_D1_MIXC1_MEMO = '青岛万象城(The MixC) 10:00~22:00 · LG가 1층이라 L2 = 한국 3층 · 10:15 입장\n鲍师傅糕点(L2-215) 金葡蛋挞 2개 ¥9 (홀수 포장 불가 · 유통기한 2일) — 오픈런 줄 0명\nB1 Olé 슈퍼 · 산리오/굿즈샵 · L1~L5 구경 (10:30~10:42)';
+var QD_V36_D1_WAIPOJIA_TITLE = '外婆家 점심 (L5-L515 · ¥66.90)';
+var QD_V36_D1_WAIPOJIA_MEMO = '外婆家(青岛万象城店) · 완샹청 L5-L515 · 10:30~14:30 / 16:30~21:00 · 10:47~11:39\n합계 ¥66.90: 蒜蓉粉丝虾 ¥48 + 麻婆豆腐 ¥9.9 + 米饭 ¥3 + 콜라 330ml ¥6 · 첫 메뉴 14분 만에 등장 · 밥은 영수증 보여 주고 수령\n실전 팁: CMLink eSIM에선 알리페이·메이투안 미니프로그램 QR이 网络不给力 로딩 오류 → 위챗 QR로 스캔하면 즉시 성공!';
+var QD_V36_D1_FOOT_TITLE = '简舍足道(万象城店) 발마사지 (12:29~13:19)';
+var QD_V36_D1_FOOT_MEMO = '简舍足道(万象城店) · 山东省青岛市市南区海门路21号甲 海纳尊邸 (완샹청 도보 5분)\n실제 영업 11:00~24:00 — 해외 사이트(10:30)·구 블로그(10:00)와 다름 (현장 간판 기준)\n12:29~13:19 프라이빗 룸 발마사지 · 금액은 영수증 미공유 (귀국 후 알리페이 내역 확인)\n12:05 완샹청 출구 → 海门路 이동: 칭다오 눈발 펑펑, 바닥 미끄러움 주의';
+var QD_V36_D1_NAIL_TITLE = '일캐럿네일 — 핑크 자석젤+호피 (¥138)';
+var QD_V36_D1_NAIL_MEMO = '一克拉美甲美睫(万象城店) · 海门路17号 海纳尊邸二单元 6층 601 (완샹청 9번 출입구 맞은편)\n13:27~14:46 · 핑크 자석젤 + 블랙 호피 완성 · ¥138 현장 결제 (약 2.7만 원)\n1층 검은 철문 → 로비 왼쪽 엘리베이터 6층 → 601호';
+var QD_V36_D1_CHECKIN_TITLE = '호텔 체크인 (15:11) · 콘센트 정리';
+var QD_V36_D1_CHECKIN_MEMO = '青岛中心假日酒店 체크인 15:11 (택시 이동 · 강풍 -1°C) · 5층 피트니스룸 06:00~23:00 무료\n콘센트: 일자 2구 + 사선 3구 + USB-A 5V 2.1A — 한국 돼지코 안 들어감 → USB-A 멀티케이블·멀티 어댑터로 해결 (15:23~15:39)\n15:53 디디로 리사메이크업 이동';
+var QD_V36_D1_LISA_TITLE = '리사메이크업 (15:53~16:45 · 잔금 ¥199)';
+var QD_V36_D1_LISA_MEMO = 'LISA MAKEUP(青岛店) · 山东省青岛市市南区香港中路8号 中铁中心大厦C座 1110室 (칭다오센터 8호)\n15:53 도착 (디디 약 ¥11.70 · 1.0km) · 잔금 ¥199 결제 (예약금 ¥50 별도 — 기존 6주년 특가 잔금 ¥149 대비 +¥50, 이미 나온 뒤라 패스) · 결과: 낫뱃\n찾아가는 길: 143 주차장 안내판 → ↑ 住宅入口 → → 青岛中心 8号 금색 문틀 → 11층 좌→좌→끝 1110室';
+var QD_V36_D1_MIXC2_TITLE = '완샹청 재방문 (Tims · 아이스링크)';
+var QD_V36_D1_MIXC2_MEMO = '완샹청 도보 0.3km · 약 7분 (길 건너 코앞) · 16:56~17:40\n2기 1층 Tims天好咖啡 (팀홀튼! 토론토 추억) 발견 · 실내 초대형 아이스링크·트리 · 4~5층 구경\nB1 Olé에서 연말 간식 장보기 — 기화병가 팬더 쿠키 · 멜티키스 딸기 · 오레오 롤(딸기·초코) · 라이프니츠 초코 미니 · 생딸기 컵 · 치아시드 음료 · 콜라 · 비타민캔\n17:48 영족당 20:40 예약 취소';
+var QD_V36_D1_SPA_TITLE = '영족당 20:40 예약 취소 (수수료 0원)';
+var QD_V36_D1_SPA_MEMO = '盈足堂(海门路57号) 12/31 20:40 예약 취소 확정 — 수수료 0원 · 현금 200 CNY 미사용 유지\n18:23 길거리에서 盈足堂 간판 목격 — 한국어 표기 "엉죽담" 오타\n오늘 밤은 B1 Olé 간식 후 숙소 휴식 (내일 1/1 19:00 재예약)';
+var QD_V36_D1_NEWYEAR_TITLE = '숙소 복귀 · 연말 간식 파티 (19,096보 · 13.83km)';
+var QD_V36_D1_NEWYEAR_MEMO = '18:50 연말 도로 혼잡·디디 서지 요금으로 택시 잡기 난항 → 택시 ¥15.50 탑승 → 18:57 숙소 복귀\n연말 간식 파티 세팅 (팬더 쿠키 · 딸기 · 오레오 롤 · 생딸기 컵 · 콜라 · 비타민캔 + 활명수·소화제 대기) · 호텔에서 새해 맞이\n19:18 1일차 활동량: 19,096보 · 13.83km · 677 kcal (운동하기 29/30분)';
+
+/* v36 2일차(1/1) 실제 완료 동선 */
+var QD_V36_D2_MED_TITLE = '美团买药 · 吗丁啉 소화제 배달 (¥25.70)';
+var QD_V36_D2_MED_MEMO = '08:28 大众点评(美团) 看病买药 결제 — 北京同仁堂(青岛一店) [吗丁啉] 多潘立酮片 10mg×42정 ¥25.70 (알리페이 · -¥7 쿠폰)\n호텔 프런트 放前台 · 도착 예정 08:36~08:46 → 09:52 1층 프런트에서 수령 · 1알 복용\n복용 3회: 아침 · 13:16 · 16:12 식전 (07:50 명치 막힘 지속)';
+var QD_V36_D2_FIT1_TITLE = '5층 피트니스룸 아침 운동 (62분 · 6.60km)';
+var QD_V36_D2_FIT1_MEMO = '08:45~09:48 · 5층 피트니스룸 (06:00~23:00 무료) · 62분 21초 · 6.60km\n강풍 6급 대비 실내 운동\n10:57 미야 메이크업 (도보 15분 · 디디 5분)';
+var QD_V36_D2_MIYA_TITLE = '미야 메이크업 (米娅美学 · 上镜妆 ¥218)';
+var QD_V36_D2_MIYA_MEMO = '米娅美学(万象城店) · 海门路17号 海纳尊邸 1단원 801室 (완샹청 9번 출입구 맞은편)\n10:57 도착 (3분 조기) · 시안: 청순 핑크 + 鸡毛丸子头 · 上镜妆 총 ¥218\n예약금 ¥50 + 12:06 알리페이 잔금 ¥168 결제 (수수료 0) · 약 70분\n12:13 길 건너 완샹청으로';
+var QD_V36_D2_SWEET_TITLE = '완샹청 바오스푸 — 치즈 군고구마 (¥12.90)';
+var QD_V36_D2_SWEET_MEMO = '鲍师傅(鲍师傅 L2-215) · 芝士烤红薯 3개입 1박스 ¥12.9 · 유통기한 1일 (오늘 안에 섭취)\n후기: 안 달고 맛있음! · 12:13~12:30';
+var QD_V36_D2_MINISO_TITLE = '미니소 (완샹청 1기 B2 P218) — 머리끈·귀걸이';
+var QD_V36_D2_MINISO_MEMO = '名创优品(완샹청 1기 B2 P218) — 검정 머리끈 세트 + 925银针 진주 귀걸이 구매\n어제 메이크업 때 잃어버린 머리끈 대용 · 금액은 영수증 미공유 (귀국 후 알리페이 정산 예정)\n12:35~13:05 → 13:16 디디로 이온몰 이동';
+var QD_V36_D2_AEON_TITLE = '이온몰 (永旺东部店) 쇼핑 (¥188.40 · 15건)';
+var QD_V36_D2_AEON_MEMO = '永旺东部购物中心(佳世客) · 青岛市市南区香港中路72号 · 13:16~14:08\n알리페이 ¥188.40 (수수료 0) — 영수증 15건: 甘源 蟹黄瓜子仁 285g ¥11.9 (게알 해바라기씨 — "맛있더라" 호평 · 내일 허마선생 추가 구매 후보!) · 法丽兹 바닐라레몬 ¥9.9·유산균딸기 ¥8.5 · 绿箭 더블민트 포도 ¥11.5 · 益达 열대과일×2 ¥33.0·레몬민트 ¥16.5 · 谷栗村 마·밀배아·옥수수 죽 ¥21.9 · 集良木 모둠 과일차 ¥16.9·청귤 패션후르츠 차 ¥16.9 · 百醇 페조이 로즈&라즈베리 ¥10.9·복숭아 말차 ¥10.9·레드와인 초코 ¥8.5 · 果立方 장샤오바이 복숭아 50mL ¥9.9 · 장바구니 ¥1.2\n디디: 완샹청 → 이온몰 (정체로 기사님이 못 와 직접 걸어가 승차) — 요금 미확인(귀국 후 정산)';
+var QD_V36_D2_REST_TITLE = '숙소 휴식 (14:35~16:00)';
+var QD_V36_D2_REST_MEMO = '14:35 호텔 복귀 — 청소 후 비어 있던 전원 카드키 프런트에서 1장 추가 수령\n명치 불편 이어져 따뜻하게 휴식 · 15:08 저녁은 완샹청 현장 대기 대신 루위 배달(外卖)로 확정';
+var QD_V36_D2_LUYU_TITLE = '루위(炉鱼 · 万象城店) 배달 저녁 (¥25.20)';
+var QD_V36_D2_LUYU_MEMO = '炉鱼(青岛万象城店) 배달(外卖) · 마늘맛 1인 카오위 + 밥 + 수저 세트 ¥25.20 (정가 ¥71.30 → 神券 등 -¥25.6 할인 · 配送 ¥0)\n16:05 주문 (请放前台) → 16:41 9분 조기 도착 수령 · 실시식 대호평 "너무 맛있"! · 吗丁啉 3회차 복용\n18:15 출발 → 19:00 영족당';
+var QD_V36_D2_SPA_TITLE = '영족당 90분 (盈足堂 · 海门路57号 · ¥198)';
+var QD_V36_D2_SPA_MEMO = '盈足堂·足疗·SPA(万象城店) · 海门路57号 (샹그릴라 맞은편) · 18:52 도착 (8분 조기) · 19:00~20:30\n발+머리+등 90분 · 여자 관리사·1인실·목/어깨 살살 요청 · 大众点评 전용가 ¥198 인정 → 알리페이 선불 결제 (수수료 0)\n현금 200 CNY 미사용 유지 · 압 조절 "请轻一点"';
+var QD_V36_D2_XUEJI_TITLE = '완샹청 B2 B237호 쉐지차오훠 — 구운 고구마 스틱';
+var QD_V36_D2_XUEJI_MEMO = '薛记炒货(万象城店 · B2 B237호 · 青岛地铁 연결통로 옆 · 22:00 마감) · 영족당에서 도보 5분 · 21:00 구매\n갓 구운 고구마 스틱 (现烤 Freshly Baked · 红瑶蜜薯 · 설탕 0g 무첨가) — 실시식 "겁나 달아 · 겁나 맛있네 진짜"\n금액은 영수증 미공유 (귀국 후 알리페이 정산 예정) · 21:20 호텔로 → 21:49 5층 피트니스룸';
+var QD_V36_D2_FIT2_TITLE = '5층 피트니스룸 저녁 운동 (60분 · 6.14km)';
+var QD_V36_D2_FIT2_MEMO = '21:49~22:49 · 60분 23초 · 6.14km — 오늘 러닝머신 합계 122분 44초 · 12.74km\n2일차 최종 활동량: 21,491보 · 15.47km · 624/200 kcal (운동하기 62/30분 · 움직이기 목표 300% 배지) — 어제 19,096보 돌파';
+
+/* v36 3일차(1/2) B안 — 굿즈 정복 코스 (타이동 MINISO LAND 포함) */
+var QD_V36_D3_BREAKFAST_TITLE = '아침 (숙소) · 찬가팔보죽 배달 or 谷栗村 죽';
+var QD_V36_D3_BREAKFAST_MEMO = '숙소 아침 — ① 赞稼八宝粥(찬가팔보죽) 배달: 단호박죽/팔보죽 + 요우티아오 (메이투안·따종디엔핑 · 호텔 프런트 放前台) ② 어제 이온몰에서 산 谷栗村 마·밀배아·옥수수 죽에 뜨거운 물만 타서\n09:15 호텔 출발 · 디디 15~20분 (약 4km) → 09:30 잔교 (서쪽 구시가지)';
+var QD_V36_D3_ZHANQIAO_TITLE = '잔교 (栈桥)';
+var QD_V36_D3_ZHANQIAO_MEMO = '栈桥 · 바닷가 산책 · 겨울 갈매기 · 다리 끝 회란각(回澜阁)은 보수 가림막이 있을 수 있음 (다리 산책·갈매기 OK)\n09:30~10:15 → 도보 12분 (0.85km) → 천주교당';
+var QD_V36_D3_CHURCH_TITLE = '천주교당 (圣弥厄尔天主教堂)';
+var QD_V36_D3_CHURCH_MEMO = '圣弥厄尔天主教堂 (浙江路15号) · 중산로 거리 산책 · 겨울 갈매기 · 10:25~11:05\n도보 8분 (0.55km) → 은어항';
+var QD_V36_D3_YINYU_TITLE = '은어항 (银鱼巷) — 소품샵 골목';
+var QD_V36_D3_YINYU_MEMO = '银鱼巷 · 山东省青岛市市南区宁阳路3号 (寿康路 교차 · 百年里院 건물 사이)\n아기자기한 소품샵·엽서·키링·로컬 카페 · 全天 · 11:10~11:55\n천주교당에서 도보 8분 (0.55km) → 디디 8~10분 (약 1.8km) 또는 도보 25분 → 대학로 (언덕 있으니 디디 추천)';
+var QD_V36_D3_DAXUELU_TITLE = '대학로 카페거리 · 인생샷 산책';
+var QD_V36_D3_DAXUELU_MEMO = '大学路 카페거리 · 老舍故居(骆驼祥子博物馆) 골목 · 大学路·鱼山路 교차로 붉은 벽(网红墙) · 12:20~13:05\n13:05 디디 출발 (약 4km · 15~20분) → 13:30 타이동 MINISO LAND';
+var QD_V36_D3_MINISO_TITLE = '타이동 MINISO LAND (산둥성 1호점)';
+var QD_V36_D3_MINISO_MEMO = 'MINISO LAND 台东 · 台东三路步行街 (타이동 야시장 메인 거리) · 산둥성 1호점 · 약 2,000㎡ 테마파크형 2층 매장\n인기 IP 80% — 치이카와 · 산리오 · 디즈니 · 해리포터 전용 존 + YOYO 전 시리즈 · 13:30~14:45 (75분)\n14:50 디디 출발 (약 4.5km · 15~20분) → 15:15 인존몰 6층 하이디라오\n💡 여유 코스(A안)로 바꾸고 싶으면: 중산로 2층 미니소 容匯城 (上街里MALL 1층 · 600㎡ 플래그십 · 산리오·디즈니·블라인드박스 · 中山路 44-60)';
+var QD_V36_D3_HAIDILAO_TITLE = '하이디라오 점저 (인존몰 6층)';
+var QD_V36_D3_HAIDILAO_MEMO = '海底捞火锅(银座中心店) · 青岛市市南区香港中路31号 银座商城(INZONE Mall) 6층 · 브레이크타임 없는 24시간 매장\n15:15~16:30 점저 · 1인 Half(0.5인분) 주문 가능 · 토마토탕+마라/버섯탕 추천\n식사 후 같은 건물 1층 허마선생(16:30)으로';
+var QD_V36_D3_HEMA_TITLE = '허마선생 (盒马鲜生 · 인존몰 1층) 본게임';
+var QD_V36_D3_HEMA_MEMO = '盒马鲜生(银座商城店) · 青岛市市南区香港中路29号 银座商城 1층 (하이디라오와 같은 건물) · 10:00~22:00 · 16:30~17:30\n본게임: 甘源 게알 해바라기씨 (어제 호평 1순위!) · 盒马 PB 대추호두말이(枣夹核桃) · 꿀고구마 말랭이(蜜薯干) · 이금기 튜브형 저염 굴소스 (유리병 아님)\n오레오·생굴 제외 · 육포·소시지 등 육류·생과일은 한국 반입 금지';
+var QD_V36_D3_DROP_TITLE = '숙소 짐 내려놓기 (17:30~18:10)';
+var QD_V36_D3_DROP_MEMO = '인존몰에서 쇼핑백 들고 숙소(홀리데이 인)까지 도보 약 5분 — 마트 짐 무거우니 꼭 들르기\n짐 정리 후 18:15 출발 → 5·4광장 도보 약 10분';
+var QD_V36_D3_SQUARE_TITLE = '5·4광장 레이저쇼 + 오월의 바람';
+var QD_V36_D3_SQUARE_MEMO = '五月的风 · 5·4광장 레이저쇼 + 야경 · 18:30~19:00 (저녁 바람 4km/h · 완전 롱패딩·목도리·장갑)\n19:05 출발 → 디디 약 6~8분 (약 1.5km · 도보 약 20분) → 19:30 宅舍';
+var QD_V36_D3_MASSAGE_TITLE = '宅舍 | HOUSE 90분 전신 추나 (漳州一路40号)';
+var QD_V36_D3_MASSAGE_MEMO = '宅舍HOUSE推拿院(漳州一路店) · 市南区漳州一路40号 凯金花园 · 11:00~23:00 · 12개 프라이빗 룸\n大众点评 4.8★ (리뷰 3,385건 · 칭다오 추나 랭킹 1위) · 【신규 특가】90분 전신 추나 ¥179 (정가 ¥328 · 06:00 기준 배너 ¥212 → 大众点评 할인가 확인)\n43号 여자 관리사 · 1인실 요청 (大众点评 在线咨询 예약 문의 — 답변 대기) · 19:30~21:00 · 압 조절 "请轻一点"\n숙소에서 약 0.9km · 随时退·过期退';
+var QD_V36_D3_NIGHT_TITLE = '숙소 복귀 · 짐 싸기 (21:15~22:00)';
+var QD_V36_D3_NIGHT_MEMO = '宅舍 → 숙소 약 0.9km · 도보 13~15분 (또는 디디 5분) · 21:15~22:00 짐 싸기\n여권·보조배터리는 기내 가방에 · 내일 06:00~06:15 호텔 출발 (아침은 공항 5층 푸드코트 용허또우장)';
+
+/* v36 4일차(1/3) 귀국일 */
+var QD_V36_D4_DEPART_TITLE = '체크아웃 · 공항 이동 (06:00~06:15 출발)';
+var QD_V36_D4_DEPART_MEMO = '06:00~06:15 호텔 출발 · 디디추싱 45~50분 (약 40km) · 새벽이라 차 잡는 데 5분 여유\n체크아웃 후 자오둥 공항 T1 → 국제선 출국수속';
+var QD_V36_D4_TAO_TITLE = '칭다오 자오둥 공항(T1) 도착';
+var QD_V36_D4_TAO_MEMO = '국제선 출국수속 · 보안검색 전에 5층 푸드코트로! · LJ0842 09:20 출발 (기내식 없음)';
+var QD_V36_D4_BREAKFAST_TITLE = '공항 5층 푸드코트 아침 · 용허또우장 (豆浆+油条)';
+var QD_V36_D4_BREAKFAST_MEMO = '永和豆浆 · 자오둥 공항 5층 푸드코트 · 豆浆 + 油条 확정 — 보안검색 전에 먹기 · 기내식 없는 LJ0842 대비 든든한 아침\n참고: 老机场煎饼果子는 국내선 3층 안쪽이라 국제선에서 접근 불가 · 다른 선택지: 선가어수교 삼치만두 · 원리탕바오 05:30~ · 패왕차희 05:00~';
+var QD_V36_D4_FLIGHT_TITLE = 'LJ0842 칭다오 출발';
+var QD_V36_D4_FLIGHT_MEMO = '진에어 · 위탁 15kg 포함 · 기내식 없음 · 11:50 인천 T2 도착';
+var QD_V36_D4_ICN_TITLE = '인천공항 T2 도착';
+var QD_V36_D4_ICN_MEMO = '점심쯤 집 복귀';
+
+/* 기존 일정 항목 → v36 항목 key (구버전 제목도 함께 인식해 제자리에서 갈아끼운다) */
+function qdV36Key(x){
+  if(!x) return '';
+  var tt = x.title || '', dd = x.date || '', tm = x.time || '';
+  if(!tt) return '';
+  if(tt.indexOf('인천공항 T2') >= 0) return dd === '2027-01-03' ? 'd4icn' : 'd1airport';
+  if(tt.indexOf('LJ0842') >= 0) return 'd4flight';
+  if(tt.indexOf('체크아웃') >= 0) return 'd4depart';
+  if(tt.indexOf('용허또우장') >= 0 || tt.indexOf('푸드코트') >= 0) return 'd4breakfast';
+  if(tt.indexOf('교동공항') >= 0 || tt.indexOf('자오둥') >= 0) return dd === '2027-01-03' ? 'd4tao' : 'd1arrival';
+  if(tt.indexOf('LJ0841') >= 0) return 'd1flightOut';
+  if(tt.indexOf('N6703') >= 0 || tt.indexOf('심야버스') >= 0) return 'd1bus';
+  if(tt.indexOf('마티나') >= 0) return 'd1lounge';
+  if(tt.indexOf('GTC') >= 0) return 'd1didi';
+  if(tt.indexOf('짐 보관') >= 0) return 'd1bags';
+  if(tt.indexOf('피트니스') >= 0){
+    if(dd === '2027-01-02') return 'd3fitness';
+    return (tt.indexOf('저녁') >= 0 || tm >= '12:00') ? 'd2fitness2' : 'd2fitness';
+  }
+  if(tt.indexOf('천주교당') >= 0) return 'church';
+  if(tt.indexOf('은어항') >= 0) return 'yinyu';
+  if(tt.indexOf('잔교') >= 0) return 'zhanqiao';
+  if(tt.indexOf('소어산') >= 0) return 'soyeshan';
+  if(tt.indexOf('대학로') >= 0) return 'daxuelu';
+  if(tt.indexOf('미니소') >= 0 || tt.indexOf('MINISO') >= 0) return tt.indexOf('완샹청') >= 0 ? 'd2miniso' : 'minisoland';
+  if(tt.indexOf('찬가팔보죽') >= 0 || tt.indexOf('赞稼') >= 0) return 'd3breakfast';
+  if(tt.indexOf('지엔빙') >= 0 || tt.indexOf('또우장') >= 0) return 'd2breakfast';
+  if(tt.indexOf('완허춘') >= 0) return 'wanhechun';
+  if(tt.indexOf('하이디라오') >= 0) return 'haidilao';
+  if(tt.indexOf('허마선생') >= 0) return 'hema';
+  if(tt.indexOf('영족당') >= 0 || tt.indexOf('盈足堂') >= 0) return dd === '2027-01-01' ? 'd2spa' : 'd1spa';
+  if(tt.indexOf('简舍') >= 0 || tt.indexOf('足道') >= 0) return 'd1foot';
+  if(tt.indexOf('宅舍') >= 0 || tt.indexOf('쟈이셔') >= 0 || tt.indexOf('전신 추나') >= 0 || tt.indexOf('마사지') >= 0) return 'massage';
+  if(tt.indexOf('쉐지차오훠') >= 0 || tt.indexOf('薛记') >= 0) return 'd2xueji';
+  if(tt.indexOf('바오스푸') >= 0 && tt.indexOf('치즈') >= 0) return 'd2sweetpotato';
+  if(tt.indexOf('완샹청') >= 0){
+    if(tt.indexOf('재방문') >= 0) return 'd1mixc2';
+    if(tt.indexOf('쇼핑') >= 0) return 'd2mixc';
+    return 'd1mixc1';
+  }
+  if(tt.indexOf('이온몰') >= 0 || tt.indexOf('자스커') >= 0 || tt.indexOf('永旺') >= 0) return 'aeon';
+  if(tt.indexOf('루위') >= 0) return 'd2luyu';
+  if(tt.indexOf('미야') >= 0) return 'miya';
+  if(tt.indexOf('吗丁啉') >= 0 || tt.indexOf('美团买药') >= 0 || tt.indexOf('소화제') >= 0) return 'd2medicine';
+  if(tt.indexOf('체크인') >= 0) return 'd1checkin';
+  if(tt.indexOf('휴식') >= 0) return 'd2rest';
+  if(tt.indexOf('와이포지아') >= 0 || tt.indexOf('外婆家') >= 0) return 'd1waipojia';
+  if(tt.indexOf('일캐럿') >= 0 || tt.indexOf('一克拉') >= 0) return 'd1nail';
+  if(tt.indexOf('리사') >= 0 || tt.indexOf('LISA') >= 0) return 'd1lisa';
+  if(tt.indexOf('따룬파') >= 0) return 'rtmart';
+  if(tt.indexOf('무예슬거') >= 0) return 'wuye';
+  if(tt.indexOf('타이동') >= 0) return 'taedong';
+  if(tt.indexOf('무씨진공부') >= 0) return 'wushi';
+  if(tt.indexOf('가벼운 야식') >= 0 || tt.indexOf('짐 정리') >= 0 || tt.indexOf('짐 싸기') >= 0) return 'night';
+  if(tt.indexOf('짐 내려놓기') >= 0 || tt.indexOf('숙소 짐') >= 0) return 'd3drop';
+  if(tt.indexOf('5·4광장') >= 0 || tt.indexOf('54광장') >= 0 || tt.indexOf('5·4 광장') >= 0) return 'square';
+  if(tt.indexOf('호텔 콕') >= 0 || tt.indexOf('새해맞이') >= 0 || tt.indexOf('연말 간식') >= 0 || tt.indexOf('숙소 복귀') >= 0) return 'd1newyear';
+  return '';
+}
+
+/* v36 패치: 4일치 일정을 프리셋 값으로 다시 맞추고, 날씨 칩·항공·숙소·예약 탭·확정 지출·준비물·여행 메모를 갱신한다
+   - 기존 항목은 key로 찾아 id를 유지한 채 제자리에서 바꾸고, 없으면 새로 만든다
+   - v36 프리셋에 없는 옛 항목(이온몰 1일차·따룬파·무예슬거·타이동 야시장·무씨진공부·소어산·완허춘·완샹청 쇼핑 등)은 걷어낸다
+   - 사용자가 따로 넣은 일정(key가 없는 항목)은 있던 자리 그대로 둔다
+   - 여러 번 실행해도 중복으로 바뀌지 않는다(멱등) */
+function patchQingdaoActualV36(quiet){
+  var trip = state.trips.find(function(t){ return t.id === 'qingdao-1231'; });
+  if(!trip) return false;
+  var changed = false, i, j, it, k;
+  var preset = qingdaoTrip();
+  var presetItems = (preset && Array.isArray(preset.items)) ? preset.items : [];
+  function isQd36Date(d){ return QD_V36_DATES.indexOf(d) >= 0; }
+
+  // ① 기존 프리셋 항목을 key로 모아 둔다 (같은 key가 중복이면 하나만 남긴다)
+  if(!Array.isArray(trip.items)) trip.items = [];
+  var existing = {};
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(!it || !isQd36Date(it.date)) continue;
+    k = qdV36Key(it);
+    if(!k) continue;
+    if(existing[k]){ trip.items.splice(i, 1); i--; changed = true; }
+    else existing[k] = it;
+  }
+
+  // ② v36 프리셋 4일치 값을 기존 항목에 덮어쓰거나 새로 만든다 (기존 id 유지)
+  var blocks = {'2026-12-31': [], '2027-01-01': [], '2027-01-02': [], '2027-01-03': []};
+  for(i = 0; i < presetItems.length; i++){
+    var src = presetItems[i];
+    if(!src || !isQd36Date(src.date)) continue;
+    var sk = qdV36Key(src);
+    if(!sk) continue;
+    var dst = existing[sk];
+    if(dst){
+      if(dst.date !== src.date){ dst.date = src.date; changed = true; }
+      if(dst.time !== src.time){ dst.time = src.time; changed = true; }
+      if(dst.title !== src.title){ dst.title = src.title; changed = true; }
+      if(dst.category !== src.category){ dst.category = src.category; changed = true; }
+      if(dst.memo !== src.memo){ dst.memo = src.memo; changed = true; }
+      if(dst.lat !== src.lat){ dst.lat = src.lat; changed = true; }
+      if(dst.lng !== src.lng){ dst.lng = src.lng; changed = true; }
+    } else {
+      dst = {id:uid(), date:src.date, time:src.time, title:src.title, category:src.category,
+             memo:src.memo, lat:src.lat, lng:src.lng};
+      changed = true;
+    }
+    blocks[src.date].push(dst);
+  }
+  var ordered = blocks['2026-12-31'].concat(blocks['2027-01-01'], blocks['2027-01-02'], blocks['2027-01-03']);
+
+  // ③ 프리셋 항목이 있던 자리에 v36 4일치 블록을 차례로 다시 늘어놓는다
+  var newItems = [], inserted = false;
+  for(i = 0; i < trip.items.length; i++){
+    it = trip.items[i];
+    if(it && isQd36Date(it.date) && qdV36Key(it)){
+      if(!inserted){
+        for(j = 0; j < ordered.length; j++) newItems.push(ordered[j]);
+        inserted = true;
+      }
+      continue;
+    }
+    newItems.push(it);
+  }
+  if(!inserted){
+    var insAt = newItems.length;
+    for(i = 0; i < newItems.length; i++){
+      if(newItems[i] && newItems[i].date && newItems[i].date >= '2026-12-31'){ insAt = i; break; }
+    }
+    for(j = ordered.length - 1; j >= 0; j--) newItems.splice(insAt, 0, ordered[j]);
+    changed = true;
+  }
+  if(newItems.length !== trip.items.length) changed = true;
+  else {
+    for(i = 0; i < newItems.length; i++){ if(newItems[i] !== trip.items[i]){ changed = true; break; } }
+  }
+  trip.items = newItems;
+
+  // ④ 날씨 칩: 3일차(1/2) 맑음 -2~2°C · 저녁 바람 4km/h
+  if(!trip.dayWeather || typeof trip.dayWeather !== 'object'){ trip.dayWeather = {}; changed = true; }
+  if(trip.dayWeather['2027-01-02'] !== QD_V36_WEATHER_D3){ trip.dayWeather['2027-01-02'] = QD_V36_WEATHER_D3; changed = true; }
+
+  // ⑤ 항공 기록: 실제 착륙 08:01 · 귀국편 06:00~06:15 출발·기내식 없음
+  if(Array.isArray(trip.flights)){
+    for(i = 0; i < trip.flights.length; i++){
+      var fl = trip.flights[i]; if(!fl) continue;
+      if(fl.flightNo === 'LJ0841'){
+        if(fl.arrTime !== '08:01'){ fl.arrTime = '08:01'; changed = true; }
+        if(fl.memo !== QD_V36_FLIGHT_OUT_MEMO){ fl.memo = QD_V36_FLIGHT_OUT_MEMO; changed = true; }
+      }
+      if(fl.flightNo === 'LJ0842'){
+        if(fl.memo !== QD_V36_FLIGHT_BACK_MEMO){ fl.memo = QD_V36_FLIGHT_BACK_MEMO; changed = true; }
+      }
+    }
+  }
+
+  // ⑥ 숙소 메모: 체크인 15:11 · 1/3 06:00~06:15 출발 · 콘센트
+  if(Array.isArray(trip.stays) && trip.stays[0] && trip.stays[0].name && trip.stays[0].name.indexOf('홀리데이') >= 0){
+    if(trip.stays[0].memo !== QD_V36_STAY_MEMO){ trip.stays[0].memo = QD_V36_STAY_MEMO; changed = true; }
+  }
+
+  // ⑦ 예약 탭: 실제 이용 결과 반영 + 새 예약(简舍足道·宅舍) 추가
+  if(!Array.isArray(trip.others)) trip.others = [];
+  function updOther(matchFn, name, date, time, memo){
+    var o = null, oi;
+    for(oi = 0; oi < trip.others.length; oi++){
+      if(trip.others[oi] && matchFn(trip.others[oi])){ o = trip.others[oi]; break; }
+    }
+    if(o){
+      if(o.name !== name){ o.name = name; changed = true; }
+      if(o.date !== date){ o.date = date; changed = true; }
+      if(o.time !== time){ o.time = time; changed = true; }
+      if(o.memo !== memo){ o.memo = memo; changed = true; }
+    } else {
+      trip.others.push({id:uid(), name:name, date:date, time:time, ref:'', memo:memo});
+      changed = true;
+    }
+  }
+  updOther(function(o){ return (o.name || '').indexOf('N6703') >= 0; }, QD_BUS_OTHER_NAME, '2026-12-31', '03:04', QD_V36_BUS_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('일캐럿') >= 0; }, '일캐럿네일 (一克拉美甲美睫)', '2026-12-31', '13:27', QD_V36_NAIL_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('리사') >= 0; }, QD_MAKEUP_OTHER_NAME, '2026-12-31', '15:53', QD_V36_LISA_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('영족당') >= 0; }, QD_SPA_OTHER_NAME, '2027-01-01', '19:00', QD_V36_SPA_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('미야') >= 0; }, QD_MIYA_OTHER_NAME, '2027-01-01', '11:00', QD_V36_MIYA_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('무씨진공부') >= 0; }, '무씨진공부 9호점 (武氏真功夫)', '2027-01-01', '20:00', QD_V36_WUSHI_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('简舍') >= 0; }, '简舍足道 (万象城店)', '2026-12-31', '12:29', QD_V36_FOOT_OTHER_MEMO);
+  updOther(function(o){ return (o.name || '').indexOf('宅舍') >= 0; }, '宅舍 | HOUSE 推拿院 (漳州一路店)', '2027-01-02', '19:30', QD_V36_ZHAISHE_OTHER_MEMO);
+  // 예약 탭을 날짜·시간 순으로 정리
+  var othersSorted = trip.others.slice().sort(function(a, b){
+    var da = ((a && a.date) || '') + ' ' + ((a && a.time) || '');
+    var db = ((b && b.date) || '') + ' ' + ((b && b.time) || '');
+    return da < db ? -1 : (da > db ? 1 : 0);
+  });
+  var otherOrderDiff = false;
+  for(i = 0; i < othersSorted.length; i++){ if(othersSorted[i] !== trip.others[i]){ otherOrderDiff = true; break; } }
+  if(otherOrderDiff){ trip.others = othersSorted; changed = true; }
+
+  // ⑧ 확정 지출 13건 (CNY) — 고정 id로 중복을 막고 한 번만 넣는다
+  if(!Array.isArray(trip.expenses)) trip.expenses = [];
+  for(i = 0; i < QD_V36_EXPENSES.length; i++){
+    var ex = QD_V36_EXPENSES[i];
+    var hasEx = false;
+    for(j = 0; j < trip.expenses.length; j++){
+      if(trip.expenses[j] && trip.expenses[j].id === ex.id){ hasEx = true; break; }
+    }
+    if(!hasEx){
+      trip.expenses.push({id:ex.id, title:ex.title, amount:ex.amount, currency:'CNY', category:ex.category, date:ex.date});
+      changed = true;
+    }
+  }
+
+  // ⑨ 준비물: 귀국 후 정산 체크 항목 추가
+  if(!Array.isArray(trip.checklist)) trip.checklist = [];
+  var hasPending = false;
+  for(i = 0; i < trip.checklist.length; i++){
+    if(trip.checklist[i] && (trip.checklist[i].label || '').indexOf('귀국 후 알리페이') >= 0){ hasPending = true; break; }
+  }
+  if(!hasPending){
+    var pendIdx = -1;
+    for(i = 0; i < trip.checklist.length; i++){
+      if(trip.checklist[i] && trip.checklist[i].cat === '결제·금융') pendIdx = i;
+    }
+    var pendItem = {id:uid(), cat:'결제·금융', label:QD_V36_PENDING_CHECK, done:false};
+    if(pendIdx >= 0) trip.checklist.splice(pendIdx + 1, 0, pendItem);
+    else trip.checklist.push(pendItem);
+    changed = true;
+  }
+
+  // ⑩ 여행 메모 갱신
+  if(trip.note !== QD_V36_NOTE){ trip.note = QD_V36_NOTE; changed = true; }
+
+  if(changed){
+    saveState();
+    if(!quiet) toast('1·2일차 실제 동선과 3·4일차 최종 일정을 반영했어요');
+  }
+  return changed;
+}
+
 /* =======================================================================
    공통 헬퍼
    ======================================================================= */
@@ -4312,8 +4704,11 @@ function handleAction(act, el){
         try{ localStorage.setItem(QD_V34_KEY, '1'); }catch(e){}
         var qv35 = patchQingdaoHalfSwapV35(true);
         try{ localStorage.setItem(QD_V35_KEY, '1'); }catch(e){}
+        var qv36 = patchQingdaoActualV36(true);
+        try{ localStorage.setItem(QD_V36_KEY, '1'); }catch(e){}
         closeModal(); render();
-        toast(qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
+        toast(qv36 ? '1·2일차 실제 동선과 3·4일차 최종 일정을 반영했어요!'
+              : (qpatched ? '2일차 맥주박물관을 팔대관 산책으로 바꿨어요!'
               : (qwuye ? '2일차에 무예슬거 양꼬치 저녁을 넣었어요!'
               : (qworkout ? '2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!'
               : (qnail ? '일캐럿네일 예약 확정 정보를 반영했어요!'
@@ -4337,7 +4732,7 @@ function handleAction(act, el){
               : (qv33 ? '영족당 예약 확정과 2일차 맥주박물관 정리를 반영했어요!'
               : (qv34 ? '3일차 아침 찬가팔보죽·호텔 피트니스·1일차 루위 점심 메모를 최신으로 정리했어요!'
               : (qv35 ? '야간 반띵안(1/1 실내·1/2 서쪽 구시가지)을 반영했어요!'
-              : '이미 추가된 칭다오 여행으로 이동했어요'))))))))))))))))))))))));
+              : '이미 추가된 칭다오 여행으로 이동했어요')))))))))))))))))))))))));
       }
       break;
     }
@@ -4648,6 +5043,11 @@ try{
     if(patchQingdaoHalfSwapV35(true)) toast('야간 반띵안(1/1 실내·1/2 서쪽 구시가지)을 반영했어요');
     localStorage.setItem(QD_V35_KEY, '1');
   }
+  /* v36: 1·2일차 실제 완료 동선 + 3일차 B안(타이동 MINISO LAND) + 4일차 공항 아침 · 확정 지출 13건도 한 번만 자동 반영 */
+  if(qdSaved && !localStorage.getItem(QD_V36_KEY)){
+    if(patchQingdaoActualV36(true)) toast('1·2일차 실제 동선과 3·4일차 최종 일정을 반영했어요');
+    localStorage.setItem(QD_V36_KEY, '1');
+  }
 }catch(e){}
 function clearPresetQuery(){
   if(window.history && history.replaceState){
@@ -4706,7 +5106,10 @@ function clearPresetQuery(){
         try{ localStorage.setItem(QD_V34_KEY, '1'); }catch(e){}
         var qv35 = patchQingdaoHalfSwapV35(true);
         try{ localStorage.setItem(QD_V35_KEY, '1'); }catch(e){}
-        if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
+        var qv36 = patchQingdaoActualV36(true);
+        try{ localStorage.setItem(QD_V36_KEY, '1'); }catch(e){}
+        if(qv36) toast('1·2일차 실제 동선과 3·4일차 최종 일정을 반영했어요!');
+        else if(qbeer) toast('2일차 맥주박물관을 팔대관 산책으로 바꿨어요!');
         else if(qwuye) toast('2일차에 무예슬거 양꼬치 저녁을 넣었어요!');
         else if(qworkout) toast('2일차에 호텔 피트니스 & 샤워 일정을 넣고 오전·오후 일정을 다시 맞췄어요!');
         else if(qnail) toast('일캐럿네일 예약 확정 정보(138위안·주소·찾아가는 길)를 반영했어요!');
